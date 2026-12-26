@@ -1,0 +1,89 @@
+#routeDock{position:absolute;top:calc(max(var(--edge),env(safe-area-inset-top)) + 80px);left:var(--edge)}
+#routesBtn{height:39px;gap:9px;padding:0 15px;border-radius:14px}
+#routesBtn svg,#fromMap svg,#sound[aria-pressed=true],#camera.framed{color:var(--gold)}
+#routesBtn svg,#fromMap svg,.quickTitle svg{width:18px;height:18px}
+#navigator{display:flex;align-items:center;gap:10px;position:relative;overflow:hidden;padding:10px 8px 11px 10px;border-radius:17px}
+#tourToggle{height:35px;width:35px;border-radius:50%;background:#f8d59a;color:#21382e}
+#tourToggle svg{width:17px;height:17px}
+#tourDetails{display:grid;justify-items:start;gap:1px;min-width:109px}
+#target{font-weight:600;max-width:165px;overflow:hidden;text-overflow:ellipsis}
+#remaining{color:#ffedcb;font-size:12px}
+#tourEnd{height:30px;width:28px}
+#tourEnd svg{width:17px;height:17px}
+#ruler{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#f6cc86;transform-origin:left;transform:scaleX(0)}
+.aerial #navigator,.indoor #routeDock,.indoor #radar,.indoor #jump,.indoor #sprint,.indoor #switch,.indoor #dial{display:none!important}
+#interact{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--edge) + env(safe-area-inset-bottom) + 70px);background:#17302ce6;letter-spacing:.03em}
+#interact svg{color:var(--gold)}
+.touch #interact kbd{display:none}
+#routes .sheet{width:min(794px,96vw);background:linear-gradient(135deg,#213c36fb,#112923fa)}
+#routes h2,#print h2{margin-bottom:17px}
+.routeBody{display:grid;grid-template-columns: .86fr 1.65fr;gap:22px}
+#tripList{display:grid;gap:5px;grid-auto-rows:1fr}
+#tripList button{display:flex;align-items:flex-start;flex-direction:column;gap:2px;color:#edf2eb;background:#ffffff08;border:1px solid #ffffff19;border-radius:10px;padding:5px 12px}
+#tripList button[aria-pressed=true]{color:#ffdb9f;border-color:#ebc482aa;background:#fbd39315}
+#tripList button:hover,#photoPlaces button:hover,#lobbyList button:hover,#startManual:hover{background:#fff2}
+#tripList span{color:#c5d1c8;font-size:13px}#tripList strong{font:600 18px 'Songti SC','Noto Serif CJK SC',serif;letter-spacing:.06em}
+#routeMap{display:block;width:100%;height:auto;max-height:min(32dvh,255px);object-fit:cover;aspect-ratio:820/528;border-radius:15px;background:#98a694}
+#routeCard{display:flex;flex-direction:column;justify-content:space-between}
+.routeTitle,.quickTitle,#saveRow{display:flex;align-items:center;gap:9px}
+.routeTitle{justify-content:space-between;margin:13px 0 4px}
+#routeName{margin:0;font:600 21px/1.35 'Songti SC','Noto Serif CJK SC',serif;letter-spacing:.04em}
+#routeLength,#stages,.quickTitle svg{color:var(--gold);font-size:14px}
+#sceneNote{font-size:14px;line-height:1.6;color:#dae3db;margin:6px 0 14px}
+.routeActions,#lobbyList,#photoPlaces{display:flex;gap:8px;flex-wrap:wrap}
+.routeActions button,#photoPlaces button,#lobbyList button,#saveShot{height:37px;padding:0 13px;border:1px solid #ffffff30;border-radius:11px;background:#ffffff08}
+.routeActions button{flex:1;height:42px;padding:0 8px;font-size:15px}
+#startAuto,#saveShot{background:#ffe0aa;color:#182d29;font-weight:600}
+#startAuto:hover,#saveShot:hover{background:#fff1d6}
+.quickTitle{font-weight:600;margin:18px 0 10px;border-top:1px solid #ffffff20;padding-top:13px}
+.quickTitle span,#saveRow span{font-size:13px;font-weight:400;color:#c0d0c8}
+#photoPlaces,#lobbyList{gap:6px}
+#photoPlaces button{padding:0 10px}
+#lobbyList button{flex:1}
+#volume{accent-color:#f0c67e;pointer-events:auto}
+#fromMap{position:absolute;right:81px;top:25px;color:var(--gold);height:33px}
+#photoResult{display:block;max-width:100%;max-height:65dvh;margin:auto;object-fit:contain;user-select:auto;touch-action:manipulation;-webkit-touch-callout:default;border-radius:10px}
+#print .sheet{width:fit-content;max-width:min(96vw,1380px);min-width:min(335px,96vw)}
+#saveRow{justify-content:space-between;margin-top:15px}
+#saveShot{display:inline-flex;align-items:center;font-size:14px;text-decoration:none;white-space:nowrap}
+#note{pointer-events:none;z-index:3}
+@media(min-width:1001px) and (max-width:1130px){#tools{gap:6px}#tools .circle{width:40px;height:40px}#tools .pill{height:40px}#dial{width:175px}}
+@media(max-width:1100px){#interact{bottom:calc(var(--edge) + 130px)}}
+@media(max-width:1000px){#dial{top:76px}#controls{bottom:calc(var(--edge) + 78px)}}
+@media(max-width:755px){
+ #routeDock{top:calc(max(var(--edge),env(safe-area-inset-top)) + 61px)}
+ #routesBtn{height:35px;padding:0 12px;font-size:13px}
+ #navigator{gap:6px;padding:7px 4px 8px 7px}#tourDetails{min-width:94px;font-size:13px}#tourEnd{width:26px}
+ #routeMap{max-height:26dvh}
+ #tools{gap:5px}#tools #full{display:none}#tools .circle,#tools .pill{width:35px;height:35px;border-radius:50%;padding:0}#tools span{display:none}
+ #dial{width:135px;top:73px}.touring #dial{display:none}
+ #interact{bottom:calc(env(safe-area-inset-bottom) + 86px)}
+ .routeBody{grid-template-columns:1fr;gap:12px}#tripList{grid-template-columns:repeat(2,1fr);grid-template-rows:auto auto;gap:6px}
+ #tripList button{padding:10px 8px;align-items:center;border-radius:11px}
+ #tripList strong{font-size:16px}#tripList span{display:none}
+ .quickTitle span{font-size:12px}.quickTitle{gap:6px}#fromMap{top:15px;right:63px}
+ .routeActions button,#lobbyList button{font-size:14px}#routeName{font-size:19px}
+ #routes .sheet{padding:20px 17px}
+}
+@media(max-width:490px){#dial{left:auto;right:var(--edge);transform:none}#note{top:28%}#tools{gap:4px}#tools .circle,#tools .pill{width:34px;height:34px}header .logo{width:31px}h1{font-size:19px}}
+@media(max-width:373px){header .logo{display:none}#tools{gap:3px}#tools .circle,#tools .pill{width:33px;height:33px}h1{font-size:18px}}
+.touch #interact{bottom:calc(184px + env(safe-area-inset-bottom))}
+@media(max-height:540px){#dial{display:none}#routeDock{top:calc(var(--edge) + 61px)}#interact,.touch #interact{bottom:calc(20px + env(safe-area-inset-bottom));height:36px;font-size:13px;padding:0 12px}#note{top:12%}#routeMap{max-height:180px}#routeDock #routesBtn{height:33px}#tools #full{display:none}.touch #corner{display:none}}
+@media(max-height:540px) and (min-width:600px){.routeBody{grid-template-columns:1fr 1.6fr}#tripList{grid-template-columns:1fr;grid-auto-rows:auto}}
+@media(max-height:540px) and (max-width:620px){.touch #interact{bottom:calc(184px + env(safe-area-inset-bottom))}.touch #jump,.touch #sprint{bottom:90px!important}.touch #stick{width:86px;height:86px;left:14px}}
+.shade,.sheet{touch-action:pan-y}
+#volume{touch-action:pan-x}
+#routeMap{object-fit:contain;max-height:none}
+@media (max-height:530px) and (min-width:640px){#routeMap{max-height:42dvh;background:#10241f}}
+@media (max-width:360px){#routes .sheet{padding-inline:12px}.quickTitle span{font-size:12px}#saveRow{flex-wrap:wrap}}
+
+@media (min-width:756px) and (max-height:680px) {
+ #routes .sheet{padding-block:19px}
+ #routes h2{margin-bottom:12px}
+ #tripList button{padding:4px 12px;gap:1px}
+ #tripList strong{font-size:16px}
+ #tripList span{font-size:12px}
+ #routeMap{max-height:39dvh;background:#19332e}
+ #sceneNote{margin:3px 0 9px}
+ .routeTitle{margin:7px 0 3px}
+}

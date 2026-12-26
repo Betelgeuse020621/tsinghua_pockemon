@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a2f2b"><title>漫步清华园</title>
+<style>
+:root{--paper:#fffef7;--gold:#f7d291;--glass:rgba(20,30,30,.69);--line:rgba(255,255,255,.22);--shade:0 4px 26px #0c1d232a;--edge:clamp(18px,2.45vw,42px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#1c302b;color:var(--paper);font:16px/1.5 'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;user-select:none;overscroll-behavior:none}
+button,a{color:inherit;pointer-events:auto;touch-action:manipulation}
+button{font:inherit;font-size:14px;background:transparent;border:0;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .16s,transform .16s,color .16s}
+button:active{transform:scale(.96)}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:hover{color:var(--gold)}
+svg{height:21px;width:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+#world,.vignette,#hud,#loading,.shade,#marks{position:absolute;inset:0;height:100%;width:100%;touch-action:none;overflow:hidden}
+#world{display:block;outline:0}
+.vignette,#hud,#marks{pointer-events:none}
+.vignette{background:linear-gradient(180deg,rgba(12,26,35,.35),transparent 17%,transparent 76%,rgba(9,20,20,.39)),radial-gradient(ellipse at center,transparent 59%,#1016071f)}
+.aerial .vignette{background:linear-gradient(#12202060,transparent 16%,transparent 85%,#1220204f)}
+.glass{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shade);backdrop-filter:blur(15px) saturate(125%);-webkit-backdrop-filter:blur(15px) saturate(125%)}
+header{position:absolute;top:max(var(--edge),env(safe-area-inset-top));left:var(--edge);display:flex;gap:14px;align-items:center;text-shadow:0 1px 7px #03171890}
+header .logo{width:53px;height:52px;stroke-width:1.8;color:#fff3d4;filter:drop-shadow(0 2px 4px #10281c50)}
+h1,h2,.serif{font-family:'Songti SC','STSong','Noto Serif CJK SC',serif;font-weight:600}
+h1{font-size:clamp(23px,2.15vw,34px);letter-spacing:.13em;line-height:1.35;margin:0 0 5px}
+#place{font-size:14px;display:flex;gap:6px;align-items:center;font-weight:500;letter-spacing:.12em}
+#place svg{height:15px;width:15px;stroke-width:2;color:var(--gold)}
+#tools{position:absolute;right:var(--edge);top:max(var(--edge),env(safe-area-inset-top));display:flex;gap:9px}
+.circle{width:44px;height:44px;border-radius:50%}.circle:hover,.pill:hover{background-color:#172f2ee6}
+.pill{padding:0 18px;height:44px;border-radius:27px;font-weight:500;letter-spacing:.04em}
+#weather svg{color:var(--gold)}
+#dial{position:absolute;top:calc(var(--edge) - 1px);width:232px;left:50%;transform:translateX(-50%);height:57px;filter:drop-shadow(0 1px 4px #112322aa)}
+#corner{position:absolute;left:var(--edge);bottom:calc(var(--edge) + 7px + env(safe-area-inset-bottom))}
+#radar{border-radius:50%;width:clamp(126px,11.5vw,176px);height:auto;aspect-ratio:1;overflow:hidden;padding:4px;border:1px solid #ffffffb0;box-shadow:0 3px 20px #0d1d2750;background:#132924b5}
+#radar canvas{width:100%;height:100%;border-radius:50%}
+#radar:hover{border-color:#fff5bf;transform:scale(1.025)}
+#credit{position:absolute;bottom:max(5px,env(safe-area-inset-bottom));left:var(--edge);font:11px/1.6 Arial;color:white;text-decoration:none;text-shadow:0 1px 3px black}
+#switch{position:absolute;bottom:calc(var(--edge) + 7px + env(safe-area-inset-bottom));right:var(--edge);display:flex;gap:3px;border-radius:38px;padding:5px}
+#switch button{height:40px;padding:0 18px;border-radius:29px;font-size:15px;font-weight:500}
+#switch button[aria-pressed=true]{background:#fcf7e8;color:#1c342d;box-shadow:0 2px 8px #0002}
+#switch svg{height:19px;width:19px;stroke-width:1.8}
+#controls{position:absolute;bottom:calc(var(--edge) + 9px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:19px;border-radius:24px;font-size:13px;line-height:22px;padding:10px 20px;white-space:nowrap;transition:opacity .5s}
+#controls span{display:flex;align-items:center;gap:6px}#controls svg{width:17px;height:18px}
+kbd{display:inline-flex;justify-content:center;align-items:center;font:500 12px 'Segoe UI',Arial,sans-serif;min-width:19px;height:21px;padding:0 4px;border-radius:5px;border:1px solid #ffffff83;background:#ffffff1c;color:#fff}
+.keys{display:inline-flex;gap:3px;margin-right:2px}
+#note{position:absolute;top:19%;left:50%;transform:translate(-50%,-12px);opacity:0;font-size:14px;padding:8px 18px;border-radius:50px;transition:.18s;text-align:center}
+#note.show{transform:translate(-50%,0);opacity:1}
+#zoom{position:absolute;bottom:calc(var(--edge) + 78px);right:var(--edge);display:none;flex-direction:column;border-radius:26px;overflow:hidden}
+#zoom button{font-size:24px}#zoom button+button{border-top:1px solid var(--line);border-radius:0}
+.aerial #zoom{display:flex}.aerial #radar,.aerial #stick,.aerial #sprint{display:none}
+#marks button{position:absolute;transform:translate(-50%,calc(-100% - 14px));border-radius:8px;padding:5px 11px;font-size:14px;letter-spacing:.04em}
+#marks button:after{position:absolute;content:'';height:8px;width:8px;bottom:-16px;background:var(--gold);border:1px solid white;box-shadow:0 1px 4px #0008;border-radius:50%}
+#stick,#sprint{display:none}
+.shade{display:flex;align-items:center;justify-content:center;background:#0e181b76;backdrop-filter:blur(7px);padding:20px;z-index:10}
+.sheet{width:min(850px,95vw);position:relative;overflow:auto;max-height:92vh;max-height:92dvh;border-radius:27px;background:#142923f5;box-shadow:0 23px 70px #06140755;border:1px solid #ffffff30;padding:28px 32px;pointer-events:auto}
+.close{position:absolute;right:22px;top:22px;border:1px solid var(--line);width:38px;height:38px;border-radius:50%}
+h2{font-size:27px;line-height:1.3;letter-spacing:.1em;margin:0 0 21px}
+#mapBody{display:grid;grid-template-columns:1.17fr 1fr;gap:25px;align-items:center}
+#bigMap{display:block;width:100%;max-height:66vh;aspect-ratio:1900/2350;border-radius:17px;cursor:crosshair;object-fit:fill;touch-action:none}
+#spots{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#spots button{font-size:15px;font-weight:500;color:#fbfbf3;background:#ffffff0d;border:1px solid #e3eade24;min-height:50px;border-radius:13px;padding:7px 6px}
+#spots button:hover,#spots button.here{border-color:#efcc88;background:#efcc8824;color:#ffdc98}
+#spots button.here:before{content:'';background:currentColor;height:6px;width:6px;border-radius:50%}
+#mapBody p,.fine{color:#c4d2c9;font-size:14px;line-height:1.75;margin:13px 0 0}
+#overview{height:48px;width:100%;border-radius:13px;background:#f9f5e7;color:#1b332d;margin-top:13px;font-size:15px}
+#guide .sheet{width:490px}
+.row{padding:11px 0;display:flex;gap:15px;align-items:center;justify-content:space-between;border-top:1px solid #ffffff20;font-size:15px}
+.row b{font-size:14px;color:#ebc688;font-weight:500;text-align:right}
+#guide .row button{background:#ffffff16;padding:6px 13px;border-radius:12px}
+#loading{z-index:20;background:linear-gradient(#16352677,#152b29a3),url("arrival.jpg") center center/cover;display:grid;place-items:center;text-align:center}
+#loading>div{padding:34px 42px;max-width:94%;text-shadow:0 1px 15px #101e1c70}
+#loading h2{font-size:35px;margin:11px 0;letter-spacing:.16em}#loading svg{width:76px;height:69px;stroke-width:1.6}
+#progress{font-size:15px;letter-spacing:.05em}#meter{margin:19px auto;width:175px;height:2px;background:#ffffff35}#meter span{display:block;width:6%;height:100%;background:var(--gold);transition:width .4s}
+.touch #controls{display:none}.touch #stick{display:grid;place-items:center;position:absolute;bottom:calc(50px + env(safe-area-inset-bottom));left:30px;pointer-events:auto;touch-action:none;border-radius:50%;width:112px;height:112px;border:1.5px solid #ffffffad;background:#14252356}
+.touch #stick i{background:#fff9e6d9;box-shadow:0 2px 9px #12251c5c;width:49px;height:49px;border-radius:50%;pointer-events:none}
+.touch #sprint{display:flex;position:absolute;bottom:calc(115px + env(safe-area-inset-bottom));right:30px;font-size:14px;width:55px;height:55px}
+#sprint[aria-pressed=true]{background:var(--gold);color:#17251f}
+.touch #corner{bottom:202px}.touch #radar{width:94px}.touch.aerial #stick,.touch.aerial #sprint{display:none}
+.touch #switch{bottom:calc(25px + env(safe-area-inset-bottom))}
+@media(max-width:1000px){#controls{bottom:calc(var(--edge) + 77px);gap:13px}#dial{width:172px;top:78px}}
+@media(max-width:700px){
+:root{--edge:15px}header{gap:8px}header .logo{width:37px;height:40px}h1{font-size:21px;letter-spacing:.07em;margin-bottom:3px}
+#place{font-size:12px}#tools{gap:6px}#tools button{width:37px;height:37px;padding:0}#tools span{display:none}#tools svg{width:18px;height:18px}
+#dial{width:150px;top:78px;height:44px}#switch button{font-size:14px;height:34px;padding:0 13px;gap:5px}#switch{padding:4px}#switch svg{width:17px}
+#controls{font-size:12px;bottom:140px;gap:10px;padding:8px 14px}
+#mapBody{display:flex;flex-direction:column;gap:14px}#bigMap{width:auto;height:clamp(170px,36dvh,360px);max-width:100%}
+.sheet{padding:20px;border-radius:22px}h2{font-size:22px;margin-bottom:17px}.close{right:15px;top:15px;width:33px;height:33px}
+#spots{gap:6px;grid-template-columns:repeat(2,1fr)}#spots button{font-size:13px;min-height:40px;padding:5px 3px;gap:3px}
+#mapBody p,.fine{font-size:13px}#overview{height:40px;margin-top:9px}#note{width:max-content;max-width:86%;top:25%}#radar{width:104px}
+.shade{padding:8px}#credit{font-size:10px}
+}
+@media(max-height:540px){header .logo{width:34px}h1{font-size:20px}#dial{top:8px}#switch{bottom:16px}
+.touch #corner{bottom:171px}.touch #radar{width:76px}.touch #stick{bottom:33px;width:100px;height:100px}
+#controls{display:none}#mapBody{display:grid;grid-template-columns:.8fr 1fr;}#bigMap{height:auto;width:100%;max-height:none}#spots button{min-height:36px}#spots{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:360px){header .logo{display:none}#tools{gap:4px}#spots{grid-template-columns:repeat(2,1fr)}}
+
+#aim{position:absolute;top:50%;left:50%;width:19px;height:19px;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 1px 1px #000a);stroke:none;fill:none}
+.aerial #aim,.aerial #jump,#jump{display:none}
+.touch:not(.aerial) #jump{display:flex;position:absolute;right:99px;bottom:calc(115px + env(safe-area-inset-bottom));width:55px;height:55px;font-size:14px}
+#world{cursor:default}.looking #world{cursor:none}.aerial #world{cursor:grab}.aerial #world:active{cursor:grabbing}
+#guide .row button{min-width:70px}
+#guide .row{padding:9px 0}
+@media(max-width:1100px){#controls{bottom:calc(var(--edge) + 68px);gap:10px;font-size:12px}}
+@media(max-width:755px){#controls{display:none}}
+#spots button{justify-content:space-between;min-height:36px;font-size:14px;padding:6px 10px;gap:5px}
+#spots button.here{box-shadow:inset 3px 0 #efcc88}
+#spots button.here:before{display:none}
+#spots kbd{background:transparent;box-shadow:none;border:none;min-width:13px;font:500 12px system-ui;color:#f5eacfaa}
+#mapPanel .sheet{width:min(1070px,96vw)}
+@media(min-width:900px){#mapBody{grid-template-columns:1fr 1.12fr}#spots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:899px){#spots{overflow:auto;max-height:55vh}}
+#spots{gap:7px}
+@media(max-width:760px){#spots button{font-size:13px;padding:4px 8px;min-height:34px}#spots{gap:4px}#mapBody{gap:13px}}
+@media(min-width:701px){
+ #mapPanel .sheet{scrollbar-width:thin;scrollbar-color:#90ad9a54 transparent}
+ #mapBody{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+ #bigMap{width:auto;height:min(69dvh,48vw);max-width:100%;justify-self:center}
+ #spots{max-height:calc(87dvh - 199px);overflow:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:#90ad9a6b transparent}
+}
+@media(max-height:620px) and (min-width:701px){
+ #mapPanel .sheet{padding:14px 20px}
+ #mapPanel h2{font-size:22px;margin-bottom:12px}
+ #mapPanel .close{top:10px}
+ #mapBody p{margin:6px 0 0;font-size:12px}
+ #spots{max-height:calc(87dvh - 147px)}
+ #mapBody #overview{height:34px;margin-top:9px}
+}
+</style>
+<link rel="stylesheet" href="walks.css">
+</head><body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="gate" viewBox="0 0 64 58"><path d="M2 54h60M4 50h10m4 0h8m12 0h8m4 0h10M7 47V32h5v15m8 0V21h4v26m16 0V21h4v26m8 0V32h5v15M5 29h9v-4l5-5m26 0 5 5v4h9M16 18h32m-31-4h30V9H17zM21 8V5h22v3M26 47V34a6 6 0 0 1 12 0v13M12 41v-3a4 4 0 0 1 8 0v3m24 0v-3a4 4 0 0 1 8 0v3M29 21h6"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.1 2.1M18 18l2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="sunset" viewBox="0 0 24 24"><path d="M1 17h22M4 21h16M6 17a6 6 0 0 1 12 0M12 4v3M3 8l2 2m14 0 2-2M2 13h1m18 0h1"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01"/></symbol>
+<symbol id="walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m6 13 1-4 5-2 3 5 4 1m-7-6-2 7 5 3 1 5m-6-8-1 4-4 4"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="trail" viewBox="0 0 24 24"><circle cx="5" cy="18.5" r="2.5"/><circle cx="19" cy="5.5" r="2.5"/><path d="M7.5 18.5H17a3.25 3.25 0 0 0 0-6.5H7a3.25 3.25 0 0 1 0-6.5h9.5"/></symbol>
+<symbol id="audible" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="lens" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="door" viewBox="0 0 24 24"><path d="M2 21h20M5 21V4h14v17M9 21V8h6v13M9 8a3 3 0 0 1 6 0M12.8 14h.2"/></symbol>
+<symbol id="runTour" viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 4.2V20l13-8z"/></symbol>
+<symbol id="pauseTour" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+</defs></svg>
+<canvas id="world" aria-label="清华园三维漫游" tabindex="0"></canvas>
+<div id="hud">
+<div class="vignette"></div><svg id="aim" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2V18M2 10H18" stroke="#172323" stroke-opacity=".75" stroke-width="3.3"/><path d="M10 2V18M2 10H18" stroke="#fffcf3" stroke-width="1.7"/></svg><div id="marks"></div>
+<header><svg class="logo"><use href="#gate"/></svg><div><h1>漫步清华园</h1><div id="place"><svg><use href="#pin"/></svg><span id="location">二校门</span></div></div></header>
+<canvas id="dial" width="464" height="114" aria-label="指南针"></canvas>
+<div id="routeDock">
+<button id="routesBtn" class="glass pill" title="漫游路线 (N)"><svg><use href="#trail"/></svg>漫游路线</button>
+<div id="navigator" class="glass" hidden>
+<button id="tourToggle" title="暂停带路 (C)" aria-label="暂停带路"><svg><use href="#pauseTour"/></svg></button>
+<button id="tourDetails" title="查看路线"><strong id="target"></strong><span id="remaining"></span></button>
+<button id="tourEnd" aria-label="结束路线" title="结束路线"><svg><use href="#close"/></svg></button>
+<div id="ruler"></div></div>
+</div>
+<button id="interact" class="glass pill" hidden><svg><use href="#door"/></svg><span></span><kbd>Q</kbd></button>
+<div id="tools">
+<button id="places" class="glass pill" title="校园地图 (M)" aria-label="校园地图"><svg><use href="#map"/></svg><span>校园地图</span></button>
+<button id="weather" class="glass circle" title="切换日照 (L)" aria-label="切换日照"><svg><use href="#sun"/></svg></button>
+<button id="sound" class="glass circle" title="开启环境声 (O)" aria-label="开启环境声" aria-pressed="false"><svg><use href="#silent"/></svg></button>
+<button id="camera" class="glass circle" title="拍下当前画面 (P)" aria-label="拍下当前画面"><svg><use href="#lens"/></svg></button>
+<button id="full" class="glass circle" title="全屏 (F)" aria-label="全屏"><svg><use href="#screen"/></svg></button>
+<button id="helpBtn" class="glass circle" title="设置与操作说明" aria-label="设置与操作说明"><svg><use href="#help"/></svg></button>
+</div>
+<div id="corner"><button id="radar" title="点击展开地图" aria-label="展开地图"><canvas id="mini" width="370" height="370"></canvas></button></div>
+<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" id="credit">© OpenStreetMap contributors</a>
+<div id="controls" class="glass"></div>
+<div id="zoom" class="glass"><button class="circle" id="plus" aria-label="放大">+</button><button class="circle" id="minus" aria-label="缩小">−</button></div>
+<div id="switch" class="glass"><button id="walkBtn" aria-pressed="true"><svg><use href="#walk"/></svg>漫步</button><button id="flyBtn" aria-pressed="false"><svg><use href="#layers"/></svg>鸟瞰</button></div>
+<button id="jump" class="circle glass">跳跃</button><div id="stick"><i></i></div><button id="sprint" class="circle glass" aria-pressed="false">跑步</button>
+<div id="note" class="glass" role="status"></div></div>
+<div id="mapPanel" class="shade" hidden><section class="sheet" role="dialog" aria-modal="true" aria-label="校园地图">
+<button class="close" aria-label="关闭地图"><svg><use href="#close"/></svg></button><h2>校园地图</h2><button id="fromMap"><svg><use href="#trail"/></svg>漫游路线</button>
+<div id="mapBody"><canvas width="950" height="1175" id="bigMap" aria-label="点击地图移动到相应位置"></canvas><div><div id="spots"></div><button id="overview"><svg><use href="#layers"/></svg>俯瞰全校</button><p>选择地标即可到达，也可以点地图上的道路或空地，从那里开始漫步。</p></div></div>
+</section></div>
+<div id="routes" class="shade" hidden><section class="sheet" role="dialog" aria-modal="true" aria-label="漫游路线">
+<button class="close" aria-label="关闭路线"><svg><use href="#close"/></svg></button>
+<h2>漫游路线</h2>
+<div class="routeBody"><div id="tripList"></div><section id="routeCard">
+<canvas id="routeMap" width="820" height="528" aria-label="线路示意图"></canvas>
+<div class="routeTitle"><h3 id="routeName"></h3><span id="routeLength"></span></div>
+<div id="stages"></div><p id="sceneNote"></p>
+<div class="routeActions"><button id="startManual">从起点自由走</button><button id="startAuto"><svg><use href="#walk"/></svg>自动带路</button></div>
+</section></div>
+<div class="quickTitle"><svg><use href="#lens"/></svg>拍照点<span>选择一处取景，再点相机拍照</span></div>
+<div id="photoPlaces"></div>
+<div class="quickTitle"><svg><use href="#door"/></svg>门厅<span>室内为创作性复原</span></div>
+<div id="lobbyList"><button data-hall="9">进入清华学堂</button><button data-hall="5">进入大礼堂</button></div>
+</section></div>
+<div id="print" class="shade" hidden><section class="sheet" role="dialog" aria-modal="true" aria-label="照片预览">
+<button class="close" aria-label="关闭照片"><svg><use href="#close"/></svg></button>
+<h2 id="photoTitle">清华园</h2>
+<img id="photoResult" alt="本次漫游拍摄的清华园风景">
+<div id="saveRow"><span>也可以长按或右键保存图片</span><a id="saveShot" download="清华园.png">保存照片</a></div></section></div>
+<div id="guide" class="shade" hidden><section class="sheet" role="dialog" aria-modal="true" aria-label="操作与设置">
+<button class="close" aria-label="关闭说明"><svg><use href="#close"/></svg></button><h2>操作与设置</h2>
+<div class="row"><span>环境声</span><button id="audioMode">关闭</button></div>
+<div class="row"><label for="volume">音量</label><input id="volume" type="range" min="0" max="100" value="38"></div>
+<div id="guideData"></div>
+<div class="row"><span>移动速度</span><button id="pace">标准</button></div>
+<div class="row"><span>转向灵敏度</span><button id="sense">标准</button></div>
+<div class="row"><span>青雾光影 · Z</span><button id="mist" aria-pressed="false">关闭</button></div>
+<div class="row"><span>画面质量</span><button id="quality">精细</button></div>
+<div class="row"><span>漫步时的视角起伏</span><button id="bob">开启</button></div>
+<div class="row"><span>当前位置</span><button id="reset">回到二校门</button></div>
+<p class="fine">按公开地图与照片重建的校园外景。部分楼高、立面和绿化为估算。两处门厅、路面细节与校园布告是艺术创作，路线仅供场景内漫游。地图数据 © OpenStreetMap contributors，<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>。渲染引擎 Three.js。</p>
+</section></div>
+<div id="loading"><div><svg><use href="#gate"/></svg><h2>漫步清华园</h2><div id="meter"><span></span></div><div id="progress">正在准备校园场景</div></div></div>
+<script>const ASSETS={}</script><script src="three.js"></script><script src="inscription.js"></script><script src="studentcenter.js"></script><script src="management.js"></script><script src="arts.js"></script><script src="heritage.js"></script><script src="surfaces.js"></script><script src="studio.js"></script>
+<script src="finish.js"></script><script src="reflections.js"></script>
+<script src="landscape.js"></script><script src="trees.js"></script><script src="garden.js"></script><script src="architecture.js"></script><script src="bridges.js"></script><script src="curbs.js"></script><script src="bikes.js"></script><script src="sidewalk.js"></script><script src="waterplants.js"></script><script src="understory.js"></script><script src="rohm.js"></script><script src="teaching.js"></script><script src="sports.js"></script><script src="grounds.js"></script><script src="faculty.js"></script><script src="sundial.js"></script><script src="courts.js"></script><script src="dining.js"></script><script src="gates.js"></script><script src="landmarks.js"></script><script src="plaza.js"></script><script src="pond.js"></script><script src="paving.js"></script><script src="streetlife.js"></script><script src="lobbies.js"></script><script src="ambience.js"></script><script src="trails.js"></script><script src="optics.js"></script><script src="exhibits.js"></script><script src="sunlight.js"></script><script src="walk.js"></script>
+</body></html>

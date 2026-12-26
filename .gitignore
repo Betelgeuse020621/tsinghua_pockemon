@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.blend[0-9]*
+.DS_Store
+.vscode/
+.idea/
+.env
+.env.*
+/models/
+/film/
+/stills/
+/qinghuayuan-offline.html
+*.zip
