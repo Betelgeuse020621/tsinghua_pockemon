@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>清华园精灵联盟 · 从迎新到答辩</title>
+<style>
+.t0{--tone:#684091}.t1{--tone:#47489b}.t2{--tone:#aa441f}.t3{--tone:#006d70}.t4{--tone:#197198}.t5{--tone:#86511c}.t6{--tone:#a72d4c}.t7{--tone:#185c91}.t8{--tone:#166654}.t9{--tone:#98591f}.t10{--tone:#653799}.t11{--tone:#a32d40}.cast0{background-image:url(cast-1.png)}.cast1{background-image:url(cast-2.png)}.sheet1{background-image:url(plate-1.png)}.sheet2{background-image:url(plate-2.png)}.sheet3{background-image:url(plate-3.png)}.sheet4{background-image:url(plate-4.png)}.sheet5{background-image:url(plate-5.png)}.sheet6{background-image:url(plate-6.png)}.sheet7{background-image:url(plate-7.png)}.bossart{background-image:url(qinghuayuan-advisor.png)}
+*{box-sizing:border-box}
+:root{--dark:#251b35;--plum:#422568;--muted:#675d73;--border:#e0dce8;--light:#f4f2f8;--gold:#ffdf92}
+body{margin:0;background:var(--light);color:var(--dark);font:15px/1.6 "Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}
+h1,h2,h3,h4,p{margin:0}
+button,select{color:inherit;font:inherit;border:0;border-radius:11px;cursor:pointer}
+button{background:var(--tone,var(--plum));color:white;font-weight:630;min-height:43px;padding:9px 16px}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #0e9484;outline-offset:2px}
+button:disabled{cursor:default;opacity:.46}
+button:hover:not(:disabled){filter:brightness(.935)}
+button:active:not(:disabled){transform:translateY(1px)}
+[hidden],#book,#mobile{display:none!important}
+header.mast{background:#351e54;color:#fff}
+.bar,main,.refs{max-width:1210px;margin:auto;padding-inline:26px}
+.bar,.brand,.tracker,.navItem,nav h2,.person,.rank,.steps,.question,.finishAct,.pTitle,.ace div,.order,.rowTitle,.mainaction{display:flex;align-items:center}
+.bar{min-height:82px;justify-content:space-between;gap:10px}
+.brand{gap:16px}
+.brand svg{width:49px;color:var(--gold)}
+.brand h1{font-size:27px;letter-spacing:.04em;font-weight:850}
+.brand span{color:var(--gold);font-size:13px;letter-spacing:.12em}
+.tracker{gap:17px;font-size:14px;color:#fff4d8;font-weight:650}
+.tracker button{background:#ffffff1c;border:1px solid #ffffff29;font-size:14px}
+main{display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px;align-items:start;margin:22px auto 0}
+nav,.stage,.trial{border:1px solid #e5e1eb;border-radius:22px;background:#fff}
+nav{padding:14px 12px 13px}
+nav h2,.rowTitle{justify-content:space-between}
+nav h2{font-size:15px;margin:3px 9px 7px}
+nav h2 span{font:600 14px system-ui;color:var(--muted)}
+nav h2:not(:first-child){margin-top:13px;border-top:1px solid var(--border);padding-top:13px}
+.navItem{padding:6px 9px;gap:10px;min-height:48px;width:100%;background:#fff;margin:1px auto;color:#413752;font-size:14px;text-align:left;font-weight:560}
+.navItem i{margin-left:auto;font-style:normal;font:550 12px system-ui;color:var(--muted)}
+.medal{display:block;flex-shrink:0;width:33px;height:auto}
+.navItem:not(.won) .medal{filter:grayscale(1);opacity:.56}
+.navItem.active .medal{filter:none;opacity:1}
+.navItem.active{background:color-mix(in srgb,var(--tone) 10%,white);color:var(--tone);font-weight:750}
+.navItem.won i{color:#087760;font-weight:900}
+.play{min-width:0;--faint:color-mix(in srgb,var(--tone) 6%,white)}
+.stage{display:grid;grid-template-columns:clamp(165px,22vw,238px) 1fr;gap:16px;padding:19px 28px 0 18px;background:linear-gradient(110deg,var(--faint),white 53%);overflow:hidden;min-height:226px}
+.portrait,.critter{display:grid;place-items:center;position:relative;aspect-ratio:1;mix-blend-mode:multiply;isolation:isolate}
+.portrait{width:100%;align-self:end}
+.paint{position:absolute;display:block;background-repeat:no-repeat}
+.leader{padding:5px 0 22px;align-self:center}
+.rank{gap:10px;color:var(--tone);font-size:14px;font-weight:700}
+.rank .medal{width:29px}
+.rank span{margin-left:auto;white-space:nowrap}
+.leader h2{margin:5px 0 9px;font-weight:880;line-height:1.3;font-size:clamp(26px,3vw,36px);letter-spacing:.025em}
+.person{color:var(--tone);gap:10px;flex-wrap:wrap;font-size:16px;font-weight:750}
+.person span{font-weight:500;color:var(--muted);font-size:14px}
+.line{margin-top:7px;color:#463851;line-height:1.7;text-wrap:pretty}
+.trial{margin-top:16px;padding:20px 26px 22px}
+.steps{font-size:14px;color:var(--muted);gap:11px;padding-bottom:15px;border-bottom:1px solid var(--border)}
+.steps span{font-weight:500}
+.steps span.here{color:var(--tone);font-weight:820}
+.steps i{font-style:normal;color:#ac9bb9}
+.steps .restart{margin-left:auto;color:var(--muted);background:transparent;min-height:30px;font-size:13px;padding:2px 5px}
+.question{justify-content:space-between;gap:10px;margin:16px 0 12px}
+.question h3{font-size:22px;line-height:1.45;font-weight:820}
+.soft,.tip{background:var(--light);color:#504264}
+.tip{font-size:13px;padding:5px 12px;min-height:35px;white-space:nowrap}
+#hint{background:#fff4d7;color:#654811;border-radius:10px;padding:10px 14px;margin:8px 0 12px}
+.ask{font-size:16px;line-height:1.7}
+.board{padding:14px 11px;background:var(--faint);border-radius:12px;margin-top:10px;line-height:1.85;text-align:center;font-weight:640;color:var(--tone);font-variant-numeric:tabular-nums}
+.choices{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+.choices button{flex:1 1 85px;min-height:47px;padding:8px 10px}
+.choices button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--tone);background:#ffeaad;color:#51277e}
+.choices .soft{flex-grow:.4;min-height:38px;font-size:14px}
+.play[data-id="4"] .choices button:not(.soft){flex-basis:240px}
+.feedback{color:var(--tone);font-size:14px;margin-top:9px;line-height:1.55}
+.feedback:empty{margin:0}
+.squad{display:flex;align-items:stretch;justify-content:center;gap:10px;margin:10px 0 3px}
+.squad>*{max-width:180px;flex:1 1 0;min-width:0;position:relative;background:#fff;border-radius:14px}
+.squad .critter{height:auto;width:100%;max-width:104px;margin:0 auto 6px}
+.squad small{display:block;font-weight:530;color:var(--muted);margin-bottom:4px;line-height:1.52}
+.squad strong{display:block;font-size:14px;line-height:1.55}
+.squad .enemy,.squad button{padding:8px 5px 10px;text-align:center;color:#30253c;border:1px solid var(--border)}
+.squad .enemy.active{background:var(--faint);border:2px solid var(--tone);padding:7px 4px 9px}
+.squad .enemy.solved{border-color:#64a899;background:#f0faf7}
+.squad .enemy.solved small{color:#00654e;font-weight:700}
+.squad .enemy.active small,.squad .pick span:last-child{color:var(--tone);font-weight:740}
+.squad .pick span:last-child{display:block;font-size:13px}
+.squad .pick:hover:not(:disabled){border-color:var(--tone);filter:none;background:var(--faint)}
+.squad .pick:disabled{opacity:.4}
+.squad .pick:disabled span:last-child{color:#473651}
+.board.success{background:#eaf8f4;color:#006550;font-size:14px;padding:10px}
+.rowTitle{margin:14px 0 4px;font-size:14px;gap:8px}
+.rowTitle b{color:var(--tone)}
+.rowTitle .soft{font-size:13px;min-height:31px;padding:4px 12px}
+.pre{margin-top:17px;padding-top:11px;border-top:1px solid var(--border);color:var(--muted);font-size:14px;line-height:1.8}
+.pre b{margin-right:8px;color:var(--tone)}
+.center{text-align:center}
+.award{padding:6px 2px 10px}
+.award h3{font-size:26px;color:var(--tone);font-weight:800}
+.award .medal{width:78px;margin:0 auto 8px}
+.award .comment{margin:11px auto 20px;max-width:560px}
+.finishAct{gap:10px;justify-content:center;flex-wrap:wrap}
+.finishAct button{min-height:46px}
+.refs{text-align:center;font-size:12px;color:var(--muted);margin:18px auto 26px;line-height:1.9}
+.refs a,footer a{color:inherit;text-underline-offset:3px}
+dialog{width:min(630px,94vw);border:0;border-radius:22px;padding:24px;color:inherit}
+dialog::backdrop{background:#261c3bcc}
+.dialogHead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dialogHead h2{font-size:24px}
+dialog p{margin:10px 0 15px}
+#album{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.stamp{display:flex;flex-direction:column;align-items:center;gap:4px;background:#f7f6f9;color:var(--dark);font-size:14px;padding:12px 1px}
+.stamp .medal{width:58px}
+.stamp:not(.won) .medal{filter:grayscale(1);opacity:.45}
+.stamp small{font-size:12px;color:var(--muted)}
+.graduation{border-radius:14px;padding:15px 19px;background:var(--plum);color:#fff}
+.graduation b{color:#fada92;font-size:19px}
+.graduation p{margin-bottom:0}
+@media (max-width:950px){main,.bar,.refs{padding-inline:15px}main{grid-template-columns:188px minmax(0,1fr);gap:14px}nav{padding-inline:7px}.navItem{gap:5px;padding-inline:6px}.navItem .medal{width:27px}.stage{grid-template-columns:164px 1fr;padding:14px 18px 0 6px}.leader{padding-bottom:16px}.trial{padding:14px 16px}.squad strong{font-size:13px}.brand span{display:none}}
+@media(max-width:780px){
+ .bar{min-height:65px}.brand{gap:7px}.brand svg{width:33px}.brand h1{font-size:21px}.tracker{gap:9px}.tracker span{display:none}.tracker button{font-size:13px;min-height:39px;padding:5px 10px}
+ main{display:block;margin-top:12px}nav{display:none}#mobile{display:flex!important;margin-bottom:12px;align-items:center;gap:9px}#mobile select{flex:1;min-width:0;max-width:100%;font-size:16px;font-weight:650;min-height:45px;background:#fff;border:1px solid var(--border);padding-left:6px}
+ #mobile button{width:40px;padding:4px;font-size:21px}
+ .stage{min-height:0;grid-template-columns:minmax(100px,29%) 1fr;gap:10px;padding:11px 12px 0 6px}
+ .rank{font-size:12px;gap:5px}.rank .medal{width:24px}.rank span{display:none}.person span{font-size:12px}.person{font-size:14px;gap:7px}
+ .leader h2{font-size:23px;margin:5px 0}.line{font-size:14px;margin-top:5px}.leader{padding-top:0;padding-bottom:11px}.trial{margin-top:12px}.steps{font-size:13px;padding-bottom:8px;gap:7px}.steps .restart{padding:0}
+ .question{margin:13px 0 7px}.question h3{font-size:19px}.ask,.board{font-size:15px}.choices{gap:7px}.choices button{padding:7px;flex-basis:53px;font-size:14px}.squad{gap:5px;flex-wrap:wrap}.squad>*{min-width:27%;max-width:none}.squad .critter{max-width:72px}.squad .pick span:last-child{font-size:12px}
+ .squad .enemy,.squad .pick{padding-inline:3px}
+ .squad .enemy.active{padding-inline:2px}
+ .trial{padding-inline:13px}.refs{text-align:left}#album{gap:7px;grid-template-columns:repeat(3,1fr)}.stamp{font-size:13px}.stamp .medal{width:42px}dialog{padding:14px}.dialogHead h2{font-size:20px}
+}
+@media(max-width:410px){main,.bar,.refs{padding-inline:9px}.brand h1{font-size:18px}.stage{gap:6px;grid-template-columns:91px 1fr}.stage .portrait{align-self:center}.person{gap:4px}.rank{font-size:12px}.stage .leader h2{font-size:20px}.line{font-size:13px}.choices button{flex-basis:68px}.squad strong{font-size:12px}.squad small{font-size:11px}.squad .pick span:last-child{font-size:11px}.steps{font-size:12px}.steps .restart{font-size:12px}.brand svg{width:27px}}
+@page{size:1120px 1584px;margin:0}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:#fff}
+ #screen,dialog{display:none!important}#book{display:block!important}
+ .page{position:relative;break-after:page;width:1120px;height:1584px}
+ .page:last-child{break-after:auto}
+ .strip{height:184px;padding:22px 44px 18px;background:var(--plum);color:white}
+ .strip div{font-size:19px;letter-spacing:.12em;font-weight:650;color:var(--gold)}
+ .strip h1{font-size:43px;line-height:1.5;letter-spacing:.04em;font-weight:860}
+ .strip p{font-size:19px;margin-top:7px}
+ .stripe{margin:0 37px;height:332px;display:grid;grid-template-columns:208px minmax(0,1fr) 170px;gap:26px;align-items:center;border-bottom:2px solid #e6e1ec}
+ .stripe .photo,.stripe .ace{text-align:center}
+ .stripe .portrait{height:199px;margin:0 auto 9px}
+ .stripe .critter{height:146px;margin:auto}
+ .photo b,.ace b{font-size:25px;font-weight:840;color:var(--tone);display:block}
+ .photo span:not(.paint):not(.portrait),.ace p{font-size:17px;color:#635675}
+ .ace b{font-size:22px;margin-top:4px}
+ .ace div{justify-content:center;gap:6px;color:var(--tone);margin-top:10px;font-size:17px;font-weight:730}
+ .pTitle{gap:14px;color:var(--tone);font-weight:790}
+ .pTitle span:first-child{background:var(--tone);color:#fff;padding:1px 10px;border-radius:8px;font-size:20px}
+ .pTitle h2{font-size:28px;font-weight:850}
+ .pTitle span:last-child{font-size:18px}
+ .guide p{font-size:17.5px;line-height:1.57;margin:7px 0;text-wrap:pretty}
+ .guide .talk{color:var(--tone);font-size:18.5px;font-weight:640}
+ .guide b{color:var(--tone);margin-right:12px}
+ .order{background:color-mix(in srgb,var(--tone) 7%,white);border-radius:12px;display:block;margin-top:10px;padding:8px 13px}
+ .order p{margin:0;font-size:17px;line-height:1.6}
+ footer{position:absolute;bottom:21px;color:#5c536b;left:39px;font-size:15px}
+}
+#last,.defAlbum{color:#422355;background:#ffdf92;font-weight:760}
+.defAlbum{margin-top:12px}
+#defense{--tone:#623268;max-width:940px;margin:0 auto;padding:18px 20px 0}
+.dtop,.dsteps,.dsubmit{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dtop,.dfoot,.dtitle{font-size:14px;color:var(--muted)}
+.dtop{padding:0 5px 13px}
+.dtop strong{color:#962c37}
+.dhero,.dcard{border-radius:20px;border:1px solid #e2d8dd;overflow:hidden}
+.dhero{display:grid;grid-template-columns:23% 1fr 21%;gap:15px;align-items:center;padding:15px 19px 0 12px;background:linear-gradient(108deg,#ffecdc,#fffaf2 46%,#fff1e0)}
+.bossart{display:block;aspect-ratio:1;background-size:200% 100%;background-repeat:no-repeat;mix-blend-mode:multiply}
+.prof{background-position:left center;align-self:end;clip-path:inset(0 3% 0 0)}
+.octo{background-position:right center;clip-path:inset(0 0 0 1%);margin-bottom:14px}
+.dhero>div{padding:5px 0 19px}
+.dhero h2{font-size:32px;color:#432044;line-height:1.45}
+.dkicker,.dhero small{font-size:13px;color:#924832}
+.dkicker{font-weight:780;letter-spacing:.1em}
+.dhero p{margin:6px 0;font-size:16px}
+.dcard{margin-top:14px;padding:18px 28px 22px;background:#fff}
+.dsteps{font-weight:680;font-size:14px;border-bottom:1px solid #e5e0ec;gap:0;margin-bottom:14px}
+.dsteps span{color:#6c6477;text-align:center;flex:1;padding-bottom:10px}
+.dsteps .current{color:#802740;box-shadow:inset 0 -3px #a8354b}
+.dsteps .cleared{color:#13735b}
+.dcard h3{margin:5px 0 7px;font-size:23px}
+.drecords,.dteam,.drevs{display:grid;gap:10px;margin-top:14px}
+.drecords{grid-template-columns:repeat(4,1fr)}
+.dcard button[aria-pressed],.dteam button{border:1.5px solid #e2dfe8;background:#faf9fc;color:#443451;text-align:left;padding:12px;line-height:1.55;overflow-wrap:anywhere}
+.dcard button[aria-pressed=true]{background:#fff5db;box-shadow:inset 0 0 0 2px #954333;color:#7b2e1e}
+.dcard button[aria-pressed=true]::before{content:'✓ '}
+.drecords b,.drecords small,.dteam small,.dteam b,.dteam span{display:block}
+.drecords b{font-size:19px}
+.drecords small,.dteam small{font-size:13px;color:#635871;font-weight:540}
+.dsubmit,.dcard .finishAct{margin-top:16px}
+.dsubmit span,.drevs>b{color:var(--tone);font-weight:700;font-size:14px}
+.drevs{grid-template-columns:auto 1fr 1fr;align-items:center;text-align:center}
+.drevs button{height:100%}
+.dteam{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dteam button{text-align:center}
+.dteam span{font-size:14px;color:#85324c}
+.dteam .critter{width:min(95%,103px);margin:auto}
+.dquote,.dnote{padding:10px 15px;border-radius:10px;margin:10px 0}
+.dquote{background:#f5f0fa;color:#573068}
+.dnote{background:#fff1db;color:#7d391e}
+.dfoot{text-align:center;margin:13px auto}
+.dcert{padding:24px;border:4px double #b18b56;background:#fffcf0;text-align:center;color:#5a3b2d}
+.dcert h3{font-size:27px}
+.dcert p{margin:12px auto;max-width:530px}
+.dcert b{color:#a73538}
+@media(max-width:700px){
+ .brand h1{font-size:17px;letter-spacing:0}.bar{gap:3px}.bar .tracker{gap:5px}.bar .tracker button{font-size:12px;white-space:nowrap;padding-inline:7px}
+ #defense{padding:12px 10px 0}.dhero{padding:9px 7px 0;gap:7px;grid-template-columns:26% 1fr 21%}
+ .dhero h2{font-size:20px}.dkicker,.dhero small,.dtitle,.dtop,.dfoot{font-size:12px}.dhero p{font-size:13px}
+ .dhero>div{padding:4px 0 11px}.prof{align-self:center}.octo{margin:0}
+ .dcard{padding:13px 12px 17px}.dtop{gap:4px;padding:0 3px 9px}.dcard h3{font-size:20px}.dsteps span{font-size:13px}
+ .drecords{grid-template-columns:1fr 1fr}.drecords,.drevs,.dteam{gap:6px}
+ .dcard button[aria-pressed],.dteam button{padding:8px;font-size:14px}
+ .dteam button{font-size:13px;padding:6px 2px}.dteam small,.dteam span{font-size:12px}
+ .drecords b{font-size:16px}.dsubmit{gap:6px}.dsubmit button{flex-grow:1}.dcert{padding:13px}
+}
+@media(max-width:420px){.brand svg{display:none}.brand h1{font-size:16px}.dhero{grid-template-columns:23% 1fr;grid-template-rows:auto auto;gap:0 10px;padding-bottom:7px}.dhero>div{grid-column:2;grid-row:1/3;padding:2px 0 3px}.dhero .octo{grid-column:1;grid-row:2;width:87%;justify-self:center}.dteam button{font-size:12px}}
+@media(max-width:350px){.brand h1{font-size:14px}.dhero h2{font-size:18px}.dhero small{font-size:11px}}
+
+</style>
+</head>
+<body>
+<div id="screen">
+<header class="mast"><div class="bar"><div class="brand">
+<svg viewBox="0 0 64 40" fill="currentColor" aria-hidden="true"><path d="M1 39V18H15V13Q22 13 23 5H41Q42 13 49 13V18H63V39H59V29A5 5 0 0 0 49 29V39H43V27A11 11 0 0 0 21 27V39H15V29A5 5 0 0 0 5 29V39Z"/><path d="M1 15H13V13H1ZM51 15H63V13H51ZM25 2H39V0H25Z"/></svg>
+<h1>清华园精灵联盟</h1><span>从迎新到答辩</span></div><div class="tracker"><span id="track"></span><button id="showAlbum">我的徽章</button><button id="last">毕业答辩</button></div></div></header>
+<main><nav aria-label="选择关卡"><h2>八馆巡礼 <span id="medalCount"></span></h2><button type="button" data-stage="0" class="navItem t0"><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#684091" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M5 32V16H12V11H15L17 7H23L25 11H28V16H35V32H30V24A2.5 2.5 0 0 0 25 24V32H24V21A4 4 0 0 0 16 21V32H15V24A2.5 2.5 0 0 0 10 24V32Z" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">二校门</span><i>01</i></button><button type="button" data-stage="1" class="navItem t1"><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#47489b" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M13 10H9V32H31V10H27M15 7H25V13H15ZM13 22L18 27L27 17" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">六教</span><i>02</i></button><button type="button" data-stage="2" class="navItem t2"><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#aa441f" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M6 19Q7 31 20 31Q33 31 34 19ZM13 33H27M9 19Q10 12 14 14Q19 7 24 13Q30 12 31 19M17 8L16 5M24 7L25 4" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">听涛园</span><i>03</i></button><button type="button" data-stage="3" class="navItem t3"><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#006d70" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M20 30Q9 19 20 6Q31 19 20 30ZM16 28Q6 28 5 14Q11 14 15 18M24 28Q34 28 35 14Q29 14 25 18M10 33H30" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">近春园荷塘</span><i>04</i></button><button type="button" data-stage="4" class="navItem t4"><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#197198" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M5 28H35M7 32V10M33 32V10M7 10Q20 29 33 10M13 17V28M20 20V28M27 17V28M5 32H10M30 32H35" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">万泉河</span><i>05</i></button><button type="button" data-stage="5" class="navItem t5"><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#86511c" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M20 6A14 14 0 1 0 20.1 6ZM20 6V10M20 30V34M6 20H10M30 20H34M14 25L24 12L22 23Z" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">大礼堂前日晷</span><i>06</i></button><button type="button" data-stage="6" class="navItem t6"><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#a72d4c" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M9 27L25 7L32 12L16 32ZM10 9L6 14L14 21M26 19L33 26L29 32L21 24M22 11L28 16M13 23L19 28" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">紫荆操场</span><i>07</i></button><button type="button" data-stage="7" class="navItem t7"><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#185c91" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M5 18L35 6L24 34L17 23L5 18ZM17 23L35 6M17 23L16 31L20 27" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">主楼广场</span><i>08</i></button><h2>期末周 <span id="sealCount"></span></h2><button type="button" data-stage="8" class="navItem t8"><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#166654" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M8 23L13 19L18 30L25 10H34M23 21L31 28M31 21L23 28" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">高数</span><i>09</i></button><button type="button" data-stage="9" class="navItem t9"><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#98591f" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M9 8H31M20 8L28 25M20 8L12 25M28 21A5 5 0 1 0 28.1 21M10 28Q16 33 21 32" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">大物</span><i>10</i></button><button type="button" data-stage="10" class="navItem t10"><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#653799" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M14 12L6 20L14 28M26 12L34 20L26 28M23 8L17 32" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">程设</span><i>11</i></button><button type="button" data-stage="11" class="navItem t11"><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#a32d40" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M20 11A11 11 0 1 0 20.1 11ZM16 6H24M20 6V11M27 14L31 10M28 8L33 13M20 22L25 17" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">体测</span><i>12</i></button></nav>
+<div class="play" id="play">
+<div id="mobile"><button aria-label="上一关" id="prev">‹</button><select id="which" aria-label="选择关卡"><option value="0">01　二校门 · 焦学长</option><option value="1">02　六教 · 常点名</option><option value="2">03　听涛园 · 邵一勺</option><option value="3">04　近春园荷塘 · 朱逗号</option><option value="4">05　万泉河 · 何工</option><option value="5">06　大礼堂前日晷 · 晏无声</option><option value="6">07　紫荆操场 · 马小满</option><option value="7">08　主楼广场 · 燕直飞</option><option value="8">09　高数天王 · 罗必答</option><option value="9">10　大物天王 · 方无阻</option><option value="10">11　程设天王 · 甄能跑</option><option value="11">12　体测天王 · 贾一圈</option></select><button id="next" aria-label="下一关">›</button></div>
+<div id="profile" class="stage"></div>
+<section class="trial">
+<div class="steps"><span>① 机关</span><i>→</i><span>② 排阵</span><i>→</i><span>③ 盖章</span><button class="restart" id="restart">重玩本关</button></div>
+<div class="question"><h3 id="question"></h3><button id="help" class="tip" aria-expanded="false">看提示</button></div>
+<div id="hint" hidden></div>
+<div id="game"></div>
+<div id="pre" class="pre"></div>
+</section></div></main>
+<section id="defense" hidden></section>
+<div class="refs">可自由选关。地标取材于清华园，人物、关卡与计分规则均为虚构。<br>地标资料　<a href="https://www.tsinghua.edu.cn/zjqh/xyfg/xyjg.htm" target="_blank" rel="noopener noreferrer">清华校园景观</a>　<a href="https://xsg.tsinghua.edu.cn/info/1003/2288.htm" target="_blank" rel="noopener noreferrer">二校门校史</a>　<a href="https://www.tsinghua.edu.cn/ysfwzx/info/1004/1007.htm" target="_blank" rel="noopener noreferrer">听涛园</a>　<a href="https://www.tsinghua.edu.cn/info/1182/46846.htm" target="_blank" rel="noopener noreferrer">紫操跑道</a>　<a href="https://dag.tsinghua.edu.cn/info/1062/2615.htm" target="_blank" rel="noopener noreferrer">日晷题铭</a></div>
+</div>
+<dialog id="dialog"><div class="dialogHead"><h2>我的挑战记录</h2><button id="close" class="soft">返回</button></div><p id="goal"></p><div id="album"></div><div id="graduation"></div></dialog>
+<div id="book"><section class="page"><header class="strip"><div>清华园　 /　挑战手册　　 01　·　03</div><h1>八馆巡礼　上篇</h1><p>先过各馆机关，再用本馆借出的精灵排阵。每只只能出战一次，每场都要打出双倍伤害。</p></header>
+ <article class="stripe t0"><div class="photo"><span class="portrait" role="img" aria-label="焦学长"><span class="paint cast0" style="height:100%;width:98.99799599198397%;background-size:207.28744939271255% 307.8156312625251%;background-position:0% 0.2892960462873674%;"></span></span><b>焦学长</b><span>迎新摄影师</span></div><div class="guide">
+ <div class="pTitle"><span>01</span><h2>二校门</h2><span>迎新合影馆</span></div>
+ <p class="talk">都说了在第一馆集合，你们怎么全跑到西门去了？</p>
+ <p><b>机关</b>把校门名字里的数字、拱洞数和它在历代主校门里的次序，依次拍成一串密码。</p><p><b>解法</b>拍 2、3、1。最后一张正好拍到龟背上的三拱门。</p>
+ <div class="order"><p><b>对方</b>新闻 → 建筑</p><p><b>我方</b>生命 → 土木</p></div></div>
+ <div class="ace"><span class="critter" role="img" aria-label="龟划大师"><span class="paint sheet4" style="height:81.76229508196721%;width:100%;background-size:256.9672131147541% 314.2857142857143%;background-position:97.78067885117494% 96.72514619883042%;"></span></span><b>龟划大师</b><p>六教寻路</p><div><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#684091" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M5 32V16H12V11H15L17 7H23L25 11H28V16H35V32H30V24A2.5 2.5 0 0 0 25 24V32H24V21A4 4 0 0 0 16 21V32H15V24A2.5 2.5 0 0 0 10 24V32Z" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>一门二号章</div></div>
+ </article><article class="stripe t1"><div class="photo"><span class="portrait" role="img" aria-label="常点名"><span class="paint cast0" style="height:99.39393939393939%;width:100%;background-size:206.86868686868686% 312.1951219512195%;background-position:97.73156899810964% 0.9578544061302682%;"></span></span><b>常点名</b><span>雷课堂助教</span></div><div class="guide">
+ <div class="pTitle"><span>02</span><h2>六教</h2><span>全勤迷宫馆</span></div>
+ <p class="talk">人到了六教，课在另一个区。这种情况我一般算你到了一半。</p>
+ <p><b>机关</b>按小班、大课、中班的顺序连赶三节课。六教 A 区是中教室，B 区小，C 区大。</p><p><b>解法</b>依次进 B、C、A。签到记录终于和本人在同一个区了。</p>
+ <div class="order"><p><b>对方</b>机械 → 自动化</p><p><b>我方</b>自动化 → 电子</p></div></div>
+ <div class="ace"><span class="critter" role="img" aria-label="雷厉风羊"><span class="paint sheet1" style="height:93.7062937062937%;width:100%;background-size:292.30769230769226% 311.94029850746267%;background-position:96.96969696969697% 0.352112676056338%;"></span></span><b>雷厉风羊</b><p>雷课堂点名</p><div><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#47489b" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M13 10H9V32H31V10H27M15 7H25V13H15ZM13 22L18 27L27 17" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>全勤章</div></div>
+ </article><article class="stripe t2"><div class="photo"><span class="portrait" role="img" aria-label="邵一勺"><span class="paint cast0" style="height:100%;width:97.68339768339769%;background-size:202.37154150197628% 296.5250965250965%;background-position:0.7722007722007722% 49.41060903732809%;"></span></span><b>邵一勺</b><span>窗口掌勺人</span></div><div class="guide">
+ <div class="pTitle"><span>03</span><h2>听涛园</h2><span>饭卡道馆</span></div>
+ <p class="talk">同学，饭管够。经管说预算只管到你刷第一下卡。</p>
+ <p><b>机关</b>卡里有 10 元。米饭 1 元、青菜 2 元、鸡腿 4 元各买一份。刷完第一单，余额减半，舍去零头。</p><p><b>解法</b>先买 4 元餐，剩余 6 元减半，正好够再买 1 元和 2 元两份。</p>
+ <div class="order"><p><b>对方</b>美院 → 经管</p><p><b>我方</b>经管 → 计算机</p></div></div>
+ <div class="ace"><span class="critter" role="img" aria-label="贡大金鹊"><span class="paint sheet2" style="height:85.19313304721031%;width:100%;background-size:269.09871244635195% 315.8690176322418%;background-position:98.98477157360406% 49.47491248541424%;"></span></span><b>贡大金鹊</b><p>预算腰斩</p><div><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#aa441f" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M6 19Q7 31 20 31Q33 31 34 19ZM13 33H27M9 19Q10 12 14 14Q19 7 24 13Q30 12 31 19M17 8L16 5M24 7L25 4" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>光盘章</div></div>
+ </article><article class="stripe t3"><div class="photo"><span class="portrait" role="img" aria-label="朱逗号"><span class="paint cast0" style="height:99.800796812749%;width:100%;background-size:203.9840637450199% 306.5868263473054%;background-position:99.61685823754789% 50.24154589371981%;"></span></span><b>朱逗号</b><span>荷塘夜刊主编</span></div><div class="guide">
+ <div class="pTitle"><span>04</span><h2>近春园荷塘</h2><span>月下断句馆</span></div>
+ <p class="talk">我只挪了个标点。刚才还赶我走，现在要留我吃夜宵。</p>
+ <p><b>机关</b>给“下雨天留客天留我不留”断句，先留客再送客。每换一次标点，荷叶就让出一条路。</p><p><b>解法</b>先读“下雨天，留客天。留我不？留！”再读“下雨天，留客？天留，我不留。”</p>
+ <div class="order"><p><b>对方</b>环境 → 生命 → 人文</p><p><b>我方</b>自动化 → 建筑 → 新闻</p></div></div>
+ <div class="ace"><span class="critter" role="img" aria-label="荷塘月鲤"><span class="paint sheet7" style="height:97.87234042553192%;width:100%;background-size:266.8085106382979% 272.60869565217394%;background-position:95.02551020408163% 99.62216624685138%;"></span></span><b>荷塘月鲤</b><p>重新断句</p><div><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#006d70" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M20 30Q9 19 20 6Q31 19 20 30ZM16 28Q6 28 5 14Q11 14 15 18M24 28Q34 28 35 14Q29 14 25 18M10 33H30" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>月色章</div></div>
+ </article>
+ <footer>清华园精灵　 /　馆主、规则与台词均为虚构　　地标参考　<a href="https://www.tsinghua.edu.cn/zjqh/xyfg/xyjg.htm" target="_blank" rel="noopener noreferrer">清华校园景观</a>　<a href="https://xsg.tsinghua.edu.cn/info/1003/2288.htm" target="_blank" rel="noopener noreferrer">二校门校史</a>　<a href="https://www.tsinghua.edu.cn/ysfwzx/info/1004/1007.htm" target="_blank" rel="noopener noreferrer">听涛园</a>　<a href="https://www.tsinghua.edu.cn/info/1182/46846.htm" target="_blank" rel="noopener noreferrer">紫操跑道</a>　<a href="https://dag.tsinghua.edu.cn/info/1062/2615.htm" target="_blank" rel="noopener noreferrer">日晷题铭</a></footer></section><section class="page"><header class="strip"><div>清华园　 /　挑战手册　　 02　·　03</div><h1>八馆巡礼　下篇</h1><p>三座桥、一道影子、一圈接力和一架纸飞机。别把对付航院的雷系提前用掉。</p></header>
+ <article class="stripe t4"><div class="photo"><span class="portrait" role="img" aria-label="何工"><span class="paint cast0" style="height:98.82583170254402%;width:100%;background-size:200.3913894324853% 304.15841584158414%;background-position:0.5847953216374269% 99.4180407371484%;clip-path:polygon(0 0,100% 0,100% 71%,100% 71%,100% 100%,0 100%);"></span></span><b>何工</b><span>车流总监</span></div><div class="guide">
+ <div class="pTitle"><span>05</span><h2>万泉河</h2><span>早八承重馆</span></div>
+ <p class="talk">洪峰我算过。周一第一节全校都不想迟到，这个我真没算过。</p>
+ <p><b>机关</b>把重量 1、2、3、4 的四支车队分到承重 2、3、5 的三座桥上。每队必须整队走。</p><p><b>解法</b>2 吨和 3 吨各走对应的桥，4 吨与 1 吨一起上 5 吨桥。</p>
+ <div class="order"><p><b>对方</b>水利 → 化学 → 土木</p><p><b>我方</b>机械 → 水利 → 化学</p></div></div>
+ <div class="ace"><span class="critter" role="img" aria-label="结构河狸"><span class="paint sheet4" style="height:71.97452229299364%;width:100%;background-size:266.2420382165605% 369.91150442477874%;background-position:97.57343550446998% 4.48087431693989%;"></span></span><b>结构河狸</b><p>早八承重</p><div><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#197198" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M5 28H35M7 32V10M33 32V10M7 10Q20 29 33 10M13 17V28M20 20V28M27 17V28M5 32H10M30 32H35" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>非常河狸章</div></div>
+ </article><article class="stripe t5"><div class="photo"><span class="portrait" role="img" aria-label="晏无声"><span class="paint cast0" style="height:100%;width:97.59036144578313%;background-size:210.69958847736626% 308.43373493975906%;background-position:97.76951672862454% 99.42196531791907%;"></span></span><b>晏无声</b><span>无声监考人</span></div><div class="guide">
+ <div class="pTitle"><span>06</span><h2>大礼堂前日晷</h2><span>行胜道馆</span></div>
+ <p class="talk">她递给你一张小纸条。“请用影子作答，别把刚睡着的早八鸮喊醒。”</p>
+ <p><b>机关</b>光依次从东、南、西照来。只转动影针，不许喊招式名，依次指出影子落向哪边。</p><p><b>解法</b>把影针依次拨向西、北、东，完成一场无声的“行胜于言”。</p>
+ <div class="order"><p><b>对方</b>法学 → 求真 → 物理</p><p><b>我方</b>数学 → 建筑 → 美院</p></div></div>
+ <div class="ace"><span class="critter" role="img" aria-label="行胜晷鸮"><span class="paint sheet6" style="height:81.05065666041276%;width:100%;background-size:235.2720450281426% 290.27777777777777%;background-position:96.53259361997226% 41.605839416058394%;clip-path:polygon(0 2.2%,39% 2.2%,39% 0,62% 0,62% 2.2%,100% 2.2%,100% 100%,0 100%);"></span></span><b>行胜晷鸮</b><p>恢复重力</p><div><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#86511c" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M20 6A14 14 0 1 0 20.1 6ZM20 6V10M20 30V34M6 20H10M30 20H34M14 25L24 12L22 23Z" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>行胜章</div></div>
+ </article><article class="stripe t6"><div class="photo"><span class="portrait" role="img" aria-label="马小满"><span class="paint cast1" style="height:100%;width:93.47826086956522%;background-size:216.49048625792813% 303.5573122529644%;background-position:0.3629764065335753% 0.1941747572815534%;"></span></span><b>马小满</b><span>接力队长</span></div><div class="guide">
+ <div class="pTitle"><span>07</span><h2>紫荆操场</h2><span>马杯夜训馆</span></div>
+ <p class="talk">谁在四百米就掐表了？紫操还有七十五米才到终点！</p>
+ <p><b>机关</b>从 75、100、150、175、250 米中选三张牌，恰好跑完紫操一圈 475 米。最长一棒先发。</p><p><b>解法</b>先跑 250 米，再跑 150 米和 75 米，最后两棒顺序可以对调。</p>
+ <div class="order"><p><b>对方</b>生命 → 叉院 → 电机</p><p><b>我方</b>化学 → 新闻 → 土木</p></div></div>
+ <div class="ace"><span class="critter" role="img" aria-label="三相麒麟"><span class="paint sheet6" style="height:80.6159420289855%;width:100%;background-size:227.17391304347828% 281.7977528089888%;background-position:99.43019943019944% 95.92088998763906%;"></span></span><b>三相麒麟</b><p>雷也欠费</p><div><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#a72d4c" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M9 27L25 7L32 12L16 32ZM10 9L6 14L14 21M26 19L33 26L29 32L21 24M22 11L28 16M13 23L19 28" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>接棒章</div></div>
+ </article><article class="stripe t7"><div class="photo"><span class="portrait" role="img" aria-label="燕直飞"><span class="paint cast1" style="height:95.80152671755725%;width:100%;background-size:195.41984732824426% 305.9760956175299%;background-position:98.6% 0.6769825918762089%;"></span></span><b>燕直飞</b><span>保燕试飞员</span></div><div class="guide">
+ <div class="pTitle"><span>08</span><h2>主楼广场</h2><span>低空试飞馆</span></div>
+ <p class="talk">我敢贴着黑板飞。求真同学，咱们都知道为什么。</p>
+ <p><b>机关</b>引理貂遇到直博雨燕，攻击倍率为零。先把没打出去的招变成进化任务，再把塔台交给雷系。</p><p><b>解法</b>撤回攻击，补全证明，换上雷系，再用雷课堂点名。引理貂进化成证毕貂，雨燕停飞。</p>
+ <div class="order"><p><b>对方</b>叉院 → 机械 → 航院</p><p><b>我方</b>求真 → 化学 → 自动化</p></div></div>
+ <div class="ace"><span class="critter" role="img" aria-label="直博雨燕"><span class="paint sheet1" style="height:83.26086956521739%;width:100%;background-size:272.60869565217394% 327.4151436031332%;background-position:97.10327455919395% 48.79448909299656%;"></span></span><b>直博雨燕</b><p>放心低飞</p><div><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#185c91" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M5 18L35 6L24 34L17 23L5 18ZM17 23L35 6M17 23L16 31L20 27" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>准飞章</div></div>
+ </article>
+ <footer>清华园精灵　 /　馆主、规则与台词均为虚构　　地标参考　<a href="https://www.tsinghua.edu.cn/zjqh/xyfg/xyjg.htm" target="_blank" rel="noopener noreferrer">清华校园景观</a>　<a href="https://xsg.tsinghua.edu.cn/info/1003/2288.htm" target="_blank" rel="noopener noreferrer">二校门校史</a>　<a href="https://www.tsinghua.edu.cn/ysfwzx/info/1004/1007.htm" target="_blank" rel="noopener noreferrer">听涛园</a>　<a href="https://www.tsinghua.edu.cn/info/1182/46846.htm" target="_blank" rel="noopener noreferrer">紫操跑道</a>　<a href="https://dag.tsinghua.edu.cn/info/1062/2615.htm" target="_blank" rel="noopener noreferrer">日晷题铭</a></footer></section><section class="page"><header class="strip"><div>清华园　 /　挑战手册　　 03　·　03</div><h1>四大天王　期末周</h1><p>四场分别考查质疑、预测、调试和配速。集齐八枚徽章与四枚印记，领取答辩准考证。</p></header>
+ <article class="stripe t8"><div class="photo"><span class="portrait" role="img" aria-label="罗必答"><span class="paint cast1" style="height:100%;width:93%;background-size:220.21505376344086% 307.2%;background-position:3.041144901610018% 49.71042471042471%;"></span></span><b>罗必答</b><span>证明守门人</span></div><div class="guide">
+ <div class="pTitle"><span>09</span><h2>高数天王</h2><span>理学院楼</span></div>
+ <p class="talk">这一步显然成立。如果你不觉得显然，那就轮到你上台了。</p>
+ <p><b>机关</b>五支粉笔分别值 1 到 5 分，每支用一次，要把左右黑板分成同分。题目也可能出错。</p><p><b>解法</b>提出异议。总分 15 是奇数，不能分成相等的两份整数。</p>
+ <div class="order"><p><b>对方</b>建筑 → 求真 → 法学 → 数学</p><p><b>我方</b>物理 → 建筑 → 数学 → 求真</p></div></div>
+ <div class="ace"><span class="critter" role="img" aria-label="莫比乌蛇"><span class="paint sheet6" style="height:68.54838709677419%;width:100%;background-size:252.8225806451613% 368.82352941176475%;background-position:95.77836411609499% 0.9846827133479212%;clip-path:polygon(0 0,100% 0,100% 100%,59% 100%,59% 97.6%,36% 97.6%,36% 100%,0 100%);"></span></span><b>莫比乌蛇</b><p>请补证明</p><div><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#166654" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M8 23L13 19L18 30L25 10H34M23 21L31 28M31 21L23 28" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>严谨印</div></div>
+ </article><article class="stripe t9"><div class="photo"><span class="portrait" role="img" aria-label="方无阻"><span class="paint cast1" style="height:94.17293233082707%;width:100%;background-size:192.4812030075188% 306.5868263473054%;background-position:100% 49.66183574879227%;"></span></span><b>方无阻</b><span>理想实验员</span></div><div class="guide">
+ <div class="pTitle"><span>10</span><h2>大物天王</h2><span>科学馆</span></div>
+ <p class="talk">我说忽略空气阻力。后排那位，先把重力加回来。</p>
+ <p><b>机关</b>单摆从第 0 拍的左端出发，逐拍经过中、右再折返。预报第 5、8、14 拍的位置。</p><p><b>解法</b>第 5 拍居中，第 8 拍到左，第 14 拍到右。</p>
+ <div class="order"><p><b>对方</b>土木 → 电机 → 水利 → 物理</p><p><b>我方</b>化学 → 机械 → 物理 → 美院</p></div></div>
+ <div class="ace"><span class="critter" role="img" aria-label="行胜晷鸮"><span class="paint sheet6" style="height:81.05065666041276%;width:100%;background-size:235.2720450281426% 290.27777777777777%;background-position:96.53259361997226% 41.605839416058394%;clip-path:polygon(0 2.2%,39% 2.2%,39% 0,62% 0,62% 2.2%,100% 2.2%,100% 100%,0 100%);"></span></span><b>行胜晷鸮</b><p>恢复重力</p><div><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#98591f" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M9 8H31M20 8L28 25M20 8L12 25M28 21A5 5 0 1 0 28.1 21M10 28Q16 33 21 32" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>守恒印</div></div>
+ </article><article class="stripe t10"><div class="photo"><span class="portrait" role="img" aria-label="甄能跑"><span class="paint cast1" style="height:100%;width:99.60629921259843%;background-size:202.37154150197628% 302.3622047244094%;background-position:0.7722007722007722% 99.70817120622569%;clip-path:polygon(0 0,100% 0,100% 57%,96% 70%,96% 100%,0 100%);"></span></span><b>甄能跑</b><span>机房守夜人</span></div><div class="guide">
+ <div class="pTitle"><span>11</span><h2>程设天王</h2><span>东主楼</span></div>
+ <p class="talk">你说在你电脑上能跑。行，下一位考生请把电脑也带上来答辩。</p>
+ <p><b>机关</b>只准写两条指令，每条可选加一或翻倍。让 1 变 4、0 变 2，还要通过隐藏测试。</p><p><b>解法</b>先加一再翻倍。1 变 4，0 变 2，隐藏输入 4 变 10。</p>
+ <div class="order"><p><b>对方</b>电子 → 叉院 → 自动化 → 计算机</p><p><b>我方</b>环境 → 电机 → 电子 → 机械</p></div></div>
+ <div class="ace"><span class="critter" role="img" aria-label="贵算松鼠"><span class="paint sheet2" style="height:92.03747072599532%;width:100%;background-size:293.6768149882904% 319.08396946564886%;background-position:97.58162031438935% 0.4645760743321719%;"></span></span><b>贵算松鼠</b><p>贵系报价</p><div><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#653799" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M14 12L6 20L14 28M26 12L34 20L26 28M23 8L17 32" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>全绿印</div></div>
+ </article><article class="stripe t11"><div class="photo"><span class="portrait" role="img" aria-label="贾一圈"><span class="paint cast1" style="height:95.84905660377359%;width:100.00000000000001%;background-size:193.20754716981133% 302.3622047244094%;background-position:99.19028340080972% 99.70817120622569%;clip-path:polygon(5% 0,100% 0,100% 100%,0 100%,0 73%,6% 53%);"></span></span><b>贾一圈</b><span>最后一圈教练</span></div><div class="guide">
+ <div class="pTitle"><span>12</span><h2>体测天王</h2><span>东大操场</span></div>
+ <p class="talk">我保证这是最后一圈。你问的是哪一个项目？</p>
+ <p><b>机关</b>初始体力 3，四段跑满 8 格。冲刺耗 2 进 3 格，跟跑回 1 进 1 格。第 2、4 段逆风，冲刺少进 1 格。</p><p><b>解法</b>冲刺、跟跑、冲刺、跟跑。累计 3、4、7、8 格，最后还剩 1 点体力。</p>
+ <div class="order"><p><b>对方</b>水利 → 电机 → 自动化 → 航院 → 生命</p><p><b>我方</b>土木 → 经管 → 电子 → 自动化 → 建筑</p></div></div>
+ <div class="ace"><span class="critter" role="img" aria-label="学堂鹿"><span class="paint sheet5" style="height:100%;width:90.80459770114942%;background-size:317.46835443037975% 288.2758620689655%;background-position:96.97322467986031% 97.43589743589743%;"></span></span><b>学堂鹿</b><p>学堂鹿过</p><div><svg viewBox="0 0 54 56" class="medal" aria-hidden="true"><path d="M27 55L4 41V15L27 1L50 15V41Z" fill="#daaa54"/><path d="M27 51L7 39V17L27 5L47 17V39Z" fill="#a32d40" stroke="#ffe69d" stroke-width="2"/><path transform="translate(7,8)" d="M20 11A11 11 0 1 0 20.1 11ZM16 6H24M20 6V11M27 14L31 10M28 8L33 13M20 22L25 17" fill="none" stroke="#fff6dd" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>完赛印</div></div>
+ </article>
+ <footer>清华园精灵　 /　馆主、规则与台词均为虚构　　地标参考　<a href="https://www.tsinghua.edu.cn/zjqh/xyfg/xyjg.htm" target="_blank" rel="noopener noreferrer">清华校园景观</a>　<a href="https://xsg.tsinghua.edu.cn/info/1003/2288.htm" target="_blank" rel="noopener noreferrer">二校门校史</a>　<a href="https://www.tsinghua.edu.cn/ysfwzx/info/1004/1007.htm" target="_blank" rel="noopener noreferrer">听涛园</a>　<a href="https://www.tsinghua.edu.cn/info/1182/46846.htm" target="_blank" rel="noopener noreferrer">紫操跑道</a>　<a href="https://dag.tsinghua.edu.cn/info/1062/2615.htm" target="_blank" rel="noopener noreferrer">日晷题铭</a></footer></section></div>
+<script>
+function mountGym(i, host, win) {
+  const doc = host.ownerDocument;
+  const steps = [];
+  let picked = null;
+  let finished = false;
+  let draw;
+
+  const notice = doc.createElement('div');
+  notice.className = 'feedback';
+  notice.setAttribute('role', 'status');
+  notice.setAttribute('aria-atomic', 'true');
+
+  function add(tag, cls, text = '', parent = host) {
+    const el = doc.createElement(tag);
+    if (cls) el.className = cls;
+    el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  }
+  function note(text) {
+    notice.textContent = text;
+  }
+  function button(parent, label, action, cls = '') {
+    const b = add('button', cls, label, parent);
+    b.type = 'button';
+    b.addEventListener('click', () => {
+      if (!finished && host.contains(b)) action();
+    });
+    return b;
+  }
+  function choices(labels, action) {
+    const row = add('div', 'choices');
+    return labels.map((label, k) => button(row, label, () => action(k)));
+  }
+  function board(...lines) {
+    const box = add('div', 'board');
+    lines.forEach((line, index) => {
+      if (index) box.appendChild(doc.createElement('br'));
+      box.appendChild(doc.createTextNode(line));
+    });
+  }
+  function complete(text) {
+    finished = true;
+    win(text);
+  }
+  function render(message = '') {
+    host.replaceChildren();
+    draw();
+    const controls = add('div', 'choices');
+    button(controls, '撤销', () => {
+      if (picked !== null) picked = null;
+      else steps.pop();
+      render();
+    }, 'soft').disabled = picked === null && steps.length === 0;
+    button(controls, '重来', () => {
+      steps.length = 0;
+      picked = null;
+      render('本馆机关已重置。');
+    }, 'soft');
+    host.appendChild(notice);
+    note(message);
+  }
+
+  // 每题按当前进度取出题面。答错只给线索，之前的正确选择继续保留。
+  function rounds(question, tasks, solution) {
+    draw = () => {
+      const n = steps.length;
+      const task = tasks[n];
+      add('p', 'ask', question);
+      const heading = '第 ' + (n + 1) + ' / ' + tasks.length + ' 步　' + task.title;
+      board(heading, ...task.lines);
+      choices(task.options, k => {
+        if (k !== task.correct) {
+          note(Array.isArray(task.miss) ? task.miss[k] : task.miss);
+          return;
+        }
+        steps.push(task.options[k]);
+        if (steps.length === tasks.length) complete(solution);
+        else render(task.pass);
+      });
+    };
+  }
+
+  if (i === 0 || i === 1) {
+    const gate = i === 0;
+    const labels = gate ? ['1', '2', '3'] : ['A 区', 'B 区', 'C 区'];
+    const hints = gate
+      ? ['先看门牌，别急着翻校史。', '大拱小拱都算，两侧各有一座。', '名字带“二”，建成的次序可不一定是二。']
+      : ['小班讨论只要一间小教室。', '全校大课需要最大的教室。', '中班研讨还有一个合适的区。'];
+    draw = () => {
+      const n = steps.length;
+      const trail = [...steps, ...Array(3 - n).fill('？')].join(' → ');
+      add('p', 'ask', gate
+        ? '按顺序输入三个数。先看校门名字，再数拱门，最后看它是清华第几座主校门。'
+        : '六教连排了三节课。按小班讨论、大课、中班研讨的顺序，依次赶到对应教学区。');
+      board(gate ? '二校门是清华最早的主校门，中间一座大拱，两侧各一座小拱。'
+        : 'A 区中教室　B 区小教室　C 区大教室', trail);
+      choices(labels, k => {
+        if (k !== [1, 2, 0][n]) {
+          note(hints[n]);
+          return;
+        }
+        steps.push(labels[k]);
+        if (steps.length < 3) render(gate ? '咔哒，下一位。' : '签到成功，快去下一节课。');
+        else complete(gate ? '密码 231。二校门有三座拱门，却是清华第一座主校门。' : 'B → C → A，小班、大课、中班全勤。雷课堂没能抓到你迟到。');
+      });
+    };
+  } else if (i === 2) {
+    const prices = [1, 2, 4];
+    const meals = ['米饭 1 元', '青菜 2 元', '鸡腿 4 元'];
+    const balance = () => steps.reduce((cash, k, n) => n === 0
+      ? Math.floor((cash - prices[k]) / 2) : cash - prices[k], 10);
+    draw = () => {
+      const cash = balance();
+      add('p', 'ask', '饭卡有 10 元，三样各买一份。买完第一份，贡大金鹊就把剩余的钱减半，零头向下取整。');
+      board('余额 ' + cash + ' 元　' + (steps.length ? '已经腰斩' : '尚未腰斩'),
+        '餐盘　' + (steps.length ? steps.map(k => meals[k].split(' ')[0]).join('、') : '空空如也'));
+      const buttons = choices(meals, k => {
+        if (cash < prices[k]) {
+          note('饭卡余额不足。撤销或重来，试试把大头花在腰斩之前。');
+          return;
+        }
+        steps.push(k);
+        if (steps.length === 3) {
+          complete('先买 4 元鸡腿，余下 6 元减半成 3 元，正好买齐米饭和青菜。');
+          return;
+        }
+        const need = prices.reduce((sum, price, j) => sum + (steps.includes(j) ? 0 : price), 0);
+        const now = balance();
+        const info = steps.length === 1 ? '余额从 ' + (cash - prices[k]) + ' 元减到 ' + now + ' 元。' : '';
+        render(info + (need > now ? '还需 ' + need + ' 元，得换个点餐顺序。' : '剩下的餐费刚刚好。'));
+      });
+      steps.forEach(k => { buttons[k].disabled = true; });
+    };
+  } else if (i === 3) {
+    const options = ['下雨天，留客？天留，我不留。', '下雨天，留客天。留我不？留！'];
+    rounds('荷塘月鲤只许你动标点。用同一串字，先留客避雨，再婉拒留宿。', [
+      { title: '留客', lines: ['下雨天留客天留我不留'], options, correct: 1,
+        miss: '客人已经撑伞走了。最后一个“不”应该跟谁站在一起？', pass: '客人坐下了。现在换一种断句。' },
+      { title: '送客', lines: ['下雨天留客天留我不留'], options, correct: 0,
+        miss: '最后一声“留！”又把人请回来了。试试让“不”紧挨着“留”。' }
+    ], '“留我不？留！”是留客，“天留，我不留。”是送客。荷塘月鲤收起了墨笔。');
+  } else if (i === 4) {
+    const teams = [1, 2, 3, 4];
+    const bridges = [2, 3, 5];
+    draw = () => {
+      const loads = bridges.map(cap => steps.filter(s => s.cap === cap).map(s => s.weight));
+      const left = bridges.map((cap, j) => cap - loads[j].reduce((n, w) => n + w, 0));
+      add('p', 'ask', '四支车队同时过万泉河。先选一支车队，再选一座桥。车队不能拆分，每座桥都不能超载。');
+      board(...bridges.map((cap, j) => cap + ' 吨桥　' +
+        (loads[j].length ? loads[j].join(' + ') + ' 吨' : '空桥') + '　余 ' + left[j] + ' 吨'));
+      const buttons = choices(teams.map(w => w + ' 吨车'), k => {
+        picked = teams[k] === picked ? null : teams[k];
+        render(picked === null ? '已取消选车。' : '选中了 ' + picked + ' 吨车队，请选桥。');
+      });
+      teams.forEach((w, j) => {
+        buttons[j].disabled = steps.some(s => s.weight === w);
+        buttons[j].setAttribute('aria-pressed', String(picked === w));
+      });
+      choices(bridges.map(c => c + ' 吨桥'), j => {
+        if (picked === null) {
+          note('桥已经就位，先选一支车队。');
+          return;
+        }
+        if (left[j] < picked) {
+          note('差 ' + (picked - left[j]) + ' 吨承重。换座桥，或撤销选车后调整前面的安排。');
+          return;
+        }
+        const message = picked + ' 吨车队已在 ' + bridges[j] + ' 吨桥就位。';
+        steps.push({weight: picked, cap: bridges[j]});
+        left[j] -= picked;
+        picked = null;
+        if (steps.length === 4) {
+          complete('2 吨、3 吨车各走同吨位的桥，1 吨与 4 吨共走 5 吨桥。结构非常河狸！');
+          return;
+        }
+        const largest = Math.max(...teams.filter(w => !steps.some(s => s.weight === w)));
+        render(Math.max(...left) < largest ? '余下的桥位放不下 ' + largest + ' 吨车队了。撤销后给大车让位。' : message);
+      });
+    };
+  } else if (i === 5) {
+    const dirs = ['东', '南', '西', '北'];
+    rounds('行胜晷鸮在大礼堂前转动光源。看光从哪边来，选出晷针的影子指向哪边。', [0, 1, 2].map(k => ({
+      title: '光从' + dirs[k] + '边照来', lines: ['北在上，南在下，左西右东。'],
+      options: dirs, correct: (k + 2) % 4,
+      miss: '面朝光源时，影子就在你的背后。', pass: '影子指向' + dirs[(k + 2) % 4] + '，晷针转到了下一刻。'
+    })), '光从东、南、西依次照来，影子依次指向西、北、东。行胜于言。');
+  } else if (i === 6) {
+    const cards = [75, 100, 150, 175, 250];
+    draw = () => {
+      const sum = steps.reduce((n, v) => n + v, 0);
+      add('p', 'ask', '这场游戏里紫荆操场一圈 475 米。选三张不同的里程牌跑接力，第一棒必须最长，三棒正好跑完一圈。');
+      board('第 ' + steps.length + ' / 3 棒　累计 ' + sum + ' 米',
+        steps.length ? steps.map(n => n + ' 米').join(' → ') : '跑到 400 米别停，还差 75 米。');
+      const buttons = choices(cards.map(n => n + ' 米'), k => {
+        if (steps.length === 3) {
+          note('三棒已跑完，撤销一棒或重新发令。');
+          return;
+        }
+        const v = cards[k];
+        steps.push(v);
+        const deficit = 475 - sum - v;
+        const firstLongest = steps.every(w => w <= steps[0]);
+        if (steps.length === 3 && !deficit && firstLongest) {
+          complete(steps.join(' + ') + ' = 475 米。首棒最长，顺利交棒，整圈有效！');
+          return;
+        }
+        const progress = deficit === 75 ? '刚跑到 400 米，还差 75 米！' :
+          deficit > 0 ? '还差 ' + deficit + ' 米。' :
+          deficit < 0 ? '多跑了 ' + (-deficit) + ' 米。' : '距离正好。';
+        if (!firstLongest) render(progress + '第一棒必须最长，试试换个人领跑。');
+        else if (steps.length === 3) render(progress + '已经交了三棒，请撤销调整。');
+        else render(progress);
+      });
+      cards.forEach((n, k) => { buttons[k].disabled = steps.includes(n); });
+    };
+  } else if (i === 7) {
+    rounds('主楼广场试飞中。帮引理貂完成进化，再留住准备换下的直博雨燕。', [
+      {title: '低空遭遇', lines: ['求真 → 航院　伤害 ×0'], options: ['继续攻击', '撤回攻击', '大喊显然'], correct: 1,
+       miss: ['“求真同学不许打飞机！”本场有单向免疫。', '', '引理貂已经擦干净了半块黑板，等你补上省略的部分。'], pass: '成功撤招。黑板上多了一道题。'},
+      {title: '飞机为什么能飞？', lines: ['手里有一盒粉笔。'], options: ['补全证明', '写下略证', '让飞机自证'], correct: 0,
+       miss: '整盒粉笔还没动。求真这堂课不接受“显然”或“略”。', pass: '最后一根粉笔用完，引理貂进化成了证毕貂。'},
+      {title: '塔台收到雷雨预警', lines: ['直博雨燕即将发动「放心低飞」。'], options: ['证毕貂再试', '换上电机', '换上雷系'], correct: 2,
+       miss: ['进化也不能绕过求真禁手。', '电机管供电。能开雷课堂的是自动化。', ''], pass: '雷厉风羊上场，签到屏亮了。'},
+      {title: '让雨燕留场', lines: ['本馆要求所有飞行员留场答到。'], options: ['雷课堂点名', '等它降落', '批准换人'], correct: 0,
+       miss: '让它飞走就抓不到了。试试全班最不想在课前听见的那句话。'}
+    ], '撤回攻击，补全证明，换上雷系，用「雷课堂点名」锁住直博雨燕，打出双倍伤害！');
+  } else {
+    throw new RangeError('道馆编号应为 0 至 7。');
+  }
+  render();
+}
+
+function mountElite(i, host, win) {
+  "use strict";
+  host.replaceChildren();
+  let solved = false;
+  function finish(message) {
+    if (solved) return;
+    solved = true;
+    win(message);
+  }
+  function add(tag, className, text, parent = host) {
+    const node = host.ownerDocument.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    parent.appendChild(node);
+    return node;
+  }
+  function button(parent, text, onClick, soft = false) {
+    const btn = add("button", soft ? "soft" : "", text, parent);
+    btn.type = "button";
+    btn.addEventListener("click", () => {
+      if (!solved) onClick();
+    });
+    return btn;
+  }
+  function board() { return add("div", "board"); }
+  function choices() { return add("div", "choices"); }
+  function feedback() {
+    const box = add("div", "feedback");
+    box.setAttribute("role", "status");
+    return box;
+  }
+  function ask(text) { add("p", "ask", text); }
+  function resetButtons(undo, reset) {
+    const row = choices();
+    button(row, "撤销", undo, true);
+    button(row, "重置", reset, true);
+  }
+
+  if (i === 8) {
+    ask("“显然，这五支粉笔能分成数字和相等的两组。”每支只能用一次，不能折断。点数字把粉笔移到另一边，也可以质疑这句话。");
+    const values = [1, 2, 3, 4, 5];
+    const left = new Set();
+    const leftView = board();
+    const rightView = board();
+    const numbers = choices();
+    const actions = choices();
+    const reasons = add("div", "");
+    const message = feedback();
+    const sum = list => list.reduce((a, b) => a + b, 0);
+    const describe = list => list.length ? list.join("＋") + " ＝ " + sum(list) : "空";
+    const keys = values.map(n => button(numbers, String(n), () => {
+      if (left.has(n)) left.delete(n);
+      else left.add(n);
+      draw();
+    }));
+    function draw() {
+      const first = values.filter(n => left.has(n));
+      const second = values.filter(n => !left.has(n));
+      leftView.textContent = "左组　" + describe(first);
+      rightView.textContent = "右组　" + describe(second);
+      keys.forEach((key, idx) => key.setAttribute("aria-pressed", String(left.has(values[idx]))));
+      reasons.hidden = true;
+      message.textContent = "";
+    }
+    button(actions, "验算", () => {
+      const n = sum([...left]);
+      message.textContent = "两组相差 " + Math.abs(15 - 2 * n) + "。移动一支粉笔，差值会改变一个偶数。";
+    });
+    button(actions, "提出异议", () => {
+      reasons.hidden = false;
+      message.textContent = "证毕貂递来粉笔。你的理由是？";
+    });
+    button(actions, "重置", () => { left.clear(); draw(); }, true);
+    const reasonRow = add("div", "choices", "", reasons);
+    button(reasonRow, "支数是奇数", () => {
+      message.textContent = "支数不同也能等和。比如 1＋2 和 3，三支就够。";
+    });
+    button(reasonRow, "总和是奇数", () => {
+      finish("五个数字的和是 15。两组若等和，总和必为偶数。证毕貂擦掉了“显然”。");
+    });
+    draw();
+    return;
+  }
+
+  if (i === 9) {
+    ask("单摆每拍走一格，到端点就折返。观察前三拍，依次预报第 5、8、14 拍的位置。");
+    board().textContent = "第 0 拍 左　→　第 1 拍 中　→　第 2 拍 右";
+    const beats = [5, 8, 14];
+    const cycle = ["左", "中", "右", "中"];
+    const picks = [];
+    const display = board();
+    const row = choices();
+    function render() {
+      display.textContent = beats.map((beat, k) => beat + " 拍 " + (picks[k] || "？")).join("　");
+      message.textContent = picks.length < beats.length ? "请选择第 " + beats[picks.length] + " 拍的位置。" : "预报填好了，可以提交或撤销。";
+      options.forEach(btn => { btn.disabled = picks.length === beats.length; });
+    }
+    const options = ["左", "中", "右"].map(pos => button(row, pos, () => {
+      if (picks.length < beats.length) picks.push(pos);
+      render();
+    }));
+    button(choices(), "提交预报", () => {
+      if (picks.length < beats.length) {
+        message.textContent = "还差 " + (beats.length - picks.length) + " 拍。请继续选位置。";
+        return;
+      }
+      const wrong = beats.findIndex((t, k) => cycle[t % 4] !== picks[k]);
+      if (wrong !== -1) {
+        picks.length = wrong;
+        render();
+        message.textContent = "从第 " + beats[wrong] + " 拍重新预报。右端折返后先经过中间，每四拍回到原位。";
+        return;
+      }
+      finish("左、中、右、中，四拍一轮。第 5 拍在中间，第 8 拍在左端，第 14 拍在右端。");
+    });
+    resetButtons(() => { picks.pop(); render(); }, () => { picks.length = 0; render(); });
+    const message = feedback();
+    render();
+    return;
+  }
+
+  if (i === 10) {
+    ask("按顺序选两条指令，可以重复。用同一段程序通过两组公开测试和一组隐藏测试。");
+    board().textContent = "公开测试　1 → 4　　0 → 2";
+    const program = [];
+    const display = board();
+    const row = choices();
+    const ops = ["+1", "×2"];
+    function run(x) { return program.reduce((v, op) => op === "+1" ? v + 1 : v * 2, x); }
+    function render() {
+      display.textContent = "输入 → " + (program[0] || "？") + " → " + (program[1] || "？");
+      message.textContent = "";
+      options.forEach(btn => { btn.disabled = program.length === 2; });
+    }
+    const options = ops.map(op => button(row, op, () => {
+      if (program.length < 2) program.push(op);
+      render();
+    }));
+    button(choices(), "提交评测", () => {
+      if (program.length !== 2) {
+        message.textContent = "程序还没写完，需要恰好两条指令。";
+        return;
+      }
+      for (const [x, expected] of [[1, 4], [0, 2], [4, 10]]) {
+        const actual = run(x);
+        if (actual !== expected) {
+          message.textContent = "WA！输入 " + x + "，你的输出是 " + actual + "，应为 " + expected + "。撤销或重置后再试。";
+          return;
+        }
+      }
+      finish("AC！先加 1 再乘 2。输入 1、0 分别得到 4、2，隐藏测试 4 也正确输出了 10。");
+    });
+    resetButtons(() => { program.pop(); render(); }, () => { program.length = 0; render(); });
+    const message = feedback();
+    render();
+    return;
+  }
+
+  if (i === 11) {
+    ask("四段内跑满 8 格。冲刺耗 2 点体力，顺风跑 3 格，逆风跑 2 格。跟跑总能前进 1 格并恢复 1 点体力，上限 5 点。");
+    board().textContent = "第 1、3 段顺风　·　第 2、4 段逆风";
+    const history = [];
+    const meter = board();
+    const track = board();
+    const row = choices();
+    const sprint = button(row, "冲刺", () => step(true));
+    const follow = button(row, "跟跑", () => step(false));
+    resetButtons(() => { history.pop(); render(); }, () => { history.length = 0; render(); });
+    const message = feedback();
+    function step(fast) {
+      if (history.length >= 4 || (fast && sprint.disabled)) return;
+      history.push(fast);
+      render();
+    }
+    function render() {
+      let stamina = 3, distance = 0;
+      history.forEach((fast, k) => {
+        stamina = fast ? stamina - 2 : Math.min(5, stamina + 1);
+        distance += fast ? (k % 2 === 0 ? 3 : 2) : 1;
+      });
+      const done = history.length === 4;
+      sprint.disabled = done || stamina < 2;
+      follow.disabled = done;
+      meter.textContent = "体力 " + stamina + " / 5　　路程 " + distance + " / 8";
+      track.textContent = [0, 1, 2, 3].map(k => k >= history.length ? "·" : history[k] ? "冲" : "跟").join("　→　");
+      if (done && distance >= 8) {
+        finish("冲刺、跟跑、冲刺、跟跑。两次冲刺都踩在顺风段，正好跑满 8 格，还剩 1 点体力。");
+        return;
+      }
+      if (done) {
+        message.textContent = "还差 " + (8 - distance) + " 格。把冲刺留给顺风段，撤销或重置后再跑。";
+        return;
+      }
+      message.textContent = "第 " + (history.length + 1) + " 段" + (history.length % 2 === 0 ? "顺风" : "逆风") + "。" + (stamina < 2 ? "体力不足，跟跑恢复。" : "");
+    }
+    render();
+  }
+}
+
+const {levels,dex,mini,portraits,emblems,matrix}={"levels":[{"id":1,"elite":false,"place":"二校门","title":"迎新合影馆","name":"焦学长","role":"迎新摄影师","badge":"一门二号","color":"#684091","intro":"都说了在第一馆集合，你们怎么全跑到西门去了？","puzzle":"三拱快门","goal":"把校门名字里的数字、拱洞数和它在历代主校门里的次序，依次拍成一串密码。","hint":"最早的主校门，后来才叫二校门。","solution":"拍 2、3、1。最后一张正好拍到龟背上的三拱门。","foes":["news","arch"],"team":["civil","life"],"tactic":"拍照时先让学堂鹿挡住记者，再让结构河狸检查龟背模型的承重。","win":"别动，再拍一张。刚才二校门自己往右爬了半米。","answer":["life","civil"],"orderCount":1},{"id":2,"elite":false,"place":"六教","title":"全勤迷宫馆","name":"常点名","role":"雷课堂助教","badge":"全勤","color":"#47489b","intro":"人到了六教，课在另一个区。这种情况我一般算你到了一半。","puzzle":"课表大挪移","goal":"按小班、大课、中班的顺序连赶三节课。六教 A 区是中教室，B 区小，C 区大。","hint":"六教里的大课在 C 区，小班在 B 区。","solution":"依次进 B、C、A。签到记录终于和本人在同一个区了。","foes":["mech","auto"],"team":["ee","auto"],"tactic":"让雷系先点名，机械臂会自己举手。无系留到最后，给对面的雷课堂断网。","win":"你居然三节都到了。下学期给你排个无缝早八。","answer":["auto","ee"],"orderCount":1},{"id":3,"elite":false,"place":"听涛园","title":"饭卡道馆","name":"邵一勺","role":"窗口掌勺人","badge":"光盘","color":"#aa441f","intro":"同学，饭管够。经管说预算只管到你刷第一下卡。","puzzle":"先刷哪一碗","goal":"卡里有 10 元。米饭 1 元、青菜 2 元、鸡腿 4 元各买一份。刷完第一单，余额减半，舍去零头。","hint":"先花掉的钱不会被砍。","solution":"先买 4 元餐，剩余 6 元减半，正好够再买 1 元和 2 元两份。","foes":["art","sem"],"team":["cs","sem"],"tactic":"用贡大金鹊砍掉美院的烫金预算，再让贵系给金鹊报个价。","win":"别急着走，阿姨给你多加一勺。这个不走经费。","answer":["sem","cs"],"orderCount":1},{"id":4,"elite":false,"place":"近春园荷塘","title":"月下断句馆","name":"朱逗号","role":"荷塘夜刊主编","badge":"月色","color":"#006d70","intro":"我只挪了个标点。刚才还赶我走，现在要留我吃夜宵。","puzzle":"荷叶两条路","goal":"给“下雨天留客天留我不留”断句，先留客再送客。每换一次标点，荷叶就让出一条路。","hint":"把“不留”拆成一问一答，再把它连回一句拒绝。","solution":"先读“下雨天，留客天。留我不？留！”再读“下雨天，留客？天留，我不留。”","foes":["env","life","hum"],"team":["news","auto","arch"],"tactic":"先用雷雨搅动荷塘，再用高墙遮住日照。给月鲤留一条八个字的新闻。","win":"稿费按字算。你这两个标点，财务还没想好怎么算。","answer":["auto","arch","news"],"orderCount":1},{"id":5,"elite":false,"place":"万泉河","title":"早八承重馆","name":"何工","role":"车流总监","badge":"非常河狸","color":"#197198","intro":"洪峰我算过。周一第一节全校都不想迟到，这个我真没算过。","puzzle":"桥上全是车","goal":"把重量 1、2、3、4 的四支车队分到承重 2、3、5 的三座桥上。每队必须整队走。","hint":"先安排最重的 4 号车队。","solution":"2 吨和 3 吨各走对应的桥，4 吨与 1 吨一起上 5 吨桥。","foes":["hydro","chem","civil"],"team":["chem","mech","hydro"],"tactic":"机械先排水，水利再稀释，最后让化学拆掉河狸的水泥护盾。","win":"这份早八交通方案，我只能给四个字。非常河狸。","answer":["mech","hydro","chem"],"orderCount":1},{"id":6,"elite":false,"place":"大礼堂前日晷","title":"行胜道馆","name":"晏无声","role":"无声监考人","badge":"行胜","color":"#86511c","intro":"她递给你一张小纸条。“请用影子作答，别把刚睡着的早八鸮喊醒。”","puzzle":"影子替你答","goal":"光依次从东、南、西照来。只转动影针，不许喊招式名，依次指出影子落向哪边。","hint":"影子总背着光走。","solution":"把影针依次拨向西、北、东，完成一场无声的“行胜于言”。","foes":["law","qz","phys"],"team":["math","art","arch"],"tactic":"先用数学拆法学的逻辑，建筑让求真迷路。把美院的错视画留给物理。","win":"她翻过纸条。背面写着“满分”。早八鸮还没醒。","answer":["math","arch","art"],"orderCount":1},{"id":7,"elite":false,"place":"紫荆操场","title":"马杯夜训馆","name":"马小满","role":"接力队长","badge":"接棒","color":"#a72d4c","intro":"谁在四百米就掐表了？紫操还有七十五米才到终点！","puzzle":"多出来的七十五米","goal":"从 75、100、150、175、250 米中选三张牌，恰好跑完紫操一圈 475 米。最长一棒先发。","hint":"先定最长的一棒，再用 475 减去它，找出余下两棒。","solution":"先跑 250 米，再跑 150 米和 75 米，最后两棒顺序可以对调。","foes":["life","iiis","power"],"team":["civil","news","chem"],"tactic":"化学压住生命，新闻突击采访茶园。土木的接地桩专门留给三相麒麟。","win":"你以为终点发水？来，拿好下一棒。","answer":["chem","news","civil"],"orderCount":1},{"id":8,"elite":false,"place":"主楼广场","title":"低空试飞馆","name":"燕直飞","role":"保燕试飞员","badge":"准飞","color":"#185c91","intro":"我敢贴着黑板飞。求真同学，咱们都知道为什么。","puzzle":"求真禁手","goal":"引理貂遇到直博雨燕，攻击倍率为零。先把没打出去的招变成进化任务，再把塔台交给雷系。","hint":"打不了飞机，还能证明它为什么能飞。看看谁能把雨燕点名留下。","solution":"撤回攻击，补全证明，换上雷系，再用雷课堂点名。引理貂进化成证毕貂，雨燕停飞。","foes":["iiis","mech","aero"],"team":["auto","qz","chem"],"tactic":"求真先查茶园的算法证明。化学也能打机械，把唯一的雷系留给最后那架飞机。","win":"求真交了证明，雷系交了作业。只有航院交了延误说明。","answer":["qz","chem","auto"],"orderCount":1},{"id":9,"elite":true,"place":"理学院楼","title":"高数","name":"罗必答","role":"证明守门人","badge":"严谨","color":"#166654","intro":"这一步显然成立。如果你不觉得显然，那就轮到你上台了。","puzzle":"显然分不平","goal":"五支粉笔分别值 1 到 5 分，每支用一次，要把左右黑板分成同分。题目也可能出错。","hint":"先算总数。你也可以质疑出题人。","solution":"提出异议。总分 15 是奇数，不能分成相等的两份整数。","foes":["arch","qz","law","math"],"team":["qz","math","arch","phys"],"tactic":"龟划大师能赢数学，也能赢求真。但能让证毕貂在六教迷路的，只有它。","win":"你敢在“显然”后面画问号。这门课你过了。","answer":["phys","arch","math","qz"],"orderCount":1},{"id":10,"elite":true,"place":"科学馆","title":"大物","name":"方无阻","role":"理想实验员","badge":"守恒","color":"#98591f","intro":"我说忽略空气阻力。后排那位，先把重力加回来。","puzzle":"永不下课的摆","goal":"单摆从第 0 拍的左端出发，逐拍经过中、右再折返。预报第 5、8、14 拍的位置。","hint":"第 0 拍在左端。四拍之后，它回到同一个位置和运动方向。","solution":"第 5 拍居中，第 8 拍到左，第 14 拍到右。","foes":["civil","power","hydro","phys"],"team":["phys","art","mech","chem"],"tactic":"先把机械留给发电的麒麟，水獭交给物理。最后用美院的错视图骗过日晷。","win":"实验结果和理论一致。那今天难写的是误差分析了。","answer":["chem","mech","phys","art"],"orderCount":1},{"id":11,"elite":true,"place":"东主楼","title":"程设","name":"甄能跑","role":"机房守夜人","badge":"全绿","color":"#653799","intro":"你说在你电脑上能跑。行，下一位考生请把电脑也带上来答辩。","puzzle":"样例全过","goal":"只准写两条指令，每条可选加一或翻倍。让 1 变 4、0 变 2，还要通过隐藏测试。","hint":"从零开始，连翻两倍还是零。","solution":"先加一再翻倍。1 变 4，0 变 2，隐藏输入 4 变 10。","foes":["ee","iiis","auto","cs"],"team":["mech","ee","env","power"],"tactic":"无系能打雷系，电机也能。先给茶园分配电机，再用机械拔掉贵系的插头。","win":"恭喜，全绿。刚才那行“本机能跑”可以从简历上删了。","answer":["env","power","ee","mech"],"orderCount":1},{"id":12,"elite":true,"place":"东大操场","title":"体测","name":"贾一圈","role":"最后一圈教练","badge":"完赛","color":"#a32d40","intro":"我保证这是最后一圈。你问的是哪一个项目？","puzzle":"逆风最后一圈","goal":"初始体力 3，四段跑满 8 格。冲刺耗 2 进 3 格，跟跑回 1 进 1 格。第 2、4 段逆风，冲刺少进 1 格。","hint":"逆风时跟跑，留体力给顺风。体力到零也能跟跑。","solution":"冲刺、跟跑、冲刺、跟跑。累计 3、4、7、8 格，最后还剩 1 点体力。","foes":["hydro","power","auto","aero","life"],"team":["auto","sem","ee","arch","civil"],"tactic":"土木要截水利，雷系要拦航院。把最慢的龟划大师留到最后，让它背着二校门去接学堂鹿。","win":"龟划大师把二校门背到了终点。焦学长举起相机。“上回拍的是入学照，这回，拍毕业照。”","answer":["civil","sem","ee","auto","arch"],"orderCount":1}],"dex":{"auto":{"id":"auto","label":"自动化","alias":"雷系","name":"雷厉风羊","move":"雷课堂点名","art":{"name":"雷厉风羊","sheet":"plate-1.png","box":[800,3,429,402]}},"aero":{"id":"aero","label":"航院","name":"直博雨燕","move":"放心低飞","art":{"name":"直博雨燕","sheet":"plate-1.png","box":[771,425,460,383]}},"qz":{"id":"qz","label":"求真","name":"证毕貂","move":"不能不妨","art":{"name":"证毕貂","sheet":"plate-1.png","box":[763,810,454,427]}},"cs":{"id":"cs","label":"计算机","alias":"贵系","name":"贵算松鼠","move":"贵系报价","art":{"name":"贵算松鼠","sheet":"plate-2.png","box":[807,4,427,393]}},"sem":{"id":"sem","label":"经管","alias":"贡大系","name":"贡大金鹊","move":"预算腰斩","art":{"name":"贡大金鹊","sheet":"plate-2.png","box":[780,424,466,397]}},"art":{"id":"art","label":"美院","name":"终稿变色龙","move":"再改一版","art":{"name":"终稿变色龙","sheet":"plate-2.png","box":[777,849,457,398]}},"ee":{"id":"ee","label":"电子","alias":"无系","name":"无线电蝠","move":"无系无网","art":{"name":"无线电蝠","sheet":"plate-3.png","box":[750,4,482,409],"cssClipPolygon":"0 0,100% 0,100% 100%,75% 100%,75% 94.6%,26% 94.6%,26% 100%,0 100%"}},"iiis":{"id":"iiis","label":"叉院","alias":"茶园","name":"姚控茶熊","move":"姚控飞机","art":{"name":"姚控茶熊","sheet":"plate-3.png","box":[746,393,478,426],"cssClipPolygon":"0 5.2%,26% 5.2%,26% 0,75% 0,75% 5.2%,100% 5.2%,100% 100%,0 100%"}},"mech":{"id":"mech","label":"机械","name":"一钳机蟹","move":"常数断电","art":{"name":"一钳机蟹","sheet":"plate-3.png","box":[718,843,505,406]}},"civil":{"id":"civil","label":"土木","name":"结构河狸","move":"早八承重","art":{"name":"结构河狸","sheet":"plate-4.png","box":[764,41,471,339]}},"hydro":{"id":"hydro","label":"水利","name":"万泉通獭","move":"无中生水","art":{"name":"万泉通獭","sheet":"plate-4.png","box":[756,420,487,375]}},"arch":{"id":"arch","label":"建筑","name":"龟划大师","move":"六教寻路","art":{"name":"龟划大师","sheet":"plate-4.png","box":[749,827,488,399]}},"env":{"id":"env","label":"环境","name":"水木清蛙","move":"荷塘环评","art":{"name":"水木清蛙","sheet":"plate-5.png","box":[831,6,412,378]}},"chem":{"id":"chem","label":"化学","name":"自强不蜥","move":"自强不蜥","art":{"name":"自强不蜥","sheet":"plate-5.png","box":[811,411,428,360]}},"life":{"id":"life","label":"生命","name":"学堂鹿","move":"学堂鹿过","art":{"name":"学堂鹿","sheet":"plate-5.png","box":[833,798,395,435]}},"math":{"id":"math","label":"数学","name":"莫比乌蛇","move":"请补证明","art":{"name":"莫比乌蛇","sheet":"plate-6.png","box":[726,9,496,340],"cssClipPolygon":"0 0,100% 0,100% 100%,59% 100%,59% 97.6%,36% 97.6%,36% 100%,0 100%"}},"phys":{"id":"phys","label":"物理","name":"行胜晷鸮","move":"恢复重力","art":{"name":"行胜晷鸮","sheet":"plate-6.png","box":[696,342,533,432],"cssClipPolygon":"0 2.2%,39% 2.2%,39% 0,62% 0,62% 2.2%,100% 2.2%,100% 100%,0 100%"}},"power":{"id":"power","label":"电机","name":"三相麒麟","move":"雷也欠费","art":{"name":"三相麒麟","sheet":"plate-6.png","box":[698,776,552,445]}},"law":{"id":"law","label":"法学","name":"明理獬豸","move":"传唤证人","art":{"name":"明理獬豸","sheet":"plate-7.png","box":[757,5,473,372],"cssClipPolygon":"2% 0,100% 0,100% 100%,0 100%,0 72%,2% 72%"}},"news":{"id":"news","label":"新闻","name":"清新报晓鸟","move":"荷塘快讯","art":{"name":"清新报晓鸟","sheet":"plate-7.png","box":[761,391,445,396]}},"hum":{"id":"hum","label":"人文","name":"荷塘月鲤","move":"重新断句","art":{"name":"荷塘月鲤","sheet":"plate-7.png","box":[745,791,470,460]}}},"emblems":["<svg viewBox=\"0 0 54 56\" class=\"medal\" aria-hidden=\"true\"><path d=\"M27 55L4 41V15L27 1L50 15V41Z\" fill=\"#daaa54\"/><path d=\"M27 51L7 39V17L27 5L47 17V39Z\" fill=\"#684091\" stroke=\"#ffe69d\" stroke-width=\"2\"/><path transform=\"translate(7,8)\" d=\"M5 32V16H12V11H15L17 7H23L25 11H28V16H35V32H30V24A2.5 2.5 0 0 0 25 24V32H24V21A4 4 0 0 0 16 21V32H15V24A2.5 2.5 0 0 0 10 24V32Z\" fill=\"none\" stroke=\"#fff6dd\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","<svg viewBox=\"0 0 54 56\" class=\"medal\" aria-hidden=\"true\"><path d=\"M27 55L4 41V15L27 1L50 15V41Z\" fill=\"#daaa54\"/><path d=\"M27 51L7 39V17L27 5L47 17V39Z\" fill=\"#47489b\" stroke=\"#ffe69d\" stroke-width=\"2\"/><path transform=\"translate(7,8)\" d=\"M13 10H9V32H31V10H27M15 7H25V13H15ZM13 22L18 27L27 17\" fill=\"none\" stroke=\"#fff6dd\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","<svg viewBox=\"0 0 54 56\" class=\"medal\" aria-hidden=\"true\"><path d=\"M27 55L4 41V15L27 1L50 15V41Z\" fill=\"#daaa54\"/><path d=\"M27 51L7 39V17L27 5L47 17V39Z\" fill=\"#aa441f\" stroke=\"#ffe69d\" stroke-width=\"2\"/><path transform=\"translate(7,8)\" d=\"M6 19Q7 31 20 31Q33 31 34 19ZM13 33H27M9 19Q10 12 14 14Q19 7 24 13Q30 12 31 19M17 8L16 5M24 7L25 4\" fill=\"none\" stroke=\"#fff6dd\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","<svg viewBox=\"0 0 54 56\" class=\"medal\" aria-hidden=\"true\"><path d=\"M27 55L4 41V15L27 1L50 15V41Z\" fill=\"#daaa54\"/><path d=\"M27 51L7 39V17L27 5L47 17V39Z\" fill=\"#006d70\" stroke=\"#ffe69d\" stroke-width=\"2\"/><path transform=\"translate(7,8)\" d=\"M20 30Q9 19 20 6Q31 19 20 30ZM16 28Q6 28 5 14Q11 14 15 18M24 28Q34 28 35 14Q29 14 25 18M10 33H30\" fill=\"none\" stroke=\"#fff6dd\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","<svg viewBox=\"0 0 54 56\" class=\"medal\" aria-hidden=\"true\"><path d=\"M27 55L4 41V15L27 1L50 15V41Z\" fill=\"#daaa54\"/><path d=\"M27 51L7 39V17L27 5L47 17V39Z\" fill=\"#197198\" stroke=\"#ffe69d\" stroke-width=\"2\"/><path transform=\"translate(7,8)\" d=\"M5 28H35M7 32V10M33 32V10M7 10Q20 29 33 10M13 17V28M20 20V28M27 17V28M5 32H10M30 32H35\" fill=\"none\" stroke=\"#fff6dd\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","<svg viewBox=\"0 0 54 56\" class=\"medal\" aria-hidden=\"true\"><path d=\"M27 55L4 41V15L27 1L50 15V41Z\" fill=\"#daaa54\"/><path d=\"M27 51L7 39V17L27 5L47 17V39Z\" fill=\"#86511c\" stroke=\"#ffe69d\" stroke-width=\"2\"/><path transform=\"translate(7,8)\" d=\"M20 6A14 14 0 1 0 20.1 6ZM20 6V10M20 30V34M6 20H10M30 20H34M14 25L24 12L22 23Z\" fill=\"none\" stroke=\"#fff6dd\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","<svg viewBox=\"0 0 54 56\" class=\"medal\" aria-hidden=\"true\"><path d=\"M27 55L4 41V15L27 1L50 15V41Z\" fill=\"#daaa54\"/><path d=\"M27 51L7 39V17L27 5L47 17V39Z\" fill=\"#a72d4c\" stroke=\"#ffe69d\" stroke-width=\"2\"/><path transform=\"translate(7,8)\" d=\"M9 27L25 7L32 12L16 32ZM10 9L6 14L14 21M26 19L33 26L29 32L21 24M22 11L28 16M13 23L19 28\" fill=\"none\" stroke=\"#fff6dd\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","<svg viewBox=\"0 0 54 56\" class=\"medal\" aria-hidden=\"true\"><path d=\"M27 55L4 41V15L27 1L50 15V41Z\" fill=\"#daaa54\"/><path d=\"M27 51L7 39V17L27 5L47 17V39Z\" fill=\"#185c91\" stroke=\"#ffe69d\" stroke-width=\"2\"/><path transform=\"translate(7,8)\" d=\"M5 18L35 6L24 34L17 23L5 18ZM17 23L35 6M17 23L16 31L20 27\" fill=\"none\" stroke=\"#fff6dd\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","<svg viewBox=\"0 0 54 56\" class=\"medal\" aria-hidden=\"true\"><path d=\"M27 55L4 41V15L27 1L50 15V41Z\" fill=\"#daaa54\"/><path d=\"M27 51L7 39V17L27 5L47 17V39Z\" fill=\"#166654\" stroke=\"#ffe69d\" stroke-width=\"2\"/><path transform=\"translate(7,8)\" d=\"M8 23L13 19L18 30L25 10H34M23 21L31 28M31 21L23 28\" fill=\"none\" stroke=\"#fff6dd\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","<svg viewBox=\"0 0 54 56\" class=\"medal\" aria-hidden=\"true\"><path d=\"M27 55L4 41V15L27 1L50 15V41Z\" fill=\"#daaa54\"/><path d=\"M27 51L7 39V17L27 5L47 17V39Z\" fill=\"#98591f\" stroke=\"#ffe69d\" stroke-width=\"2\"/><path transform=\"translate(7,8)\" d=\"M9 8H31M20 8L28 25M20 8L12 25M28 21A5 5 0 1 0 28.1 21M10 28Q16 33 21 32\" fill=\"none\" stroke=\"#fff6dd\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","<svg viewBox=\"0 0 54 56\" class=\"medal\" aria-hidden=\"true\"><path d=\"M27 55L4 41V15L27 1L50 15V41Z\" fill=\"#daaa54\"/><path d=\"M27 51L7 39V17L27 5L47 17V39Z\" fill=\"#653799\" stroke=\"#ffe69d\" stroke-width=\"2\"/><path transform=\"translate(7,8)\" d=\"M14 12L6 20L14 28M26 12L34 20L26 28M23 8L17 32\" fill=\"none\" stroke=\"#fff6dd\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","<svg viewBox=\"0 0 54 56\" class=\"medal\" aria-hidden=\"true\"><path d=\"M27 55L4 41V15L27 1L50 15V41Z\" fill=\"#daaa54\"/><path d=\"M27 51L7 39V17L27 5L47 17V39Z\" fill=\"#a32d40\" stroke=\"#ffe69d\" stroke-width=\"2\"/><path transform=\"translate(7,8)\" d=\"M20 11A11 11 0 1 0 20.1 11ZM16 6H24M20 6V11M27 14L31 10M28 8L33 13M20 22L25 17\" fill=\"none\" stroke=\"#fff6dd\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"],"portraits":["<span class=\"portrait\" role=\"img\" aria-label=\"焦学长\"><span class=\"paint cast0\" style=\"height:100%;width:98.99799599198397%;background-size:207.28744939271255% 307.8156312625251%;background-position:0% 0.2892960462873674%;\"></span></span>","<span class=\"portrait\" role=\"img\" aria-label=\"常点名\"><span class=\"paint cast0\" style=\"height:99.39393939393939%;width:100%;background-size:206.86868686868686% 312.1951219512195%;background-position:97.73156899810964% 0.9578544061302682%;\"></span></span>","<span class=\"portrait\" role=\"img\" aria-label=\"邵一勺\"><span class=\"paint cast0\" style=\"height:100%;width:97.68339768339769%;background-size:202.37154150197628% 296.5250965250965%;background-position:0.7722007722007722% 49.41060903732809%;\"></span></span>","<span class=\"portrait\" role=\"img\" aria-label=\"朱逗号\"><span class=\"paint cast0\" style=\"height:99.800796812749%;width:100%;background-size:203.9840637450199% 306.5868263473054%;background-position:99.61685823754789% 50.24154589371981%;\"></span></span>","<span class=\"portrait\" role=\"img\" aria-label=\"何工\"><span class=\"paint cast0\" style=\"height:98.82583170254402%;width:100%;background-size:200.3913894324853% 304.15841584158414%;background-position:0.5847953216374269% 99.4180407371484%;clip-path:polygon(0 0,100% 0,100% 71%,100% 71%,100% 100%,0 100%);\"></span></span>","<span class=\"portrait\" role=\"img\" aria-label=\"晏无声\"><span class=\"paint cast0\" style=\"height:100%;width:97.59036144578313%;background-size:210.69958847736626% 308.43373493975906%;background-position:97.76951672862454% 99.42196531791907%;\"></span></span>","<span class=\"portrait\" role=\"img\" aria-label=\"马小满\"><span class=\"paint cast1\" style=\"height:100%;width:93.47826086956522%;background-size:216.49048625792813% 303.5573122529644%;background-position:0.3629764065335753% 0.1941747572815534%;\"></span></span>","<span class=\"portrait\" role=\"img\" aria-label=\"燕直飞\"><span class=\"paint cast1\" style=\"height:95.80152671755725%;width:100%;background-size:195.41984732824426% 305.9760956175299%;background-position:98.6% 0.6769825918762089%;\"></span></span>","<span class=\"portrait\" role=\"img\" aria-label=\"罗必答\"><span class=\"paint cast1\" style=\"height:100%;width:93%;background-size:220.21505376344086% 307.2%;background-position:3.041144901610018% 49.71042471042471%;\"></span></span>","<span class=\"portrait\" role=\"img\" aria-label=\"方无阻\"><span class=\"paint cast1\" style=\"height:94.17293233082707%;width:100%;background-size:192.4812030075188% 306.5868263473054%;background-position:100% 49.66183574879227%;\"></span></span>","<span class=\"portrait\" role=\"img\" aria-label=\"甄能跑\"><span class=\"paint cast1\" style=\"height:100%;width:99.60629921259843%;background-size:202.37154150197628% 302.3622047244094%;background-position:0.7722007722007722% 99.70817120622569%;clip-path:polygon(0 0,100% 0,100% 57%,96% 70%,96% 100%,0 100%);\"></span></span>","<span class=\"portrait\" role=\"img\" aria-label=\"贾一圈\"><span class=\"paint cast1\" style=\"height:95.84905660377359%;width:100.00000000000001%;background-size:193.20754716981133% 302.3622047244094%;background-position:99.19028340080972% 99.70817120622569%;clip-path:polygon(5% 0,100% 0,100% 100%,0 100%,0 73%,6% 53%);\"></span></span>"],"mini":{"auto":"<span class=\"critter\" role=\"img\" aria-label=\"雷厉风羊\"><span class=\"paint sheet1\" style=\"height:93.7062937062937%;width:100%;background-size:292.30769230769226% 311.94029850746267%;background-position:96.96969696969697% 0.352112676056338%;\"></span></span>","aero":"<span class=\"critter\" role=\"img\" aria-label=\"直博雨燕\"><span class=\"paint sheet1\" style=\"height:83.26086956521739%;width:100%;background-size:272.60869565217394% 327.4151436031332%;background-position:97.10327455919395% 48.79448909299656%;\"></span></span>","qz":"<span class=\"critter\" role=\"img\" aria-label=\"证毕貂\"><span class=\"paint sheet1\" style=\"height:94.05286343612335%;width:100%;background-size:276.2114537444934% 293.6768149882904%;background-position:95.375% 97.94437726723096%;\"></span></span>","cs":"<span class=\"critter\" role=\"img\" aria-label=\"贵算松鼠\"><span class=\"paint sheet2\" style=\"height:92.03747072599532%;width:100%;background-size:293.6768149882904% 319.08396946564886%;background-position:97.58162031438935% 0.4645760743321719%;\"></span></span>","sem":"<span class=\"critter\" role=\"img\" aria-label=\"贡大金鹊\"><span class=\"paint sheet2\" style=\"height:85.19313304721031%;width:100%;background-size:269.09871244635195% 315.8690176322418%;background-position:98.98477157360406% 49.47491248541424%;\"></span></span>","art":"<span class=\"critter\" role=\"img\" aria-label=\"终稿变色龙\"><span class=\"paint sheet2\" style=\"height:87.08971553610503%;width:100%;background-size:274.398249452954% 315.0753768844221%;background-position:97.49058971141781% 99.1822429906542%;\"></span></span>","ee":"<span class=\"critter\" role=\"img\" aria-label=\"无线电蝠\"><span class=\"paint sheet3\" style=\"height:84.85477178423237%;width:100%;background-size:260.16597510373447% 306.601466992665%;background-position:97.15025906735751% 0.47337278106508873%;clip-path:polygon(0 0,100% 0,100% 100%,75% 100%,75% 94.6%,26% 94.6%,26% 100%,0 100%);\"></span></span>","iiis":"<span class=\"critter\" role=\"img\" aria-label=\"姚控茶熊\"><span class=\"paint sheet3\" style=\"height:89.1213389121339%;width:100%;background-size:262.3430962343096% 294.3661971830986%;background-position:96.1340206185567% 47.46376811594203%;clip-path:polygon(0 5.2%,26% 5.2%,26% 0,75% 0,75% 5.2%,100% 5.2%,100% 100%,0 100%);\"></span></span>","mech":"<span class=\"critter\" role=\"img\" aria-label=\"一钳机蟹\"><span class=\"paint sheet3\" style=\"height:80.3960396039604%;width:100%;background-size:248.31683168316832% 308.86699507389164%;background-position:95.86114819759679% 99.41037735849056%;\"></span></span>","civil":"<span class=\"critter\" role=\"img\" aria-label=\"结构河狸\"><span class=\"paint sheet4\" style=\"height:71.97452229299364%;width:100%;background-size:266.2420382165605% 369.91150442477874%;background-position:97.57343550446998% 4.48087431693989%;\"></span></span>","hydro":"<span class=\"critter\" role=\"img\" aria-label=\"万泉通獭\"><span class=\"paint sheet4\" style=\"height:77.00205338809035%;width:100%;background-size:257.49486652977413% 334.4%;background-position:98.56584093872229% 47.781569965870304%;\"></span></span>","arch":"<span class=\"critter\" role=\"img\" aria-label=\"龟划大师\"><span class=\"paint sheet4\" style=\"height:81.76229508196721%;width:100%;background-size:256.9672131147541% 314.2857142857143%;background-position:97.78067885117494% 96.72514619883042%;\"></span></span>","env":"<span class=\"critter\" role=\"img\" aria-label=\"水木清蛙\"><span class=\"paint sheet5\" style=\"height:91.74757281553399%;width:100%;background-size:304.368932038835% 331.74603174603175%;background-position:98.6935866983373% 0.684931506849315%;\"></span></span>","chem":"<span class=\"critter\" role=\"img\" aria-label=\"自强不蜥\"><span class=\"paint sheet5\" style=\"height:84.11214953271028%;width:100%;background-size:292.9906542056075% 348.3333333333333%;background-position:98.18401937046005% 45.97315436241611%;\"></span></span>","life":"<span class=\"critter\" role=\"img\" aria-label=\"学堂鹿\"><span class=\"paint sheet5\" style=\"height:100%;width:90.80459770114942%;background-size:317.46835443037975% 288.2758620689655%;background-position:96.97322467986031% 97.43589743589743%;\"></span></span>","math":"<span class=\"critter\" role=\"img\" aria-label=\"莫比乌蛇\"><span class=\"paint sheet6\" style=\"height:68.54838709677419%;width:100%;background-size:252.8225806451613% 368.82352941176475%;background-position:95.77836411609499% 0.9846827133479212%;clip-path:polygon(0 0,100% 0,100% 100%,59% 100%,59% 97.6%,36% 97.6%,36% 100%,0 100%);\"></span></span>","phys":"<span class=\"critter\" role=\"img\" aria-label=\"行胜晷鸮\"><span class=\"paint sheet6\" style=\"height:81.05065666041276%;width:100%;background-size:235.2720450281426% 290.27777777777777%;background-position:96.53259361997226% 41.605839416058394%;clip-path:polygon(0 2.2%,39% 2.2%,39% 0,62% 0,62% 2.2%,100% 2.2%,100% 100%,0 100%);\"></span></span>","power":"<span class=\"critter\" role=\"img\" aria-label=\"三相麒麟\"><span class=\"paint sheet6\" style=\"height:80.6159420289855%;width:100%;background-size:227.17391304347828% 281.7977528089888%;background-position:99.43019943019944% 95.92088998763906%;\"></span></span>","law":"<span class=\"critter\" role=\"img\" aria-label=\"明理獬豸\"><span class=\"paint sheet7\" style=\"height:78.64693446088795%;width:100%;background-size:265.1162790697674% 337.0967741935484%;background-position:96.9270166453265% 0.5668934240362812%;clip-path:polygon(2% 0,100% 0,100% 100%,0 100%,0 72%,2% 72%);\"></span></span>","news":"<span class=\"critter\" role=\"img\" aria-label=\"清新报晓鸟\"><span class=\"paint sheet7\" style=\"height:88.98876404494382%;width:100%;background-size:281.7977528089888% 316.66666666666663%;background-position:94.06674907292954% 45.57109557109557%;\"></span></span>","hum":"<span class=\"critter\" role=\"img\" aria-label=\"荷塘月鲤\"><span class=\"paint sheet7\" style=\"height:97.87234042553192%;width:100%;background-size:266.8085106382979% 272.60869565217394%;background-position:95.02551020408163% 99.62216624685138%;\"></span></span>"},"matrix":{"cs":{"cs":1,"sem":2,"art":0.5,"civil":1,"hydro":1,"ee":1,"env":1,"chem":1,"life":1,"math":2,"phys":0.5,"arch":1,"law":1,"news":1,"hum":2,"auto":1,"mech":0.5,"power":1,"aero":1,"qz":1,"iiis":1},"sem":{"cs":0.5,"sem":1,"art":2,"civil":1,"hydro":1,"ee":2,"env":1,"chem":1,"life":1,"math":1,"phys":1,"arch":1,"law":0.5,"news":1,"hum":1,"auto":1,"mech":1,"power":2,"aero":1,"qz":1,"iiis":0.5},"art":{"cs":2,"sem":0.5,"art":1,"civil":1,"hydro":0.5,"ee":1,"env":1,"chem":1,"life":1,"math":1,"phys":2,"arch":1,"law":1,"news":0.5,"hum":1,"auto":1,"mech":1,"power":1,"aero":2,"qz":1,"iiis":1},"civil":{"cs":1,"sem":1,"art":1,"civil":1,"hydro":2,"ee":0.5,"env":1,"chem":0.5,"life":0.5,"math":1,"phys":1,"arch":2,"law":1,"news":1,"hum":1,"auto":1,"mech":1,"power":2,"aero":1,"qz":1,"iiis":1},"hydro":{"cs":1,"sem":1,"art":2,"civil":0.5,"hydro":1,"ee":2,"env":1,"chem":2,"life":1,"math":1,"phys":0.5,"arch":1,"law":1,"news":1,"hum":1,"auto":1,"mech":0.5,"power":1,"aero":1,"qz":1,"iiis":1},"ee":{"cs":1,"sem":0.5,"art":1,"civil":2,"hydro":0.5,"ee":1,"env":0.5,"chem":1,"life":1,"math":1,"phys":1,"arch":1,"law":2,"news":1,"hum":1,"auto":2,"mech":1,"power":1,"aero":1,"qz":1,"iiis":1},"env":{"cs":1,"sem":1,"art":1,"civil":1,"hydro":1,"ee":2,"env":1,"chem":2,"life":0.5,"math":1,"phys":1,"arch":2,"law":1,"news":1,"hum":1,"auto":0.5,"mech":1,"power":1,"aero":1,"qz":0.5,"iiis":1},"chem":{"cs":1,"sem":1,"art":1,"civil":2,"hydro":0.5,"ee":1,"env":0.5,"chem":1,"life":2,"math":1,"phys":1,"arch":1,"law":1,"news":1,"hum":1,"auto":1,"mech":2,"power":0.5,"aero":1,"qz":1,"iiis":1},"life":{"cs":1,"sem":1,"art":1,"civil":2,"hydro":1,"ee":1,"env":2,"chem":0.5,"life":1,"math":1,"phys":1,"arch":0.5,"law":1,"news":2,"hum":1,"auto":1,"mech":1,"power":1,"aero":1,"qz":1,"iiis":0.5},"math":{"cs":0.5,"sem":1,"art":1,"civil":1,"hydro":1,"ee":1,"env":1,"chem":1,"life":1,"math":1,"phys":2,"arch":0.5,"law":2,"news":1,"hum":1,"auto":1,"mech":2,"power":1,"aero":1,"qz":0.5,"iiis":1},"phys":{"cs":2,"sem":1,"art":0.5,"civil":1,"hydro":2,"ee":1,"env":1,"chem":1,"life":1,"math":0.5,"phys":1,"arch":2,"law":1,"news":1,"hum":0.5,"auto":1,"mech":1,"power":1,"aero":1,"qz":1,"iiis":1},"arch":{"cs":1,"sem":1,"art":1,"civil":0.5,"hydro":1,"ee":1,"env":0.5,"chem":1,"life":2,"math":2,"phys":0.5,"arch":1,"law":1,"news":1,"hum":1,"auto":1,"mech":1,"power":1,"aero":1,"qz":2,"iiis":1},"law":{"cs":1,"sem":2,"art":1,"civil":1,"hydro":1,"ee":0.5,"env":1,"chem":1,"life":1,"math":0.5,"phys":1,"arch":1,"law":1,"news":2,"hum":0.5,"auto":1,"mech":1,"power":1,"aero":1,"qz":2,"iiis":1},"news":{"cs":1,"sem":1,"art":2,"civil":1,"hydro":1,"ee":1,"env":1,"chem":1,"life":0.5,"math":1,"phys":1,"arch":1,"law":0.5,"news":1,"hum":2,"auto":1,"mech":1,"power":1,"aero":0.5,"qz":1,"iiis":2},"hum":{"cs":0.5,"sem":1,"art":1,"civil":1,"hydro":1,"ee":1,"env":1,"chem":1,"life":1,"math":1,"phys":2,"arch":1,"law":2,"news":0.5,"hum":1,"auto":2,"mech":1,"power":1,"aero":0.5,"qz":1,"iiis":1},"auto":{"cs":1,"sem":1,"art":1,"civil":1,"hydro":1,"ee":0.5,"env":2,"chem":1,"life":1,"math":1,"phys":1,"arch":1,"law":1,"news":1,"hum":0.5,"auto":1,"mech":2,"power":0.5,"aero":2,"qz":1,"iiis":1},"mech":{"cs":2,"sem":1,"art":1,"civil":1,"hydro":2,"ee":1,"env":1,"chem":0.5,"life":1,"math":0.5,"phys":1,"arch":1,"law":1,"news":1,"hum":1,"auto":0.5,"mech":1,"power":2,"aero":1,"qz":1,"iiis":1},"power":{"cs":1,"sem":0.5,"art":1,"civil":0.5,"hydro":1,"ee":1,"env":1,"chem":2,"life":1,"math":1,"phys":1,"arch":1,"law":1,"news":1,"hum":1,"auto":2,"mech":0.5,"power":1,"aero":1,"qz":1,"iiis":2},"aero":{"cs":1,"sem":1,"art":0.5,"civil":1,"hydro":1,"ee":1,"env":1,"chem":1,"life":1,"math":1,"phys":1,"arch":1,"law":1,"news":2,"hum":2,"auto":0.5,"mech":1,"power":1,"aero":1,"qz":2,"iiis":0.5},"qz":{"cs":1,"sem":1,"art":1,"civil":1,"hydro":1,"ee":1,"env":2,"chem":1,"life":1,"math":2,"phys":1,"arch":0.5,"law":0.5,"news":1,"hum":1,"auto":1,"mech":1,"power":1,"aero":0,"qz":1,"iiis":2},"iiis":{"cs":1,"sem":2,"art":1,"civil":1,"hydro":1,"ee":1,"env":1,"chem":1,"life":2,"math":1,"phys":1,"arch":1,"law":1,"news":0.5,"hum":1,"auto":1,"mech":1,"power":0.5,"aero":2,"qz":0.5,"iiis":1}}};
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+const root=$('game'),nav=[...document.querySelectorAll('.navItem')];
+let now=0,phase=0,progress={},assigned=[],announcement='',headline='';
+const storeKey='qhy.league.v1';
+try{const v=JSON.parse(localStorage.getItem(storeKey));if(v && v.status && typeof v.status==='object'){progress=v.status;if(Number.isInteger(v.current)&&levels[v.current])now=v.current}}catch{}
+const wins=()=>levels.filter((_,i)=>progress[i]===2).length;
+const view=()=>levels[now];
+function persist(){try{localStorage.setItem(storeKey,JSON.stringify({status:progress,current:now}))}catch{}}
+function counters(){
+ const n=levels.slice(0,8).filter((_,i)=>progress[i]===2).length,m=wins()-n;
+ $('medalCount').textContent=n+' / 8';$('sealCount').textContent=m+' / 4';
+ $('track').textContent=n+' 枚徽章　·　'+m+' 枚印记';$('showAlbum').textContent=wins()===12?'答辩准考证':'徽章册 '+wins()+'/12';
+ nav.forEach((node,i)=>{node.classList.toggle('active',i===now);node.classList.toggle('won',progress[i]===2);node.setAttribute('aria-current',i===now?'step':'false');node.querySelector('i').textContent=progress[i]===2?'✓':progress[i]===1?'½':pad(i+1)});
+}
+function travel(i,restart=false){
+ now=(i+12)%12;
+ const l=view();phase=restart?0:progress[now]||0;
+ assigned=[];announcement='';headline='';
+ $('which').value=now;$('play').style.setProperty('--tone',l.color);$('play').dataset.id=l.id;
+ $('profile').innerHTML=portraits[now]+'<div class="leader"><div class="rank">'+emblems[now]+(l.elite?'期末周 '+pad(now-7)+'　·　'+l.place:'第 '+pad(l.id)+' 馆　·　'+l.title)+'<span>'+l.badge+(l.elite?'印':'章')+'</span></div><h2>'+(l.elite?l.title+'天王':l.place)+'</h2><div class="person">'+l.name+'<span>'+l.role+'　/　王牌 '+dex[l.foes.at(-1)].name+'</span></div><p class="line">'+l.intro+'</p></div>';
+ render();persist();
+}
+function render(){
+ const l=view();
+ counters();
+ document.querySelectorAll('.steps span').forEach((s,j)=>s.classList.toggle('here',phase===j));
+ $('question').textContent=phase===0?l.puzzle:phase===1?'排阵挑战':'本关通过';
+ $('help').hidden=phase===2;$('help').setAttribute('aria-expanded','false');$('hint').hidden=true;
+ $('hint').textContent=phase===0?l.hint:l.tactic;
+ $('pre').hidden=phase!==0;
+ $('pre').innerHTML='<b>下一场</b>'+l.foes.map(k=>dex[k].name).join(' → ');
+ root.replaceChildren();
+ if(phase===0){
+  (now>=8?mountElite:mountGym)(now,root,text=>{
+   headline=text;phase=1;progress[now]=Math.max(1,progress[now]||0);persist();render()
+  });
+ }else if(phase===1)battle();else award()
+}
+function battle(){
+ const l=view(),r=assigned.length,foe=l.foes[r];
+ const opponents=l.foes.map((k,i)=>'<div class="enemy '+(r>i?'solved':r===i?'active':'')+'"><small>'+(r>i?dex[assigned[i]].label+' ×2 ✓':(i+1)+' · '+dex[k].label)+'</small>'+mini[k]+'<strong>'+dex[k].name+'</strong></div>').join('');
+ const bench=l.team.map(k=>{
+  const used=assigned.includes(k),hits=l.foes.filter(id=>matrix[k][id]===2).map(id=>dex[id].label);
+  return '<button class="pick" data-ally="'+k+'" '+(used?'disabled':'')+'><small>'+dex[k].label+'</small>'+mini[k]+'<strong>'+dex[k].name+'</strong><span>'+(used?'已出场':'克 '+hits.join('、'))+'</span></button>'
+ }).join('');
+ root.innerHTML=(headline?'<div class="board success">'+headline+'</div>':'')+'<p class="ask">按对方顺序派出借来的精灵。每只限用一次，每一阵都要打出 ×2。排错可撤销。</p><div class="squad">'+opponents+'</div><div class="rowTitle"><b>第 '+(r+1)+' 阵　谁能克制'+dex[foe].name+'？</b><button id="back" class="soft" '+(r?'':'disabled')+'>撤回一阵</button></div><div class="squad bench">'+bench+'</div><div class="feedback" role="status" id="notice">'+announcement+'</div>';
+ root.querySelectorAll('[data-ally]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.ally,n=matrix[k][foe];
+  if(n!==2){
+   $('notice').textContent=n===0?'求真同学不许打飞机！往前撤一阵，把雷系留给直博雨燕。':dex[k].label+' 打 '+dex[foe].label+' 只有 ×'+n+'。试试别的搭档，或撤回之前的选择。';
+   return;
+  }
+  assigned.push(k);
+  if(assigned.length===l.foes.length){
+   progress[now]=2;phase=2;persist();render()
+  }else{
+   headline='';announcement=dex[k].name+'使用「'+dex[k].move+'」，拿下第 '+assigned.length+' 阵！';
+   const target=l.foes[assigned.length];
+   if(!l.team.some(x=>!assigned.includes(x)&&matrix[x][target]===2))announcement+=' 这阵无人可打双倍。请撤回，给后面的对手留一只。';
+   battle()
+  }
+ });
+ $('back').onclick=()=>{assigned.pop();announcement='已撤回，换个顺序试试。';battle()};
+}
+function nextOpen(){
+ for(let i=1;i<=12;i++)if(progress[(now+i)%12]!==2)return (now+i)%12;
+ return -1
+}
+function award(){
+ const l=view(),n=nextOpen();
+ root.innerHTML='<div class="award center">'+emblems[now]+'<h3>'+l.badge+(l.elite?'印记':'徽章')+'</h3><p class="comment">'+l.win+'</p><div class="finishAct"><button id="go">'+(n<0?'领取答辩准考证':'下一站　'+(levels[n].elite?levels[n].title+'天王':levels[n].place))+'</button><button class="soft" id="albumHere">查看徽章册</button></div></div><div class="pre"><p><b>机关回顾</b>'+l.solution+'</p><p><b>派出顺序</b>'+l.answer.map(k=>dex[k].name).join(' → ')+'</p></div>';
+ $('go').onclick=()=>{if(n<0)showAlbum();else go(n)};$('albumHere').onclick=showAlbum
+}
+function showAlbum(){
+ $('goal').textContent=wins()===12?'全员到齐。你的最后一关是毕业答辩。':'集齐八枚徽章与四枚天王印记，即可领取答辩准考证。点任意印章前往对应关卡。';
+ $('album').innerHTML=levels.map((l,i)=>'<button class="stamp '+(progress[i]===2?'won':'')+'" data-target="'+i+'">'+emblems[i]+'<b>'+l.badge+(l.elite?'印':'章')+'</b><small>'+(progress[i]===2?'已收集':l.elite?l.title:l.place)+'</small></button>').join('');
+ $('album').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('dialog').close();go(+b.dataset.target)});
+ $('graduation').innerHTML=wins()===12?'<div class="graduation"><b>清华园 · 毕业答辩准考证</b><p>八馆全勤，四科通过。请回二校门拍毕业照。答辩题目《论求真不出手时，航院飞机能否正常起飞》。</p><p>答辩秘书提醒你，记得把雷课堂的天气数据也带上。</p></div>':'';
+ if(wins()===12){
+  const b=document.createElement('button');b.className='defAlbum';b.textContent='进入正式答辩 →';
+  b.onclick=()=>{$('dialog').close();defense.enter()};$('graduation').append(b)
+ }
+ $('dialog').showModal()
+}
+function go(i){travel(i);window.scrollTo(0,0)}
+$('close').onclick=()=>$('dialog').close();$('showAlbum').onclick=showAlbum;
+$('help').onclick=()=>{$('hint').hidden=!$('hint').hidden;$('help').setAttribute('aria-expanded',String(!$('hint').hidden))};
+$('restart').onclick=()=>travel(now,true);$('prev').onclick=()=>go(now-1);$('next').onclick=()=>go(now+1);
+nav.forEach((n,i)=>n.onclick=()=>go(i));$('which').onchange=()=>go(+$('which').value);
+// 终章的练习档和正式档互相隔离。旧联赛只提供核验准考证所需的 wins()。
+const defense=(()=>{
+ const scene=$('defense'),main=document.querySelector('main'),album=$('showAlbum'),entry=$('last');
+ const paper='论求真不出手时，航院飞机能否正常起飞';
+ const records=[
+  ['A','晴','未点名','3 / 3'],['B','雷雨','点名','0 / 3'],
+  ['C','晴','点名','0 / 3'],['D','大风','未点名','1 / 3']
+ ];
+ const revisions=[
+  ['主图',['三张晴天试飞的连拍','带金边的雨燕艺术照']],
+  ['图注',['图 1　飞得挺好','图 1　晴天，未点名，起飞 3 / 3']],
+  ['结论',['不打就能飞，谁来都一样','本次晴天试飞，点名组未起飞']]
+ ];
+ const shields=[
+  ['偷换天气','“我怎么知道是点名？没准那天就是下雨。”','auto','雷厉风羊调出雷课堂签到表。A、C 两场晴空万里，C 场的雨燕正忙着举翅答到。','需要有人调出点名记录，把同一片晴天还给两组雨燕。'],
+  ['无限返修','“这一页再改一版。改好我就再说一遍这句话。”','art','终稿变色龙锁住了重复招式。八爪批的八支笔同时合上了笔帽。','找一只能把对方上一次招式封住的精灵。'],
+  ['不妨推广','“不妨把这几次试飞推广到所有院系、所有天气。”','qz','证毕貂擦掉了黑板上的“所有”。求真不能打飞机，但可以打掉一个全称量词。','反驳导师的推论就好。别把招式瞄准航院的雨燕。']
+ ];
+ const powers={art:'封锁上一招',qz:'质疑前提',auto:'调出点名记录'};
+ const correct=[0,1,1],memory={};
+ let key,official,s;
+ const fresh=()=>({step:0,errors:0,version:17,picks:[],draft:[1,1,1],notice:'',deferred:false,waiting:false,extra:false});
+ const store=()=>{memory[key]=s;try{localStorage.setItem(key,JSON.stringify(s))}catch{}};
+ const btn=(id,label,cls='')=>'<button type="button" class="'+cls+'" data-act="'+id+'">'+label+'</button>';
+ const toggle=(id,label,on)=>'<button type="button" data-act="'+id+'" aria-pressed="'+on+'">'+label+'</button>';
+ const art=(who,alt)=>'<span class="bossart '+who+'" role="img" aria-label="'+alt+'"></span>';
+ function enter(){
+  official=wins()===12;key='qhy.defense.v1.'+(official?'league':'demo');
+  s=memory[key];try{s=s||JSON.parse(localStorage.getItem(key))}catch{}
+  if(!s||!Number.isInteger(s.step)||s.step<0||s.step>6||!Array.isArray(s.picks)||!Array.isArray(s.draft))s=fresh();
+  main.hidden=album.hidden=true;scene.hidden=false;entry.textContent='返回联赛';
+  if(location.hash!=='#defense')location.hash='defense';
+  draw();window.scrollTo(0,0)
+ }
+ function leave(){
+  main.hidden=album.hidden=false;scene.hidden=true;entry.textContent='毕业答辩';
+  if(location.hash==='#defense')location.hash='';
+  counters();window.scrollTo(0,0)
+ }
+ function delay(text){
+  s.errors++;
+  if(s.errors===2){s.deferred=true;s.waiting=true}
+  s.notice=text
+ }
+ function action(id){
+  let [act,num]=id.split('-'),n=+num;
+  if(act==='home')return leave();
+  if(act==='again'){s=fresh()}
+  if(act==='resume'){s.waiting=false;s.notice='秋季组会继续。已签字的部分一字不改，剩下的慢慢来。'}
+  if(act==='pick'){
+   if(s.picks.includes(n))s.picks=s.picks.filter(i=>i!==n);
+   else if(s.picks.length<2)s.picks.push(n);
+   else {s.notice='三页讲不完，点一下已选的页把它撤下。';return draw()}
+   s.notice=''
+  }
+  if(act==='report'){
+   if(s.picks.length!==2)s.notice='先选两页。选错可再点一次撤下，不扣时间。';
+   else if(s.picks.includes(0)&&s.picks.includes(2)){s.step=1;s.notice='组会通过。雷课堂的记录证实，晴天也会点名。导师发来一个只有 87 条批注的“小修”。'}
+   else delay('“我让你只换一个条件，你怎么连天都换了？”请再找两组天气相同、点名状态不同的记录。')
+  }
+  if(act==='edit'){s.draft[Math.floor(n/2)]=n%2;s.notice=''}
+  if(act==='send'){
+   let missing=revisions.filter((_,i)=>s.draft[i]!==correct[i]).map(x=>x[0]);s.version++;
+   if(missing.length)delay('批注未清零。请核对'+missing.join('、')+'。发回文件已自动另存为第 '+s.version+' 稿。');
+   else{s.step=2;s.notice='批注清零！八爪批把八支笔藏在桌下。你听见八声“咔哒”。'}
+  }
+  if(act==='ally'){
+   let q=shields[s.step-2];
+   if(num===q[2]){s.step++;s.notice=q[3]}else delay('这招没破盾。'+q[4]+' 精灵可重新选。')
+  }
+  if(act==='extend'){s.deferred=true;s.waiting=true;s.extra=true;s.notice='你点下“全部补完”。八爪批展开一张比紫操跑道还长的实验表。末尾还有一栏叫“其他”。'}
+  if(act==='close'){s.step=6;s.notice=''}
+  draw()
+ }
+ function meeting(){
+  return '<p>对象都是同一架直博雨燕，求真全程没出手。选两页试飞记录，<b>只改变是否点名</b>，再向导师汇报。</p><div class="drecords">'+records.map(([code,sky,roll,rate],i)=>toggle('pick-'+i,'<span>'+code+'　'+sky+'</span><b>'+roll+'</b><small>起飞 '+rate+' 次</small>',s.picks.includes(i))).join('')+'</div><div class="dsubmit"><span>已选 '+s.picks.length+' / 2 页</span>'+btn('report','结束共享，开始汇报')+'</div>'
+ }
+ function edit(){
+  return '<p>导师留下三条语音。“第一稿的连拍好。图注得有分母。结论只写这次晴天试飞。”<br>从两稿中逐行选取内容，拼成一份返修稿。</p><div class="drevs"><b>段落</b><b>v1 · 初稿</b><b>v17 · 终稿</b>'+revisions.map(([tag,choices],i)=>'<b>'+tag+'</b>'+choices.map((t,j)=>toggle('edit-'+(i*2+j),t,s.draft[i]===j)).join('')).join('')+'</div><div class="dsubmit"><span>终稿_真的不改了_v'+(s.version+1)+'.docx</span>'+btn('send','发给导师')+'</div>'
+ }
+ function duel(){
+  const i=s.step-2,q=shields[i],used=shields.slice(0,i).map(x=>x[2]);
+  return '<div class="dquote"><b>第 '+(i+1)+' 层 · '+q[0]+'</b>　'+q[1]+'</div><p>派一只精灵拆招。成功后它就去拍毕业照了。</p><div class="dteam">'+Object.keys(powers).map(k=>'<button data-act="ally-'+k+'" '+(used.includes(k)?'disabled':'')+'>'+mini[k]+'<b>'+dex[k].name+'</b><span>'+dex[k].move+'</span><small>'+(used.includes(k)?'已离场':powers[k])+'</small></button>').join('')+'</div>'
+ }
+ function ending(){
+  const title=s.deferred?'秋季毕业 · 银杏替我鼓掌':s.errors?'小修通过 · 压线交稿':'准时毕业 · 一遍过';
+  return '<div class="dcert"><span>'+(official?'清华园精灵联盟　/　毕业纪念状':'模拟答辩　/　结局预览')+'</span><h3>'+title+'</h3><p>'+(s.deferred?'焦学长拍了两张毕业照。六月那张龟划大师刚出发，秋天这张，它终于把二校门背到了镜头前。':'焦学长递来毕业照。每个人都在看镜头，只有周老师在看你。')+'</p><p>“最后一处修改。”周老师拿起红笔，把组会名单里你的名字从「下周汇报」挪到了「欢迎常回来」。</p><b>导师签名　周一会　✓</b><p>收到附件　毕业照_最终版_听你的.jpg</p></div><div class="finishAct">'+btn('home','回到清华园')+btn('again','重新答辩','soft')+'</div>'
+ }
+ function draw(){
+  store();
+  const p=s.step,stage=p<2?p:p<6?2:3;
+  const label=['组会','改论文','答辩','毕业'];
+  let head=['组会只讲两页','还是第一版好','最后一个问题','最后一个问题 · 续','最后一个问题 · 真','顺手再补个实验？','通过答辩'][p];
+  let body='';
+  if(s.waiting){
+   head='触发延毕 · 下学期见';
+   body='<div class="dquote">焦学长把快门按了一半。“没事，银杏黄的时候，我还在这儿。”</div><p>进度保留。秋季开放不限次补交，错题能原地改。'+(s.extra?'补实验发现风速还可以再细分。你决定先给论文划一道边界。':'')+'</p><div class="dsubmit">'+btn('resume','翻到秋季学期 →')+'</div>'
+  }else if(p<2)body=p===0?meeting():edit();
+  else if(p<5)body=duel();
+  else if(p===5)body='<p>周老师已在通过栏打了勾，突然抬头。“顺手把 21 个系两两对战也跑一遍？每组再分晴天和雨天。”</p><div class="dquote">秘书把日历转向你。距离关窗还有 10 分钟。'+(s.extra?'已补的数据收进附录，新的问题继续排队。':'现在扩题会错过本期答辩。')+'</div><div class="finishAct">'+btn('close','写进展望，提交归档')+(s.deferred?'':btn('extend','现在就补，接受延毕','soft'))+'</div>';
+  else body=ending();
+  const clock=p===6?'已归档':s.deferred?'秋季 · 可反复修订':'本学期还可返工 '+(2-s.errors)+' 次';
+  scene.innerHTML='<div class="dtop"><span>'+(official?'正式答辩 · 八章四印已核验':'模拟答辩 · 集齐八章四印可转正式')+'</span><strong>'+clock+'</strong></div><div class="dhero">'+art('prof','周老师')+'<div><div class="dkicker">最终首领　/　主楼答辩室</div><h2>导师 · 周一会</h2><p>“别紧张，今天不开组会。你先把这周做了什么讲一下。”</p><small>搭档　八爪批　·　八支红笔，只有一支能签字</small></div>'+art('octo','八爪批')+'</div><section class="dcard"><div class="dsteps">'+label.map((x,i)=>'<span class="'+(i===stage?'current':i<stage?'cleared':'')+'">'+(i<stage?'✓ ':i+1+' ')+x+'</span>').join('')+'</div><div class="dtitle">《'+paper+'》</div><h3>'+head+'</h3>'+(s.notice?'<div role="status" class="dnote">'+s.notice+'</div>':'')+body+'</section>'+(p<6?'<div class="dfoot">'+(s.deferred?'已到秋季学期，返工不再扣时。':'第二次返工将顺延到秋季，已过阶段保留。')+'　'+(official?'正式记录':'模拟记录不计入正式联赛')+'</div>':'')
+ }
+ scene.onclick=e=>{const el=e.target.closest('button[data-act]');if(el&&!el.disabled)action(el.dataset.act)};
+ function start(){
+  entry.onclick=()=>scene.hidden?enter():leave();
+  window.addEventListener('hashchange',()=>{if(location.hash==='#defense'&&scene.hidden)enter();else if(location.hash!=='#defense'&&!scene.hidden)leave()});
+  if(location.hash==='#defense')enter()
+ }
+ return {start,enter}
+})();
+
+travel(now);
+defense.start();
+</script>
+</body>
+</html>

@@ -1,0 +1,1084 @@
+{
+  "name": "清华园 · 院系克制图 · 校园梗版",
+  "version": "1.1",
+  "rules": "单属性。damageMultiplier[招式属性ID][防守属性ID] 为最终伤害倍率，必须保留数字 0。每个 cycle 的三项按顺序首尾相接，顺向 ×2，逆向通常 ×0.5，其余含同系 ×1。求真打航院例外，伤害为 0。全部循环同时生效。展示文案优先查 specials[攻击方][防守方]，再查 matchups 的正向或反向。",
+  "source": "https://www.tsinghua.edu.cn/yxsz.htm",
+  "references": [
+    "https://thubook.help/thubook/专题/thuculture",
+    "https://xsg.tsinghua.edu.cn/info/1003/2288.htm"
+  ],
+  "note": "别称取自校园梗。克制、禁手和台词均为游戏创作，不代表真实校规或院系情况。求真书院在游戏中单列为属性。",
+  "types": {
+    "cs": {
+      "label": "计算机",
+      "department": "计算机科学与技术系",
+      "alias": "贵系"
+    },
+    "sem": {
+      "label": "经管",
+      "department": "经济管理学院",
+      "alias": "贡大系"
+    },
+    "art": {
+      "label": "美院",
+      "department": "美术学院"
+    },
+    "civil": {
+      "label": "土木",
+      "department": "土木工程系"
+    },
+    "hydro": {
+      "label": "水利",
+      "department": "水利水电工程系"
+    },
+    "ee": {
+      "label": "电子",
+      "department": "电子工程系",
+      "alias": "无系"
+    },
+    "env": {
+      "label": "环境",
+      "department": "环境学院"
+    },
+    "chem": {
+      "label": "化学",
+      "department": "化学系"
+    },
+    "life": {
+      "label": "生命",
+      "department": "生命科学学院"
+    },
+    "math": {
+      "label": "数学",
+      "department": "数学科学系"
+    },
+    "phys": {
+      "label": "物理",
+      "department": "物理系"
+    },
+    "arch": {
+      "label": "建筑",
+      "department": "建筑学院"
+    },
+    "law": {
+      "label": "法学",
+      "department": "法学院"
+    },
+    "news": {
+      "label": "新闻",
+      "department": "新闻与传播学院"
+    },
+    "hum": {
+      "label": "人文",
+      "department": "人文学院"
+    },
+    "auto": {
+      "label": "自动化",
+      "department": "自动化系",
+      "alias": "雷系"
+    },
+    "mech": {
+      "label": "机械",
+      "department": "机械工程系"
+    },
+    "power": {
+      "label": "电机",
+      "department": "电机工程与应用电子技术系"
+    },
+    "aero": {
+      "label": "航院",
+      "department": "航天航空学院"
+    },
+    "qz": {
+      "label": "求真",
+      "department": "求真书院"
+    },
+    "iiis": {
+      "label": "叉院",
+      "department": "交叉信息研究院",
+      "alias": "茶园"
+    }
+  },
+  "damageMultiplier": {
+    "cs": {
+      "cs": 1,
+      "sem": 2,
+      "art": 0.5,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 1,
+      "env": 1,
+      "chem": 1,
+      "life": 1,
+      "math": 2,
+      "phys": 0.5,
+      "arch": 1,
+      "law": 1,
+      "news": 1,
+      "hum": 2,
+      "auto": 1,
+      "mech": 0.5,
+      "power": 1,
+      "aero": 1,
+      "qz": 1,
+      "iiis": 1
+    },
+    "sem": {
+      "cs": 0.5,
+      "sem": 1,
+      "art": 2,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 2,
+      "env": 1,
+      "chem": 1,
+      "life": 1,
+      "math": 1,
+      "phys": 1,
+      "arch": 1,
+      "law": 0.5,
+      "news": 1,
+      "hum": 1,
+      "auto": 1,
+      "mech": 1,
+      "power": 2,
+      "aero": 1,
+      "qz": 1,
+      "iiis": 0.5
+    },
+    "art": {
+      "cs": 2,
+      "sem": 0.5,
+      "art": 1,
+      "civil": 1,
+      "hydro": 0.5,
+      "ee": 1,
+      "env": 1,
+      "chem": 1,
+      "life": 1,
+      "math": 1,
+      "phys": 2,
+      "arch": 1,
+      "law": 1,
+      "news": 0.5,
+      "hum": 1,
+      "auto": 1,
+      "mech": 1,
+      "power": 1,
+      "aero": 2,
+      "qz": 1,
+      "iiis": 1
+    },
+    "civil": {
+      "cs": 1,
+      "sem": 1,
+      "art": 1,
+      "civil": 1,
+      "hydro": 2,
+      "ee": 0.5,
+      "env": 1,
+      "chem": 0.5,
+      "life": 0.5,
+      "math": 1,
+      "phys": 1,
+      "arch": 2,
+      "law": 1,
+      "news": 1,
+      "hum": 1,
+      "auto": 1,
+      "mech": 1,
+      "power": 2,
+      "aero": 1,
+      "qz": 1,
+      "iiis": 1
+    },
+    "hydro": {
+      "cs": 1,
+      "sem": 1,
+      "art": 2,
+      "civil": 0.5,
+      "hydro": 1,
+      "ee": 2,
+      "env": 1,
+      "chem": 2,
+      "life": 1,
+      "math": 1,
+      "phys": 0.5,
+      "arch": 1,
+      "law": 1,
+      "news": 1,
+      "hum": 1,
+      "auto": 1,
+      "mech": 0.5,
+      "power": 1,
+      "aero": 1,
+      "qz": 1,
+      "iiis": 1
+    },
+    "ee": {
+      "cs": 1,
+      "sem": 0.5,
+      "art": 1,
+      "civil": 2,
+      "hydro": 0.5,
+      "ee": 1,
+      "env": 0.5,
+      "chem": 1,
+      "life": 1,
+      "math": 1,
+      "phys": 1,
+      "arch": 1,
+      "law": 2,
+      "news": 1,
+      "hum": 1,
+      "auto": 2,
+      "mech": 1,
+      "power": 1,
+      "aero": 1,
+      "qz": 1,
+      "iiis": 1
+    },
+    "env": {
+      "cs": 1,
+      "sem": 1,
+      "art": 1,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 2,
+      "env": 1,
+      "chem": 2,
+      "life": 0.5,
+      "math": 1,
+      "phys": 1,
+      "arch": 2,
+      "law": 1,
+      "news": 1,
+      "hum": 1,
+      "auto": 0.5,
+      "mech": 1,
+      "power": 1,
+      "aero": 1,
+      "qz": 0.5,
+      "iiis": 1
+    },
+    "chem": {
+      "cs": 1,
+      "sem": 1,
+      "art": 1,
+      "civil": 2,
+      "hydro": 0.5,
+      "ee": 1,
+      "env": 0.5,
+      "chem": 1,
+      "life": 2,
+      "math": 1,
+      "phys": 1,
+      "arch": 1,
+      "law": 1,
+      "news": 1,
+      "hum": 1,
+      "auto": 1,
+      "mech": 2,
+      "power": 0.5,
+      "aero": 1,
+      "qz": 1,
+      "iiis": 1
+    },
+    "life": {
+      "cs": 1,
+      "sem": 1,
+      "art": 1,
+      "civil": 2,
+      "hydro": 1,
+      "ee": 1,
+      "env": 2,
+      "chem": 0.5,
+      "life": 1,
+      "math": 1,
+      "phys": 1,
+      "arch": 0.5,
+      "law": 1,
+      "news": 2,
+      "hum": 1,
+      "auto": 1,
+      "mech": 1,
+      "power": 1,
+      "aero": 1,
+      "qz": 1,
+      "iiis": 0.5
+    },
+    "math": {
+      "cs": 0.5,
+      "sem": 1,
+      "art": 1,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 1,
+      "env": 1,
+      "chem": 1,
+      "life": 1,
+      "math": 1,
+      "phys": 2,
+      "arch": 0.5,
+      "law": 2,
+      "news": 1,
+      "hum": 1,
+      "auto": 1,
+      "mech": 2,
+      "power": 1,
+      "aero": 1,
+      "qz": 0.5,
+      "iiis": 1
+    },
+    "phys": {
+      "cs": 2,
+      "sem": 1,
+      "art": 0.5,
+      "civil": 1,
+      "hydro": 2,
+      "ee": 1,
+      "env": 1,
+      "chem": 1,
+      "life": 1,
+      "math": 0.5,
+      "phys": 1,
+      "arch": 2,
+      "law": 1,
+      "news": 1,
+      "hum": 0.5,
+      "auto": 1,
+      "mech": 1,
+      "power": 1,
+      "aero": 1,
+      "qz": 1,
+      "iiis": 1
+    },
+    "arch": {
+      "cs": 1,
+      "sem": 1,
+      "art": 1,
+      "civil": 0.5,
+      "hydro": 1,
+      "ee": 1,
+      "env": 0.5,
+      "chem": 1,
+      "life": 2,
+      "math": 2,
+      "phys": 0.5,
+      "arch": 1,
+      "law": 1,
+      "news": 1,
+      "hum": 1,
+      "auto": 1,
+      "mech": 1,
+      "power": 1,
+      "aero": 1,
+      "qz": 2,
+      "iiis": 1
+    },
+    "law": {
+      "cs": 1,
+      "sem": 2,
+      "art": 1,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 0.5,
+      "env": 1,
+      "chem": 1,
+      "life": 1,
+      "math": 0.5,
+      "phys": 1,
+      "arch": 1,
+      "law": 1,
+      "news": 2,
+      "hum": 0.5,
+      "auto": 1,
+      "mech": 1,
+      "power": 1,
+      "aero": 1,
+      "qz": 2,
+      "iiis": 1
+    },
+    "news": {
+      "cs": 1,
+      "sem": 1,
+      "art": 2,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 1,
+      "env": 1,
+      "chem": 1,
+      "life": 0.5,
+      "math": 1,
+      "phys": 1,
+      "arch": 1,
+      "law": 0.5,
+      "news": 1,
+      "hum": 2,
+      "auto": 1,
+      "mech": 1,
+      "power": 1,
+      "aero": 0.5,
+      "qz": 1,
+      "iiis": 2
+    },
+    "hum": {
+      "cs": 0.5,
+      "sem": 1,
+      "art": 1,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 1,
+      "env": 1,
+      "chem": 1,
+      "life": 1,
+      "math": 1,
+      "phys": 2,
+      "arch": 1,
+      "law": 2,
+      "news": 0.5,
+      "hum": 1,
+      "auto": 2,
+      "mech": 1,
+      "power": 1,
+      "aero": 0.5,
+      "qz": 1,
+      "iiis": 1
+    },
+    "auto": {
+      "cs": 1,
+      "sem": 1,
+      "art": 1,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 0.5,
+      "env": 2,
+      "chem": 1,
+      "life": 1,
+      "math": 1,
+      "phys": 1,
+      "arch": 1,
+      "law": 1,
+      "news": 1,
+      "hum": 0.5,
+      "auto": 1,
+      "mech": 2,
+      "power": 0.5,
+      "aero": 2,
+      "qz": 1,
+      "iiis": 1
+    },
+    "mech": {
+      "cs": 2,
+      "sem": 1,
+      "art": 1,
+      "civil": 1,
+      "hydro": 2,
+      "ee": 1,
+      "env": 1,
+      "chem": 0.5,
+      "life": 1,
+      "math": 0.5,
+      "phys": 1,
+      "arch": 1,
+      "law": 1,
+      "news": 1,
+      "hum": 1,
+      "auto": 0.5,
+      "mech": 1,
+      "power": 2,
+      "aero": 1,
+      "qz": 1,
+      "iiis": 1
+    },
+    "power": {
+      "cs": 1,
+      "sem": 0.5,
+      "art": 1,
+      "civil": 0.5,
+      "hydro": 1,
+      "ee": 1,
+      "env": 1,
+      "chem": 2,
+      "life": 1,
+      "math": 1,
+      "phys": 1,
+      "arch": 1,
+      "law": 1,
+      "news": 1,
+      "hum": 1,
+      "auto": 2,
+      "mech": 0.5,
+      "power": 1,
+      "aero": 1,
+      "qz": 1,
+      "iiis": 2
+    },
+    "aero": {
+      "cs": 1,
+      "sem": 1,
+      "art": 0.5,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 1,
+      "env": 1,
+      "chem": 1,
+      "life": 1,
+      "math": 1,
+      "phys": 1,
+      "arch": 1,
+      "law": 1,
+      "news": 2,
+      "hum": 2,
+      "auto": 0.5,
+      "mech": 1,
+      "power": 1,
+      "aero": 1,
+      "qz": 2,
+      "iiis": 0.5
+    },
+    "qz": {
+      "cs": 1,
+      "sem": 1,
+      "art": 1,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 1,
+      "env": 2,
+      "chem": 1,
+      "life": 1,
+      "math": 2,
+      "phys": 1,
+      "arch": 0.5,
+      "law": 0.5,
+      "news": 1,
+      "hum": 1,
+      "auto": 1,
+      "mech": 1,
+      "power": 1,
+      "aero": 0,
+      "qz": 1,
+      "iiis": 2
+    },
+    "iiis": {
+      "cs": 1,
+      "sem": 2,
+      "art": 1,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 1,
+      "env": 1,
+      "chem": 1,
+      "life": 2,
+      "math": 1,
+      "phys": 1,
+      "arch": 1,
+      "law": 1,
+      "news": 0.5,
+      "hum": 1,
+      "auto": 1,
+      "mech": 1,
+      "power": 0.5,
+      "aero": 2,
+      "qz": 0.5,
+      "iiis": 1
+    }
+  },
+  "cycles": [
+    {
+      "stage": "入门",
+      "scenario": "安全起飞",
+      "cycle": [
+        "aero",
+        "qz",
+        "iiis"
+      ]
+    },
+    {
+      "stage": "入门",
+      "scenario": "实训车间",
+      "cycle": [
+        "auto",
+        "mech",
+        "power"
+      ]
+    },
+    {
+      "stage": "入门",
+      "scenario": "社团招新",
+      "cycle": [
+        "cs",
+        "sem",
+        "art"
+      ]
+    },
+    {
+      "stage": "入门",
+      "scenario": "万泉河畔",
+      "cycle": [
+        "civil",
+        "hydro",
+        "ee"
+      ]
+    },
+    {
+      "stage": "入门",
+      "scenario": "荷塘攻防",
+      "cycle": [
+        "env",
+        "chem",
+        "life"
+      ]
+    },
+    {
+      "stage": "入门",
+      "scenario": "六教答辩",
+      "cycle": [
+        "math",
+        "phys",
+        "arch"
+      ]
+    },
+    {
+      "stage": "入门",
+      "scenario": "校刊截稿",
+      "cycle": [
+        "law",
+        "news",
+        "hum"
+      ]
+    },
+    {
+      "stage": "进阶",
+      "scenario": "温室保卫",
+      "cycle": [
+        "ee",
+        "auto",
+        "env"
+      ]
+    },
+    {
+      "stage": "进阶",
+      "scenario": "存在证明",
+      "cycle": [
+        "qz",
+        "math",
+        "law"
+      ]
+    },
+    {
+      "stage": "进阶",
+      "scenario": "茶园路演",
+      "cycle": [
+        "iiis",
+        "sem",
+        "power"
+      ]
+    },
+    {
+      "stage": "进阶",
+      "scenario": "首飞直播",
+      "cycle": [
+        "aero",
+        "news",
+        "art"
+      ]
+    },
+    {
+      "stage": "进阶",
+      "scenario": "跨系选修",
+      "cycle": [
+        "cs",
+        "hum",
+        "phys"
+      ]
+    },
+    {
+      "stage": "进阶",
+      "scenario": "学堂路上",
+      "cycle": [
+        "civil",
+        "arch",
+        "life"
+      ]
+    },
+    {
+      "stage": "进阶",
+      "scenario": "泵房混战",
+      "cycle": [
+        "hydro",
+        "chem",
+        "mech"
+      ]
+    },
+    {
+      "stage": "挑战",
+      "scenario": "雷雨预警",
+      "cycle": [
+        "auto",
+        "aero",
+        "hum"
+      ]
+    },
+    {
+      "stage": "挑战",
+      "scenario": "六教迷宫",
+      "cycle": [
+        "qz",
+        "env",
+        "arch"
+      ]
+    },
+    {
+      "stage": "挑战",
+      "scenario": "茶园春招",
+      "cycle": [
+        "iiis",
+        "life",
+        "news"
+      ]
+    },
+    {
+      "stage": "挑战",
+      "scenario": "极限精度",
+      "cycle": [
+        "cs",
+        "math",
+        "mech"
+      ]
+    },
+    {
+      "stage": "挑战",
+      "scenario": "创业路演",
+      "cycle": [
+        "sem",
+        "ee",
+        "law"
+      ]
+    },
+    {
+      "stage": "挑战",
+      "scenario": "近春写生",
+      "cycle": [
+        "art",
+        "phys",
+        "hydro"
+      ]
+    },
+    {
+      "stage": "挑战",
+      "scenario": "材料试炼",
+      "cycle": [
+        "civil",
+        "power",
+        "chem"
+      ]
+    }
+  ],
+  "matchups": {
+    "cs": {
+      "sem": {
+        "move": "贵系报价",
+        "flavor": "经管问“还能再便宜点吗？”计算机反问“便宜了还叫贵系吗？”"
+      },
+      "hum": {
+        "move": "全文查重",
+        "flavor": "系统提示与《荷塘月色》重复。人文叹了口气，把“荷塘”改成了“水体”。"
+      },
+      "math": {
+        "move": "样例九千",
+        "flavor": "“我验了九千个数，都成立。”贵系把循环上限改成了九千零一。"
+      }
+    },
+    "sem": {
+      "art": {
+        "move": "贡献很大",
+        "flavor": "“经费呢？”“砍了。”“那我们贡献了什么？”“贡献很大。”"
+      },
+      "power": {
+        "move": "峰时电价",
+        "flavor": "电机开大前看了一眼峰时电价，决定熬到半夜再打。"
+      },
+      "ee": {
+        "move": "芯片涨价",
+        "flavor": "采购单还没签完，预算就只够买半套芯片了。"
+      }
+    },
+    "art": {
+      "cs": {
+        "move": "再改一版",
+        "flavor": "“近春园这张背景，能让每片荷叶都跟着鼠标摇吗？”"
+      },
+      "aero": {
+        "move": "翅膀缩小",
+        "flavor": "“机翼再小一点，留点呼吸感。”飞机倒是很听话，再也没飞起来。"
+      },
+      "phys": {
+        "move": "以假乱真",
+        "flavor": "地上画了个深坑。小球滚过去，围观的人都在等它掉下去。"
+      }
+    },
+    "civil": {
+      "hydro": {
+        "move": "筑坝拦洪",
+        "flavor": "一道拦河坝升起，万泉河的浪头被挡在上游。"
+      },
+      "arch": {
+        "move": "承重验算",
+        "flavor": "屋顶花园太重，建筑方案被退回重画。"
+      },
+      "power": {
+        "move": "接地防雷",
+        "flavor": "接地桩把落雷导进地下，电弧扑了个空。"
+      }
+    },
+    "hydro": {
+      "ee": {
+        "move": "无中生水",
+        "flavor": "无系可以无线，万万不能进水。"
+      },
+      "chem": {
+        "move": "开闸稀释",
+        "flavor": "一股清流冲进药池，腐蚀液被稀释了。"
+      },
+      "art": {
+        "move": "万泉洇墨",
+        "flavor": "万泉河的水漫过写生本，二校门当场变成了三团墨。"
+      }
+    },
+    "ee": {
+      "civil": {
+        "move": "无中生缝",
+        "flavor": "土木说这桥天衣无缝。无系打开探地雷达。“那这条是什么？”"
+      },
+      "auto": {
+        "move": "无系无网",
+        "flavor": "雷课堂发起限时签到。无系一抬手，雷系自己的手机先没了信号。"
+      },
+      "law": {
+        "move": "原声回放",
+        "flavor": "“我没说过。”无系按下录音笔。“要听原速还是零点五倍速？”"
+      }
+    },
+    "env": {
+      "chem": {
+        "move": "吸附净化",
+        "flavor": "活性炭吸走水里的染料，紫色迷障渐渐散了。"
+      },
+      "ee": {
+        "move": "沙尘侵袭",
+        "flavor": "风沙糊住镜头，光电传感器眼前一黑。"
+      },
+      "arch": {
+        "move": "环评叫停",
+        "flavor": "新舞台噪声超标，搭建计划被按下暂停键。"
+      }
+    },
+    "chem": {
+      "life": {
+        "move": "消毒喷雾",
+        "flavor": "消毒雾扫过培养皿，菌落的增殖被打断。"
+      },
+      "mech": {
+        "move": "齿轮掉牙",
+        "flavor": "齿轮在酸雾里转了一圈。机械开始到处打听，校医院能不能挂口腔科。"
+      },
+      "civil": {
+        "move": "酸蚀水泥",
+        "flavor": "酸雨落在水泥护盾上，坚硬的外壳开始剥落。"
+      }
+    },
+    "life": {
+      "env": {
+        "move": "藻群暴发",
+        "flavor": "刚净化完的荷塘，一夜之间又铺满绿藻。"
+      },
+      "civil": {
+        "move": "树根破路",
+        "flavor": "学堂路刚铺平，树根就从砖缝里举起了手。"
+      },
+      "news": {
+        "move": "当场发芽",
+        "flavor": "新闻才写完“千年种子毫无生机”，种子从报纸底下顶出两片叶子。"
+      }
+    },
+    "math": {
+      "phys": {
+        "move": "请补证明",
+        "flavor": "物理在六教写了个“显然”。数学递上第二盒粉笔，锁了下课铃。"
+      },
+      "law": {
+        "move": "逻辑质询",
+        "flavor": "辩手把“如果”说成了“只有”，被当场画出一张真值表。"
+      },
+      "mech": {
+        "move": "无理齿比",
+        "flavor": "“只用一对齿轮，传动比要精确等于 π。”"
+      }
+    },
+    "phys": {
+      "arch": {
+        "move": "恢复重力",
+        "flavor": "物理把效果图里的重力选项勾上了。建筑连夜把那根柱子加了回去。"
+      },
+      "cs": {
+        "move": "过热降频",
+        "flavor": "冬天的紫荆宿舍，贵系一开机，暖气就显得有点多余了。"
+      },
+      "hydro": {
+        "move": "低温冰封",
+        "flavor": "温度骤降，汹涌的水柱冻在了半空。"
+      }
+    },
+    "arch": {
+      "math": {
+        "move": "一门二号",
+        "flavor": "“清华第一个主校门叫什么？”“二校门。”数学默默擦掉了黑板上的 1。"
+      },
+      "life": {
+        "move": "高墙遮光",
+        "flavor": "高墙挡住日照，向日葵攒了一回合也没开花。"
+      },
+      "qz": {
+        "move": "六教寻路",
+        "flavor": "求真严格证明了教室存在。上课二十分钟了，人还在六教找。"
+      }
+    },
+    "law": {
+      "news": {
+        "move": "肖像授权",
+        "flavor": "二校门前合影少了一份授权。头版最后只剩下门。"
+      },
+      "qz": {
+        "move": "传唤证人",
+        "flavor": "求真证明了证人存在。法学说，那请你把他带上来。"
+      },
+      "sem": {
+        "move": "反垄断令",
+        "flavor": "经管刚打算承包学堂路所有车筐，法学已经在路口等着了。"
+      }
+    },
+    "news": {
+      "hum": {
+        "move": "荷塘快讯",
+        "flavor": "编辑说只能留八个字。人文交稿“昨夜有月，荷塘有荷”。"
+      },
+      "art": {
+        "move": "急求头图",
+        "flavor": "“今晚九点发稿，辛苦画张头图。”美院看了眼表，八点五十九。"
+      },
+      "iiis": {
+        "move": "茶园专访",
+        "flavor": "“听说您是茶园的，请问您学的是龙井方向还是铁观音方向？”"
+      }
+    },
+    "hum": {
+      "law": {
+        "move": "重新断句",
+        "flavor": "给契约挪了一个逗号，连谁该赔谁都变了。"
+      },
+      "phys": {
+        "move": "揣摩心境",
+        "flavor": "“请从小球的视角，谈谈它在自由落体时的孤独。”"
+      },
+      "auto": {
+        "move": "东门南开",
+        "flavor": "“请朝东校门正前方走。”自动导航朝东出发。人文悠悠补了一句“门朝南”。"
+      }
+    },
+    "auto": {
+      "mech": {
+        "move": "雷课堂点名",
+        "flavor": "雷课堂弹出“请举手”。对面的机械臂自己举了起来。"
+      },
+      "env": {
+        "move": "雷雨联动",
+        "flavor": "环境开了雨课堂，雷系反手交了份大作业。现在是雷阵雨课堂。"
+      },
+      "aero": {
+        "move": "雷雨停飞",
+        "flavor": "航院申请起飞。雷系打开了雷课堂。塔台回复“请等这节课下课”。"
+      }
+    },
+    "mech": {
+      "power": {
+        "move": "抱死转轴",
+        "flavor": "机械钳扣住转轴，电动机有劲也转不起来。"
+      },
+      "hydro": {
+        "move": "强泵排水",
+        "flavor": "排水泵全速运转，刚积起来的水又见了底。"
+      },
+      "cs": {
+        "move": "常数断电",
+        "flavor": "贵系还在分析时间复杂度。机械拔掉插头，O(1)。"
+      }
+    },
+    "power": {
+      "auto": {
+        "move": "雷也欠费",
+        "flavor": "“听说你是雷系？”电机拉下电闸。“那你自己发个电试试。”"
+      },
+      "iiis": {
+        "move": "茶凉了没",
+        "flavor": "电机把插头一拔。茶园的服务器还在跑，烧水壶先停了。"
+      },
+      "chem": {
+        "move": "通电分解",
+        "flavor": "通电后，药水里的铜离子变成铜，附在了电极上。"
+      }
+    },
+    "aero": {
+      "qz": {
+        "move": "放心低飞",
+        "flavor": "航院把飞行高度降到了求真同学的手边。还特意绕了一圈。"
+      },
+      "news": {
+        "move": "音爆盖麦",
+        "flavor": "记者在现场连说了三遍“大家可以听到”，观众只听见一声轰。"
+      },
+      "hum": {
+        "move": "纸短情长",
+        "flavor": "人文写了三页情书，航院折了三架飞机。一架也没飞到收件人手里。"
+      }
+    },
+    "qz": {
+      "iiis": {
+        "move": "请证算法",
+        "flavor": "茶园说所有测试点都过了。求真把电脑合上，递来一支粉笔。"
+      },
+      "math": {
+        "move": "不能不妨",
+        "flavor": "数学刚说“不妨设”，求真举手了。“妨。”"
+      },
+      "env": {
+        "move": "极限追问",
+        "flavor": "环境说排放趋近于零。求真拿橡皮擦掉了宣传板上的等号。"
+      }
+    },
+    "iiis": {
+      "aero": {
+        "move": "姚控飞机",
+        "flavor": "航院掏出了遥控器。茶园掏出了姚控器。飞机姓姚了。"
+      },
+      "sem": {
+        "move": "指数超时",
+        "flavor": "经管宣布用户数将指数增长。台下茶园同学齐刷刷举牌“超时”。"
+      },
+      "life": {
+        "move": "删除根系",
+        "flavor": "生命刚种下一棵树，茶园就把根节点删了。"
+      }
+    }
+  },
+  "specials": {
+    "qz": {
+      "aero": {
+        "multiplier": 0,
+        "move": "求真禁手",
+        "flavor": "“求真同学不许打飞机！”求真撤回了攻击，开始证明飞机为什么能飞。",
+        "hint": "换上雷系（自动化），用「雷雨停飞」打航院，伤害 ×2。"
+      }
+    }
+  }
+}

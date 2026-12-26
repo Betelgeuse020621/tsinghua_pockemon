@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>清华园精灵联盟 · 从迎新到答辩</title>
+<style>
+/*STYLES*/
+*{box-sizing:border-box}
+:root{--dark:#251b35;--plum:#422568;--muted:#675d73;--border:#e0dce8;--light:#f4f2f8;--gold:#ffdf92}
+body{margin:0;background:var(--light);color:var(--dark);font:15px/1.6 "Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}
+h1,h2,h3,h4,p{margin:0}
+button,select{color:inherit;font:inherit;border:0;border-radius:11px;cursor:pointer}
+button{background:var(--tone,var(--plum));color:white;font-weight:630;min-height:43px;padding:9px 16px}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #0e9484;outline-offset:2px}
+button:disabled{cursor:default;opacity:.46}
+button:hover:not(:disabled){filter:brightness(.935)}
+button:active:not(:disabled){transform:translateY(1px)}
+[hidden],#book,#mobile{display:none!important}
+header.mast{background:#351e54;color:#fff}
+.bar,main,.refs{max-width:1210px;margin:auto;padding-inline:26px}
+.bar,.brand,.tracker,.navItem,nav h2,.person,.rank,.steps,.question,.finishAct,.pTitle,.ace div,.order,.rowTitle,.mainaction{display:flex;align-items:center}
+.bar{min-height:82px;justify-content:space-between;gap:10px}
+.brand{gap:16px}
+.brand svg{width:49px;color:var(--gold)}
+.brand h1{font-size:27px;letter-spacing:.04em;font-weight:850}
+.brand span{color:var(--gold);font-size:13px;letter-spacing:.12em}
+.tracker{gap:17px;font-size:14px;color:#fff4d8;font-weight:650}
+.tracker button{background:#ffffff1c;border:1px solid #ffffff29;font-size:14px}
+main{display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px;align-items:start;margin:22px auto 0}
+nav,.stage,.trial{border:1px solid #e5e1eb;border-radius:22px;background:#fff}
+nav{padding:14px 12px 13px}
+nav h2,.rowTitle{justify-content:space-between}
+nav h2{font-size:15px;margin:3px 9px 7px}
+nav h2 span{font:600 14px system-ui;color:var(--muted)}
+nav h2:not(:first-child){margin-top:13px;border-top:1px solid var(--border);padding-top:13px}
+.navItem{padding:6px 9px;gap:10px;min-height:48px;width:100%;background:#fff;margin:1px auto;color:#413752;font-size:14px;text-align:left;font-weight:560}
+.navItem i{margin-left:auto;font-style:normal;font:550 12px system-ui;color:var(--muted)}
+.medal{display:block;flex-shrink:0;width:33px;height:auto}
+.navItem:not(.won) .medal{filter:grayscale(1);opacity:.56}
+.navItem.active .medal{filter:none;opacity:1}
+.navItem.active{background:color-mix(in srgb,var(--tone) 10%,white);color:var(--tone);font-weight:750}
+.navItem.won i{color:#087760;font-weight:900}
+.play{min-width:0;--faint:color-mix(in srgb,var(--tone) 6%,white)}
+.stage{display:grid;grid-template-columns:clamp(165px,22vw,238px) 1fr;gap:16px;padding:19px 28px 0 18px;background:linear-gradient(110deg,var(--faint),white 53%);overflow:hidden;min-height:226px}
+.portrait,.critter{display:grid;place-items:center;position:relative;aspect-ratio:1;mix-blend-mode:multiply;isolation:isolate}
+.portrait{width:100%;align-self:end}
+.paint{position:absolute;display:block;background-repeat:no-repeat}
+.leader{padding:5px 0 22px;align-self:center}
+.rank{gap:10px;color:var(--tone);font-size:14px;font-weight:700}
+.rank .medal{width:29px}
+.rank span{margin-left:auto;white-space:nowrap}
+.leader h2{margin:5px 0 9px;font-weight:880;line-height:1.3;font-size:clamp(26px,3vw,36px);letter-spacing:.025em}
+.person{color:var(--tone);gap:10px;flex-wrap:wrap;font-size:16px;font-weight:750}
+.person span{font-weight:500;color:var(--muted);font-size:14px}
+.line{margin-top:7px;color:#463851;line-height:1.7;text-wrap:pretty}
+.trial{margin-top:16px;padding:20px 26px 22px}
+.steps{font-size:14px;color:var(--muted);gap:11px;padding-bottom:15px;border-bottom:1px solid var(--border)}
+.steps span{font-weight:500}
+.steps span.here{color:var(--tone);font-weight:820}
+.steps i{font-style:normal;color:#ac9bb9}
+.steps .restart{margin-left:auto;color:var(--muted);background:transparent;min-height:30px;font-size:13px;padding:2px 5px}
+.question{justify-content:space-between;gap:10px;margin:16px 0 12px}
+.question h3{font-size:22px;line-height:1.45;font-weight:820}
+.soft,.tip{background:var(--light);color:#504264}
+.tip{font-size:13px;padding:5px 12px;min-height:35px;white-space:nowrap}
+#hint{background:#fff4d7;color:#654811;border-radius:10px;padding:10px 14px;margin:8px 0 12px}
+.ask{font-size:16px;line-height:1.7}
+.board{padding:14px 11px;background:var(--faint);border-radius:12px;margin-top:10px;line-height:1.85;text-align:center;font-weight:640;color:var(--tone);font-variant-numeric:tabular-nums}
+.choices{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+.choices button{flex:1 1 85px;min-height:47px;padding:8px 10px}
+.choices button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--tone);background:#ffeaad;color:#51277e}
+.choices .soft{flex-grow:.4;min-height:38px;font-size:14px}
+.play[data-id="4"] .choices button:not(.soft){flex-basis:240px}
+.feedback{color:var(--tone);font-size:14px;margin-top:9px;line-height:1.55}
+.feedback:empty{margin:0}
+.squad{display:flex;align-items:stretch;justify-content:center;gap:10px;margin:10px 0 3px}
+.squad>*{max-width:180px;flex:1 1 0;min-width:0;position:relative;background:#fff;border-radius:14px}
+.squad .critter{height:auto;width:100%;max-width:104px;margin:0 auto 6px}
+.squad small{display:block;font-weight:530;color:var(--muted);margin-bottom:4px;line-height:1.52}
+.squad strong{display:block;font-size:14px;line-height:1.55}
+.squad .enemy,.squad button{padding:8px 5px 10px;text-align:center;color:#30253c;border:1px solid var(--border)}
+.squad .enemy.active{background:var(--faint);border:2px solid var(--tone);padding:7px 4px 9px}
+.squad .enemy.solved{border-color:#64a899;background:#f0faf7}
+.squad .enemy.solved small{color:#00654e;font-weight:700}
+.squad .enemy.active small,.squad .pick span:last-child{color:var(--tone);font-weight:740}
+.squad .pick span:last-child{display:block;font-size:13px}
+.squad .pick:hover:not(:disabled){border-color:var(--tone);filter:none;background:var(--faint)}
+.squad .pick:disabled{opacity:.4}
+.squad .pick:disabled span:last-child{color:#473651}
+.board.success{background:#eaf8f4;color:#006550;font-size:14px;padding:10px}
+.rowTitle{margin:14px 0 4px;font-size:14px;gap:8px}
+.rowTitle b{color:var(--tone)}
+.rowTitle .soft{font-size:13px;min-height:31px;padding:4px 12px}
+.pre{margin-top:17px;padding-top:11px;border-top:1px solid var(--border);color:var(--muted);font-size:14px;line-height:1.8}
+.pre b{margin-right:8px;color:var(--tone)}
+.center{text-align:center}
+.award{padding:6px 2px 10px}
+.award h3{font-size:26px;color:var(--tone);font-weight:800}
+.award .medal{width:78px;margin:0 auto 8px}
+.award .comment{margin:11px auto 20px;max-width:560px}
+.finishAct{gap:10px;justify-content:center;flex-wrap:wrap}
+.finishAct button{min-height:46px}
+.refs{text-align:center;font-size:12px;color:var(--muted);margin:18px auto 26px;line-height:1.9}
+.refs a,footer a{color:inherit;text-underline-offset:3px}
+dialog{width:min(630px,94vw);border:0;border-radius:22px;padding:24px;color:inherit}
+dialog::backdrop{background:#261c3bcc}
+.dialogHead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dialogHead h2{font-size:24px}
+dialog p{margin:10px 0 15px}
+#album{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.stamp{display:flex;flex-direction:column;align-items:center;gap:4px;background:#f7f6f9;color:var(--dark);font-size:14px;padding:12px 1px}
+.stamp .medal{width:58px}
+.stamp:not(.won) .medal{filter:grayscale(1);opacity:.45}
+.stamp small{font-size:12px;color:var(--muted)}
+.graduation{border-radius:14px;padding:15px 19px;background:var(--plum);color:#fff}
+.graduation b{color:#fada92;font-size:19px}
+.graduation p{margin-bottom:0}
+@media (max-width:950px){main,.bar,.refs{padding-inline:15px}main{grid-template-columns:188px minmax(0,1fr);gap:14px}nav{padding-inline:7px}.navItem{gap:5px;padding-inline:6px}.navItem .medal{width:27px}.stage{grid-template-columns:164px 1fr;padding:14px 18px 0 6px}.leader{padding-bottom:16px}.trial{padding:14px 16px}.squad strong{font-size:13px}.brand span{display:none}}
+@media(max-width:780px){
+ .bar{min-height:65px}.brand{gap:7px}.brand svg{width:33px}.brand h1{font-size:21px}.tracker{gap:9px}.tracker span{display:none}.tracker button{font-size:13px;min-height:39px;padding:5px 10px}
+ main{display:block;margin-top:12px}nav{display:none}#mobile{display:flex!important;margin-bottom:12px;align-items:center;gap:9px}#mobile select{flex:1;min-width:0;max-width:100%;font-size:16px;font-weight:650;min-height:45px;background:#fff;border:1px solid var(--border);padding-left:6px}
+ #mobile button{width:40px;padding:4px;font-size:21px}
+ .stage{min-height:0;grid-template-columns:minmax(100px,29%) 1fr;gap:10px;padding:11px 12px 0 6px}
+ .rank{font-size:12px;gap:5px}.rank .medal{width:24px}.rank span{display:none}.person span{font-size:12px}.person{font-size:14px;gap:7px}
+ .leader h2{font-size:23px;margin:5px 0}.line{font-size:14px;margin-top:5px}.leader{padding-top:0;padding-bottom:11px}.trial{margin-top:12px}.steps{font-size:13px;padding-bottom:8px;gap:7px}.steps .restart{padding:0}
+ .question{margin:13px 0 7px}.question h3{font-size:19px}.ask,.board{font-size:15px}.choices{gap:7px}.choices button{padding:7px;flex-basis:53px;font-size:14px}.squad{gap:5px;flex-wrap:wrap}.squad>*{min-width:27%;max-width:none}.squad .critter{max-width:72px}.squad .pick span:last-child{font-size:12px}
+ .squad .enemy,.squad .pick{padding-inline:3px}
+ .squad .enemy.active{padding-inline:2px}
+ .trial{padding-inline:13px}.refs{text-align:left}#album{gap:7px;grid-template-columns:repeat(3,1fr)}.stamp{font-size:13px}.stamp .medal{width:42px}dialog{padding:14px}.dialogHead h2{font-size:20px}
+}
+@media(max-width:410px){main,.bar,.refs{padding-inline:9px}.brand h1{font-size:18px}.stage{gap:6px;grid-template-columns:91px 1fr}.stage .portrait{align-self:center}.person{gap:4px}.rank{font-size:12px}.stage .leader h2{font-size:20px}.line{font-size:13px}.choices button{flex-basis:68px}.squad strong{font-size:12px}.squad small{font-size:11px}.squad .pick span:last-child{font-size:11px}.steps{font-size:12px}.steps .restart{font-size:12px}.brand svg{width:27px}}
+@page{size:1120px 1584px;margin:0}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:#fff}
+ #screen,dialog{display:none!important}#book{display:block!important}
+ .page{position:relative;break-after:page;width:1120px;height:1584px}
+ .page:last-child{break-after:auto}
+ .strip{height:184px;padding:22px 44px 18px;background:var(--plum);color:white}
+ .strip div{font-size:19px;letter-spacing:.12em;font-weight:650;color:var(--gold)}
+ .strip h1{font-size:43px;line-height:1.5;letter-spacing:.04em;font-weight:860}
+ .strip p{font-size:19px;margin-top:7px}
+ .stripe{margin:0 37px;height:332px;display:grid;grid-template-columns:208px minmax(0,1fr) 170px;gap:26px;align-items:center;border-bottom:2px solid #e6e1ec}
+ .stripe .photo,.stripe .ace{text-align:center}
+ .stripe .portrait{height:199px;margin:0 auto 9px}
+ .stripe .critter{height:146px;margin:auto}
+ .photo b,.ace b{font-size:25px;font-weight:840;color:var(--tone);display:block}
+ .photo span:not(.paint):not(.portrait),.ace p{font-size:17px;color:#635675}
+ .ace b{font-size:22px;margin-top:4px}
+ .ace div{justify-content:center;gap:6px;color:var(--tone);margin-top:10px;font-size:17px;font-weight:730}
+ .pTitle{gap:14px;color:var(--tone);font-weight:790}
+ .pTitle span:first-child{background:var(--tone);color:#fff;padding:1px 10px;border-radius:8px;font-size:20px}
+ .pTitle h2{font-size:28px;font-weight:850}
+ .pTitle span:last-child{font-size:18px}
+ .guide p{font-size:17.5px;line-height:1.57;margin:7px 0;text-wrap:pretty}
+ .guide .talk{color:var(--tone);font-size:18.5px;font-weight:640}
+ .guide b{color:var(--tone);margin-right:12px}
+ .order{background:color-mix(in srgb,var(--tone) 7%,white);border-radius:12px;display:block;margin-top:10px;padding:8px 13px}
+ .order p{margin:0;font-size:17px;line-height:1.6}
+ footer{position:absolute;bottom:21px;color:#5c536b;left:39px;font-size:15px}
+}
+/*DEFENSE_CSS*/
+</style>
+</head>
+<body>
+<div id="screen">
+<header class="mast"><div class="bar"><div class="brand">
+<svg viewBox="0 0 64 40" fill="currentColor" aria-hidden="true"><path d="M1 39V18H15V13Q22 13 23 5H41Q42 13 49 13V18H63V39H59V29A5 5 0 0 0 49 29V39H43V27A11 11 0 0 0 21 27V39H15V29A5 5 0 0 0 5 29V39Z"/><path d="M1 15H13V13H1ZM51 15H63V13H51ZM25 2H39V0H25Z"/></svg>
+<h1>清华园精灵联盟</h1><span>从迎新到答辩</span></div><div class="tracker"><span id="track"></span><button id="showAlbum">我的徽章</button><button id="last">毕业答辩</button></div></div></header>
+<main><nav aria-label="选择关卡"><!--NAV--></nav>
+<div class="play" id="play">
+<div id="mobile"><button aria-label="上一关" id="prev">‹</button><select id="which" aria-label="选择关卡"><!--OPTIONS--></select><button id="next" aria-label="下一关">›</button></div>
+<div id="profile" class="stage"></div>
+<section class="trial">
+<div class="steps"><span>① 机关</span><i>→</i><span>② 排阵</span><i>→</i><span>③ 盖章</span><button class="restart" id="restart">重玩本关</button></div>
+<div class="question"><h3 id="question"></h3><button id="help" class="tip" aria-expanded="false">看提示</button></div>
+<div id="hint" hidden></div>
+<div id="game"></div>
+<div id="pre" class="pre"></div>
+</section></div></main>
+<section id="defense" hidden></section>
+<div class="refs">可自由选关。地标取材于清华园，人物、关卡与计分规则均为虚构。<br>地标资料　<!--CITE--></div>
+</div>
+<dialog id="dialog"><div class="dialogHead"><h2>我的挑战记录</h2><button id="close" class="soft">返回</button></div><p id="goal"></p><div id="album"></div><div id="graduation"></div></dialog>
+<div id="book"><!--BOOK--></div>
+<script>
+/*GYM*/
+/*ELITE*/
+const {levels,dex,mini,portraits,emblems,matrix}=/*DATA*/;
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+const root=$('game'),nav=[...document.querySelectorAll('.navItem')];
+let now=0,phase=0,progress={},assigned=[],announcement='',headline='';
+const storeKey='qhy.league.v1';
+try{const v=JSON.parse(localStorage.getItem(storeKey));if(v && v.status && typeof v.status==='object'){progress=v.status;if(Number.isInteger(v.current)&&levels[v.current])now=v.current}}catch{}
+const wins=()=>levels.filter((_,i)=>progress[i]===2).length;
+const view=()=>levels[now];
+function persist(){try{localStorage.setItem(storeKey,JSON.stringify({status:progress,current:now}))}catch{}}
+function counters(){
+ const n=levels.slice(0,8).filter((_,i)=>progress[i]===2).length,m=wins()-n;
+ $('medalCount').textContent=n+' / 8';$('sealCount').textContent=m+' / 4';
+ $('track').textContent=n+' 枚徽章　·　'+m+' 枚印记';$('showAlbum').textContent=wins()===12?'答辩准考证':'徽章册 '+wins()+'/12';
+ nav.forEach((node,i)=>{node.classList.toggle('active',i===now);node.classList.toggle('won',progress[i]===2);node.setAttribute('aria-current',i===now?'step':'false');node.querySelector('i').textContent=progress[i]===2?'✓':progress[i]===1?'½':pad(i+1)});
+}
+function travel(i,restart=false){
+ now=(i+12)%12;
+ const l=view();phase=restart?0:progress[now]||0;
+ assigned=[];announcement='';headline='';
+ $('which').value=now;$('play').style.setProperty('--tone',l.color);$('play').dataset.id=l.id;
+ $('profile').innerHTML=portraits[now]+'<div class="leader"><div class="rank">'+emblems[now]+(l.elite?'期末周 '+pad(now-7)+'　·　'+l.place:'第 '+pad(l.id)+' 馆　·　'+l.title)+'<span>'+l.badge+(l.elite?'印':'章')+'</span></div><h2>'+(l.elite?l.title+'天王':l.place)+'</h2><div class="person">'+l.name+'<span>'+l.role+'　/　王牌 '+dex[l.foes.at(-1)].name+'</span></div><p class="line">'+l.intro+'</p></div>';
+ render();persist();
+}
+function render(){
+ const l=view();
+ counters();
+ document.querySelectorAll('.steps span').forEach((s,j)=>s.classList.toggle('here',phase===j));
+ $('question').textContent=phase===0?l.puzzle:phase===1?'排阵挑战':'本关通过';
+ $('help').hidden=phase===2;$('help').setAttribute('aria-expanded','false');$('hint').hidden=true;
+ $('hint').textContent=phase===0?l.hint:l.tactic;
+ $('pre').hidden=phase!==0;
+ $('pre').innerHTML='<b>下一场</b>'+l.foes.map(k=>dex[k].name).join(' → ');
+ root.replaceChildren();
+ if(phase===0){
+  (now>=8?mountElite:mountGym)(now,root,text=>{
+   headline=text;phase=1;progress[now]=Math.max(1,progress[now]||0);persist();render()
+  });
+ }else if(phase===1)battle();else award()
+}
+function battle(){
+ const l=view(),r=assigned.length,foe=l.foes[r];
+ const opponents=l.foes.map((k,i)=>'<div class="enemy '+(r>i?'solved':r===i?'active':'')+'"><small>'+(r>i?dex[assigned[i]].label+' ×2 ✓':(i+1)+' · '+dex[k].label)+'</small>'+mini[k]+'<strong>'+dex[k].name+'</strong></div>').join('');
+ const bench=l.team.map(k=>{
+  const used=assigned.includes(k),hits=l.foes.filter(id=>matrix[k][id]===2).map(id=>dex[id].label);
+  return '<button class="pick" data-ally="'+k+'" '+(used?'disabled':'')+'><small>'+dex[k].label+'</small>'+mini[k]+'<strong>'+dex[k].name+'</strong><span>'+(used?'已出场':'克 '+hits.join('、'))+'</span></button>'
+ }).join('');
+ root.innerHTML=(headline?'<div class="board success">'+headline+'</div>':'')+'<p class="ask">按对方顺序派出借来的精灵。每只限用一次，每一阵都要打出 ×2。排错可撤销。</p><div class="squad">'+opponents+'</div><div class="rowTitle"><b>第 '+(r+1)+' 阵　谁能克制'+dex[foe].name+'？</b><button id="back" class="soft" '+(r?'':'disabled')+'>撤回一阵</button></div><div class="squad bench">'+bench+'</div><div class="feedback" role="status" id="notice">'+announcement+'</div>';
+ root.querySelectorAll('[data-ally]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.ally,n=matrix[k][foe];
+  if(n!==2){
+   $('notice').textContent=n===0?'求真同学不许打飞机！往前撤一阵，把雷系留给直博雨燕。':dex[k].label+' 打 '+dex[foe].label+' 只有 ×'+n+'。试试别的搭档，或撤回之前的选择。';
+   return;
+  }
+  assigned.push(k);
+  if(assigned.length===l.foes.length){
+   progress[now]=2;phase=2;persist();render()
+  }else{
+   headline='';announcement=dex[k].name+'使用「'+dex[k].move+'」，拿下第 '+assigned.length+' 阵！';
+   const target=l.foes[assigned.length];
+   if(!l.team.some(x=>!assigned.includes(x)&&matrix[x][target]===2))announcement+=' 这阵无人可打双倍。请撤回，给后面的对手留一只。';
+   battle()
+  }
+ });
+ $('back').onclick=()=>{assigned.pop();announcement='已撤回，换个顺序试试。';battle()};
+}
+function nextOpen(){
+ for(let i=1;i<=12;i++)if(progress[(now+i)%12]!==2)return (now+i)%12;
+ return -1
+}
+function award(){
+ const l=view(),n=nextOpen();
+ root.innerHTML='<div class="award center">'+emblems[now]+'<h3>'+l.badge+(l.elite?'印记':'徽章')+'</h3><p class="comment">'+l.win+'</p><div class="finishAct"><button id="go">'+(n<0?'领取答辩准考证':'下一站　'+(levels[n].elite?levels[n].title+'天王':levels[n].place))+'</button><button class="soft" id="albumHere">查看徽章册</button></div></div><div class="pre"><p><b>机关回顾</b>'+l.solution+'</p><p><b>派出顺序</b>'+l.answer.map(k=>dex[k].name).join(' → ')+'</p></div>';
+ $('go').onclick=()=>{if(n<0)showAlbum();else go(n)};$('albumHere').onclick=showAlbum
+}
+function showAlbum(){
+ $('goal').textContent=wins()===12?'全员到齐。你的最后一关是毕业答辩。':'集齐八枚徽章与四枚天王印记，即可领取答辩准考证。点任意印章前往对应关卡。';
+ $('album').innerHTML=levels.map((l,i)=>'<button class="stamp '+(progress[i]===2?'won':'')+'" data-target="'+i+'">'+emblems[i]+'<b>'+l.badge+(l.elite?'印':'章')+'</b><small>'+(progress[i]===2?'已收集':l.elite?l.title:l.place)+'</small></button>').join('');
+ $('album').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('dialog').close();go(+b.dataset.target)});
+ $('graduation').innerHTML=wins()===12?'<div class="graduation"><b>清华园 · 毕业答辩准考证</b><p>八馆全勤，四科通过。请回二校门拍毕业照。答辩题目《论求真不出手时，航院飞机能否正常起飞》。</p><p>答辩秘书提醒你，记得把雷课堂的天气数据也带上。</p></div>':'';
+ if(wins()===12){
+  const b=document.createElement('button');b.className='defAlbum';b.textContent='进入正式答辩 →';
+  b.onclick=()=>{$('dialog').close();defense.enter()};$('graduation').append(b)
+ }
+ $('dialog').showModal()
+}
+function go(i){travel(i);window.scrollTo(0,0)}
+$('close').onclick=()=>$('dialog').close();$('showAlbum').onclick=showAlbum;
+$('help').onclick=()=>{$('hint').hidden=!$('hint').hidden;$('help').setAttribute('aria-expanded',String(!$('hint').hidden))};
+$('restart').onclick=()=>travel(now,true);$('prev').onclick=()=>go(now-1);$('next').onclick=()=>go(now+1);
+nav.forEach((n,i)=>n.onclick=()=>go(i));$('which').onchange=()=>go(+$('which').value);
+/*DEFENSE_JS*/
+travel(now);
+defense.start();
+</script>
+</body>
+</html>

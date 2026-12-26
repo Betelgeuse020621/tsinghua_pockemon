@@ -1,0 +1,861 @@
+{
+  "name": "清华园 · 院系克制图",
+  "version": "1.0",
+  "rules": "单属性。damageMultiplier[招式属性ID][防守属性ID] 为伤害倍率。每个 cycle 的三项按顺序首尾相接，顺向 ×2，逆向 ×0.5，其余含同系 ×1。三个阶段的全部关系同时生效。",
+  "source": "https://www.tsinghua.edu.cn/yxsz.htm",
+  "note": "按清华大学院系命名。克制关系、场景和招式均为虚构游戏设定。",
+  "types": {
+    "cs": {
+      "label": "计算机",
+      "department": "计算机科学与技术系"
+    },
+    "sem": {
+      "label": "经管",
+      "department": "经济管理学院"
+    },
+    "art": {
+      "label": "美院",
+      "department": "美术学院"
+    },
+    "civil": {
+      "label": "土木",
+      "department": "土木工程系"
+    },
+    "hydro": {
+      "label": "水利",
+      "department": "水利水电工程系"
+    },
+    "ee": {
+      "label": "电子",
+      "department": "电子工程系"
+    },
+    "env": {
+      "label": "环境",
+      "department": "环境学院"
+    },
+    "chem": {
+      "label": "化学",
+      "department": "化学系"
+    },
+    "life": {
+      "label": "生命",
+      "department": "生命科学学院"
+    },
+    "math": {
+      "label": "数学",
+      "department": "数学科学系"
+    },
+    "phys": {
+      "label": "物理",
+      "department": "物理系"
+    },
+    "arch": {
+      "label": "建筑",
+      "department": "建筑学院"
+    },
+    "law": {
+      "label": "法学",
+      "department": "法学院"
+    },
+    "news": {
+      "label": "新闻",
+      "department": "新闻与传播学院"
+    },
+    "hum": {
+      "label": "人文",
+      "department": "人文学院"
+    },
+    "auto": {
+      "label": "自动化",
+      "department": "自动化系"
+    },
+    "mech": {
+      "label": "机械",
+      "department": "机械工程系"
+    },
+    "power": {
+      "label": "电机",
+      "department": "电机工程与应用电子技术系"
+    }
+  },
+  "damageMultiplier": {
+    "cs": {
+      "cs": 1,
+      "sem": 2,
+      "art": 0.5,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 1,
+      "env": 1,
+      "chem": 1,
+      "life": 1,
+      "math": 2,
+      "phys": 0.5,
+      "arch": 1,
+      "law": 1,
+      "news": 1,
+      "hum": 2,
+      "auto": 1,
+      "mech": 0.5,
+      "power": 1
+    },
+    "sem": {
+      "cs": 0.5,
+      "sem": 1,
+      "art": 2,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 2,
+      "env": 1,
+      "chem": 1,
+      "life": 1,
+      "math": 1,
+      "phys": 1,
+      "arch": 1,
+      "law": 0.5,
+      "news": 0.5,
+      "hum": 1,
+      "auto": 1,
+      "mech": 1,
+      "power": 2
+    },
+    "art": {
+      "cs": 2,
+      "sem": 0.5,
+      "art": 1,
+      "civil": 1,
+      "hydro": 0.5,
+      "ee": 1,
+      "env": 1,
+      "chem": 1,
+      "life": 1,
+      "math": 2,
+      "phys": 2,
+      "arch": 1,
+      "law": 0.5,
+      "news": 1,
+      "hum": 1,
+      "auto": 1,
+      "mech": 1,
+      "power": 1
+    },
+    "civil": {
+      "cs": 1,
+      "sem": 1,
+      "art": 1,
+      "civil": 1,
+      "hydro": 2,
+      "ee": 0.5,
+      "env": 1,
+      "chem": 0.5,
+      "life": 0.5,
+      "math": 1,
+      "phys": 1,
+      "arch": 2,
+      "law": 1,
+      "news": 1,
+      "hum": 1,
+      "auto": 1,
+      "mech": 1,
+      "power": 2
+    },
+    "hydro": {
+      "cs": 1,
+      "sem": 1,
+      "art": 2,
+      "civil": 0.5,
+      "hydro": 1,
+      "ee": 2,
+      "env": 1,
+      "chem": 2,
+      "life": 1,
+      "math": 1,
+      "phys": 0.5,
+      "arch": 1,
+      "law": 1,
+      "news": 1,
+      "hum": 1,
+      "auto": 1,
+      "mech": 0.5,
+      "power": 1
+    },
+    "ee": {
+      "cs": 1,
+      "sem": 0.5,
+      "art": 1,
+      "civil": 2,
+      "hydro": 0.5,
+      "ee": 1,
+      "env": 0.5,
+      "chem": 1,
+      "life": 1,
+      "math": 1,
+      "phys": 1,
+      "arch": 1,
+      "law": 2,
+      "news": 1,
+      "hum": 1,
+      "auto": 2,
+      "mech": 1,
+      "power": 1
+    },
+    "env": {
+      "cs": 1,
+      "sem": 1,
+      "art": 1,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 2,
+      "env": 1,
+      "chem": 2,
+      "life": 0.5,
+      "math": 1,
+      "phys": 1,
+      "arch": 2,
+      "law": 1,
+      "news": 0.5,
+      "hum": 1,
+      "auto": 0.5,
+      "mech": 1,
+      "power": 1
+    },
+    "chem": {
+      "cs": 1,
+      "sem": 1,
+      "art": 1,
+      "civil": 2,
+      "hydro": 0.5,
+      "ee": 1,
+      "env": 0.5,
+      "chem": 1,
+      "life": 2,
+      "math": 1,
+      "phys": 1,
+      "arch": 1,
+      "law": 1,
+      "news": 1,
+      "hum": 1,
+      "auto": 1,
+      "mech": 2,
+      "power": 0.5
+    },
+    "life": {
+      "cs": 1,
+      "sem": 1,
+      "art": 1,
+      "civil": 2,
+      "hydro": 1,
+      "ee": 1,
+      "env": 2,
+      "chem": 0.5,
+      "life": 1,
+      "math": 1,
+      "phys": 1,
+      "arch": 0.5,
+      "law": 1,
+      "news": 1,
+      "hum": 2,
+      "auto": 0.5,
+      "mech": 1,
+      "power": 1
+    },
+    "math": {
+      "cs": 0.5,
+      "sem": 1,
+      "art": 0.5,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 1,
+      "env": 1,
+      "chem": 1,
+      "life": 1,
+      "math": 1,
+      "phys": 2,
+      "arch": 0.5,
+      "law": 2,
+      "news": 1,
+      "hum": 1,
+      "auto": 1,
+      "mech": 2,
+      "power": 1
+    },
+    "phys": {
+      "cs": 2,
+      "sem": 1,
+      "art": 0.5,
+      "civil": 1,
+      "hydro": 2,
+      "ee": 1,
+      "env": 1,
+      "chem": 1,
+      "life": 1,
+      "math": 0.5,
+      "phys": 1,
+      "arch": 2,
+      "law": 1,
+      "news": 1,
+      "hum": 0.5,
+      "auto": 1,
+      "mech": 1,
+      "power": 1
+    },
+    "arch": {
+      "cs": 1,
+      "sem": 1,
+      "art": 1,
+      "civil": 0.5,
+      "hydro": 1,
+      "ee": 1,
+      "env": 0.5,
+      "chem": 1,
+      "life": 2,
+      "math": 2,
+      "phys": 0.5,
+      "arch": 1,
+      "law": 1,
+      "news": 2,
+      "hum": 1,
+      "auto": 1,
+      "mech": 1,
+      "power": 1
+    },
+    "law": {
+      "cs": 1,
+      "sem": 2,
+      "art": 2,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 0.5,
+      "env": 1,
+      "chem": 1,
+      "life": 1,
+      "math": 0.5,
+      "phys": 1,
+      "arch": 1,
+      "law": 1,
+      "news": 2,
+      "hum": 0.5,
+      "auto": 1,
+      "mech": 1,
+      "power": 1
+    },
+    "news": {
+      "cs": 1,
+      "sem": 2,
+      "art": 1,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 1,
+      "env": 2,
+      "chem": 1,
+      "life": 1,
+      "math": 1,
+      "phys": 1,
+      "arch": 0.5,
+      "law": 0.5,
+      "news": 1,
+      "hum": 2,
+      "auto": 1,
+      "mech": 1,
+      "power": 0.5
+    },
+    "hum": {
+      "cs": 0.5,
+      "sem": 1,
+      "art": 1,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 1,
+      "env": 1,
+      "chem": 1,
+      "life": 0.5,
+      "math": 1,
+      "phys": 2,
+      "arch": 1,
+      "law": 2,
+      "news": 0.5,
+      "hum": 1,
+      "auto": 2,
+      "mech": 1,
+      "power": 1
+    },
+    "auto": {
+      "cs": 1,
+      "sem": 1,
+      "art": 1,
+      "civil": 1,
+      "hydro": 1,
+      "ee": 0.5,
+      "env": 2,
+      "chem": 1,
+      "life": 2,
+      "math": 1,
+      "phys": 1,
+      "arch": 1,
+      "law": 1,
+      "news": 1,
+      "hum": 0.5,
+      "auto": 1,
+      "mech": 2,
+      "power": 0.5
+    },
+    "mech": {
+      "cs": 2,
+      "sem": 1,
+      "art": 1,
+      "civil": 1,
+      "hydro": 2,
+      "ee": 1,
+      "env": 1,
+      "chem": 0.5,
+      "life": 1,
+      "math": 0.5,
+      "phys": 1,
+      "arch": 1,
+      "law": 1,
+      "news": 1,
+      "hum": 1,
+      "auto": 0.5,
+      "mech": 1,
+      "power": 2
+    },
+    "power": {
+      "cs": 1,
+      "sem": 0.5,
+      "art": 1,
+      "civil": 0.5,
+      "hydro": 1,
+      "ee": 1,
+      "env": 1,
+      "chem": 2,
+      "life": 1,
+      "math": 1,
+      "phys": 1,
+      "arch": 1,
+      "law": 1,
+      "news": 2,
+      "hum": 1,
+      "auto": 2,
+      "mech": 0.5,
+      "power": 1
+    }
+  },
+  "cycles": [
+    {
+      "stage": "入门",
+      "scenario": "社团招新",
+      "cycle": [
+        "cs",
+        "sem",
+        "art"
+      ]
+    },
+    {
+      "stage": "入门",
+      "scenario": "万泉河畔",
+      "cycle": [
+        "civil",
+        "hydro",
+        "ee"
+      ]
+    },
+    {
+      "stage": "入门",
+      "scenario": "荷塘攻防",
+      "cycle": [
+        "env",
+        "chem",
+        "life"
+      ]
+    },
+    {
+      "stage": "入门",
+      "scenario": "六教答辩",
+      "cycle": [
+        "math",
+        "phys",
+        "arch"
+      ]
+    },
+    {
+      "stage": "入门",
+      "scenario": "校刊截稿",
+      "cycle": [
+        "law",
+        "news",
+        "hum"
+      ]
+    },
+    {
+      "stage": "入门",
+      "scenario": "实训车间",
+      "cycle": [
+        "auto",
+        "mech",
+        "power"
+      ]
+    },
+    {
+      "stage": "进阶",
+      "scenario": "跨系选修",
+      "cycle": [
+        "cs",
+        "hum",
+        "phys"
+      ]
+    },
+    {
+      "stage": "进阶",
+      "scenario": "晚间直播",
+      "cycle": [
+        "sem",
+        "power",
+        "news"
+      ]
+    },
+    {
+      "stage": "进阶",
+      "scenario": "海报评审",
+      "cycle": [
+        "art",
+        "math",
+        "law"
+      ]
+    },
+    {
+      "stage": "进阶",
+      "scenario": "学堂路上",
+      "cycle": [
+        "civil",
+        "arch",
+        "life"
+      ]
+    },
+    {
+      "stage": "进阶",
+      "scenario": "泵房混战",
+      "cycle": [
+        "hydro",
+        "chem",
+        "mech"
+      ]
+    },
+    {
+      "stage": "进阶",
+      "scenario": "温室保卫",
+      "cycle": [
+        "ee",
+        "auto",
+        "env"
+      ]
+    },
+    {
+      "stage": "挑战",
+      "scenario": "极限精度",
+      "cycle": [
+        "cs",
+        "math",
+        "mech"
+      ]
+    },
+    {
+      "stage": "挑战",
+      "scenario": "创业路演",
+      "cycle": [
+        "sem",
+        "ee",
+        "law"
+      ]
+    },
+    {
+      "stage": "挑战",
+      "scenario": "近春写生",
+      "cycle": [
+        "art",
+        "phys",
+        "hydro"
+      ]
+    },
+    {
+      "stage": "挑战",
+      "scenario": "材料试炼",
+      "cycle": [
+        "civil",
+        "power",
+        "chem"
+      ]
+    },
+    {
+      "stage": "挑战",
+      "scenario": "大礼堂外",
+      "cycle": [
+        "env",
+        "arch",
+        "news"
+      ]
+    },
+    {
+      "stage": "挑战",
+      "scenario": "草坪奇遇",
+      "cycle": [
+        "life",
+        "hum",
+        "auto"
+      ]
+    }
+  ],
+  "matchups": {
+    "cs": {
+      "sem": {
+        "move": "一键对账",
+        "flavor": "经管才翻开第一本账，脚本已经找出了少收的两块钱。"
+      },
+      "hum": {
+        "move": "全文查重",
+        "flavor": "查重程序把散文里那段没标出处的引文逐字点亮。"
+      },
+      "math": {
+        "move": "穷举反例",
+        "flavor": "猜想撑过了九千次检验，却倒在程序试出的下一个数上。"
+      }
+    },
+    "sem": {
+      "art": {
+        "move": "预算腰斩",
+        "flavor": "招新海报的预算砍了一半，烫金二校门只剩线稿。"
+      },
+      "power": {
+        "move": "峰时电价",
+        "flavor": "晚高峰一到，充满一次电就用光了整场的电费。"
+      },
+      "ee": {
+        "move": "芯片涨价",
+        "flavor": "采购单还没签完，预算就只够买半套芯片了。"
+      }
+    },
+    "art": {
+      "cs": {
+        "move": "再改一版",
+        "flavor": "“近春园这张背景，能让每片荷叶都跟着鼠标摇吗？”"
+      },
+      "math": {
+        "move": "错视三角",
+        "flavor": "纸上每条边都对，三维空间里却拼不出这个三角架。"
+      },
+      "phys": {
+        "move": "以假乱真",
+        "flavor": "地上画了个深坑。小球滚过去，围观的人都在等它掉下去。"
+      }
+    },
+    "civil": {
+      "hydro": {
+        "move": "筑坝拦洪",
+        "flavor": "一道拦河坝升起，万泉河的浪头被挡在上游。"
+      },
+      "arch": {
+        "move": "承重验算",
+        "flavor": "屋顶花园太重，建筑方案被退回重画。"
+      },
+      "power": {
+        "move": "接地防雷",
+        "flavor": "接地桩把落雷导进地下，电弧扑了个空。"
+      }
+    },
+    "hydro": {
+      "ee": {
+        "move": "浪涌短路",
+        "flavor": "浪头拍上裸露的电路板，指示灯一起熄灭。"
+      },
+      "chem": {
+        "move": "开闸稀释",
+        "flavor": "一股清流冲进药池，腐蚀液被稀释了。"
+      },
+      "art": {
+        "move": "水漫画纸",
+        "flavor": "清水漫过写生本，没干的二校门晕成三团墨。"
+      }
+    },
+    "ee": {
+      "civil": {
+        "move": "雷达探伤",
+        "flavor": "雷达扫过桥墩，把藏在混凝土里的空洞标了出来。"
+      },
+      "auto": {
+        "move": "信号干扰",
+        "flavor": "传感器同时报出三个温度，控制器不知该听谁的。"
+      },
+      "law": {
+        "move": "原声回放",
+        "flavor": "一句“我从没答应过”刚说完，录音笔就开始回放。"
+      }
+    },
+    "env": {
+      "chem": {
+        "move": "吸附净化",
+        "flavor": "活性炭吸走水里的染料，紫色迷障渐渐散了。"
+      },
+      "ee": {
+        "move": "沙尘侵袭",
+        "flavor": "风沙糊住镜头，光电传感器眼前一黑。"
+      },
+      "arch": {
+        "move": "环评叫停",
+        "flavor": "新舞台噪声超标，搭建计划被按下暂停键。"
+      }
+    },
+    "chem": {
+      "life": {
+        "move": "消毒喷雾",
+        "flavor": "消毒雾扫过培养皿，菌落的增殖被打断。"
+      },
+      "mech": {
+        "move": "酸蚀齿轮",
+        "flavor": "齿轮被酸雾蚀出缺口，整台水泵开始空转。"
+      },
+      "civil": {
+        "move": "酸蚀水泥",
+        "flavor": "酸雨落在水泥护盾上，坚硬的外壳开始剥落。"
+      }
+    },
+    "life": {
+      "env": {
+        "move": "藻群暴发",
+        "flavor": "刚净化完的荷塘，一夜之间又铺满绿藻。"
+      },
+      "civil": {
+        "move": "树根破路",
+        "flavor": "树根从砖缝里拱出来，顶开了刚铺好的路面。"
+      },
+      "hum": {
+        "move": "蠹虫啃书",
+        "flavor": "书虫不偏不倚，把诗里最押韵的几个字吃掉了。"
+      }
+    },
+    "math": {
+      "phys": {
+        "move": "请补证明",
+        "flavor": "“显然成立”四个字被圈了出来，推导得从头补起。"
+      },
+      "law": {
+        "move": "逻辑质询",
+        "flavor": "辩手把“如果”说成了“只有”，被当场画出一张真值表。"
+      },
+      "mech": {
+        "move": "无理齿比",
+        "flavor": "“只用一对齿轮，传动比要精确等于 π。”"
+      }
+    },
+    "phys": {
+      "arch": {
+        "move": "重力归来",
+        "flavor": "一恢复重力，效果图里的悬空走廊就掉了下来。"
+      },
+      "cs": {
+        "move": "过热降频",
+        "flavor": "散热赶不上发热，刚要跑完的程序又慢了下来。"
+      },
+      "hydro": {
+        "move": "低温冰封",
+        "flavor": "温度骤降，汹涌的水柱冻在了半空。"
+      }
+    },
+    "arch": {
+      "math": {
+        "move": "徒手曲面",
+        "flavor": "“这是我随手画的屋顶，麻烦给个精确的面积公式。”"
+      },
+      "life": {
+        "move": "高墙遮光",
+        "flavor": "高墙挡住日照，向日葵攒了一回合也没开花。"
+      },
+      "news": {
+        "move": "隔音屏障",
+        "flavor": "隔音墙升起，墙外的采访麦克风只录到了风声。"
+      }
+    },
+    "law": {
+      "news": {
+        "move": "肖像授权",
+        "flavor": "头版合影少了一份授权，整版临时撤下。"
+      },
+      "art": {
+        "move": "版权异议",
+        "flavor": "展板上的插画还没拿到许可，海报只好先撤展。"
+      },
+      "sem": {
+        "move": "反垄断令",
+        "flavor": "独占全校摊位的计划，被一纸禁令叫停。"
+      }
+    },
+    "news": {
+      "hum": {
+        "move": "限字快讯",
+        "flavor": "三千字的《荷塘夜游记》，只给五十字版面。"
+      },
+      "sem": {
+        "move": "追问财报",
+        "flavor": "“这笔收入怎么写了两遍？”路演现场突然安静。"
+      },
+      "env": {
+        "move": "追踪暗管",
+        "flavor": "镜头顺着暗管找到排污口，“水质完美”的招牌当场摘下。"
+      }
+    },
+    "hum": {
+      "law": {
+        "move": "重新断句",
+        "flavor": "给契约挪了一个逗号，连谁该赔谁都变了。"
+      },
+      "phys": {
+        "move": "揣摩心境",
+        "flavor": "“请从小球的视角，谈谈它在自由落体时的孤独。”"
+      },
+      "auto": {
+        "move": "反话指令",
+        "flavor": "“你可真会选路。”导航仪当成夸奖，又绕了六教一圈。"
+      }
+    },
+    "auto": {
+      "mech": {
+        "move": "接管控制",
+        "flavor": "控制器换了指令，挥拳的机械臂转头给对手敬礼。"
+      },
+      "env": {
+        "move": "闭环恒温",
+        "flavor": "风雪刚吹进温室，温控器就把室温拉了回来。"
+      },
+      "life": {
+        "move": "定点除草",
+        "flavor": "巡逻车识别出杂草，伸出夹爪，把它连根拔起。"
+      }
+    },
+    "mech": {
+      "power": {
+        "move": "抱死转轴",
+        "flavor": "机械钳扣住转轴，电动机有劲也转不起来。"
+      },
+      "hydro": {
+        "move": "强泵排水",
+        "flavor": "排水泵全速运转，刚积起来的水又见了底。"
+      },
+      "cs": {
+        "move": "物理拔线",
+        "flavor": "机械臂一伸，服务器的电源插头就到了它手里。"
+      }
+    },
+    "power": {
+      "auto": {
+        "move": "电压骤降",
+        "flavor": "电压突然跌落，控制器刚算完路线就重启了。"
+      },
+      "news": {
+        "move": "拉闸停播",
+        "flavor": "直播讲到最精彩的一句，导播台断了电。"
+      },
+      "chem": {
+        "move": "通电分解",
+        "flavor": "通电后，药水里的铜离子变成铜，附在了电极上。"
+      }
+    }
+  }
+}
